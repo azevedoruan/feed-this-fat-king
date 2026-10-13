@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cp6ojcknvd2s0"]
+
+[ext_resource type="Script" uid="uid://wgkaui0agsfe" path="res://player/player.gd" id="1_rkbax"]
+[ext_resource type="SpriteFrames" uid="uid://d1668qp6fu7j8" path="res://player/player_sprite_frames.tres" id="2_g1dw6"]
+[ext_resource type="Script" uid="uid://c2semqy17x161" path="res://player/player_animation.gd" id="3_g1dw6"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_marfr"]
+radius = 24.0
+height = 60.0
+
+[node name="Player" type="CharacterBody2D" unique_id=593923174]
+script = ExtResource("1_rkbax")
+
+[node name="PlayerSprite" type="AnimatedSprite2D" parent="." unique_id=2110065278]
+sprite_frames = ExtResource("2_g1dw6")
+animation = &"walk_up"
+script = ExtResource("3_g1dw6")
+
+[node name="PlayerCollision" type="CollisionShape2D" parent="." unique_id=1572234854]
+position = Vector2(0, 23)
+shape = SubResource("CapsuleShape2D_marfr")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1764258923]
+limit_left = 0
+limit_top = 0
+limit_right = 2000
+limit_bottom = 1100
