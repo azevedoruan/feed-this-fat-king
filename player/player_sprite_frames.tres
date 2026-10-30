@@ -1,6 +1,10 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://d1668qp6fu7j8"]
 
+[ext_resource type="Texture2D" uid="uid://b77232cyj0whg" path="res://player/attack_down.png" id="1_cwubc"]
+[ext_resource type="Texture2D" uid="uid://bn146wbhjvxgb" path="res://player/attack.png" id="1_e2h3v"]
 [ext_resource type="Texture2D" uid="uid://ddlo6ofgedd3w" path="res://player/walk_low.png" id="1_vtti7"]
+[ext_resource type="Texture2D" uid="uid://cbvp65bi62two" path="res://player/attack_left.png" id="2_nwf86"]
+[ext_resource type="Texture2D" uid="uid://cda70gs22rtso" path="res://player/attack_up.png" id="4_qk50c"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g1dw6"]
 atlas = ExtResource("1_vtti7")
@@ -84,6 +88,38 @@ region = Rect2(160, 320, 160, 160)
 
 [resource]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_cwubc")
+}],
+"loop": 0,
+"name": &"attack_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_nwf86")
+}],
+"loop": 0,
+"name": &"attack_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_e2h3v")
+}],
+"loop": 0,
+"name": &"attack_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_qk50c")
+}],
+"loop": 0,
+"name": &"attack_up",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_g1dw6")
