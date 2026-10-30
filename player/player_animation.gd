@@ -28,6 +28,9 @@ func movement_process(input_vector: Vector2, anim_prefix: String) -> void:
 	else:
 		play_last_direction("idle")
 
+func play_attack() -> void: #Adicionar ao PlayerSprite animações de corpo+hitbox
+	play_last_direction("attack")
+	
 ## Inicia uma animação apontado para o último estado de direção sem necessidade de atualizar todo o tempo.[br]
 ## [param prefix_anim] -> prefixo do nome da animação. Ex: 'idle' para animações de 'idle_left', 'idle_right', etc...
 func play_last_direction(prefix_anim: String) -> void:
