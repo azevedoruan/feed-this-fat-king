@@ -5,7 +5,6 @@
 class_name Player extends CharacterBody2D
 
 @export var attack_cooldown := 0.25
-@export var attack_foward := 750.0
 @export var dash_speed := 1000.0
 @export var dash_duration := 0.15
 @export var dash_cooldown := 1.5
@@ -22,7 +21,6 @@ var can_attack: = true
 var can_dash := true
 var dash_time_left := 0.0
 var dash_direction := Vector2.DOWN
-var attack_direction := Vector2.DOWN
 
 func _ready() -> void:
 	InputHandler.release_attack.connect(_on_release_attack)
@@ -63,8 +61,6 @@ func _on_release_attack() -> void:
 
 
 func _attack() -> void:
-	attack_direction = _direction_to_vector(animation.current_direction)
-	velocity = attack_direction * attack_foward
 	current_state = ATTACKING #Precisa da sprite de ataque + configurar colisão para a animação
 	can_attack = false
 	animation.play_attack()

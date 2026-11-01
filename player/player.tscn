@@ -13,10 +13,11 @@ script = ExtResource("1_rkbax")
 
 [node name="PlayerSprite" type="AnimatedSprite2D" parent="." unique_id=2110065278]
 sprite_frames = ExtResource("2_g1dw6")
-animation = &"idle_down"
+animation = &"attack_up"
 script = ExtResource("3_g1dw6")
 
 [node name="PlayerCollision" type="CollisionShape2D" parent="." unique_id=1572234854]
+visible = false
 position = Vector2(0, 23)
 shape = SubResource("CapsuleShape2D_marfr")
 
