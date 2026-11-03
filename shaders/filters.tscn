@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://dputkqwinvw7c"]
+
+[ext_resource type="Shader" uid="uid://b0o7sbprl2shu" path="res://shaders/glimmerglass.gdshader" id="1_olh6i"]
+[ext_resource type="Shader" uid="uid://bw6gh4dylvokr" path="res://shaders/darkfantasy80s.gdshader" id="2_5lr05"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_veryn"]
+shader = ExtResource("1_olh6i")
+shader_parameter/diffusion = 0.30000001425
+shader_parameter/glow_strength = 0.45
+shader_parameter/highlight_threshold = 0.65
+shader_parameter/contrast = 1.0000000475
+shader_parameter/saturation = 1.0
+shader_parameter/resolution = Vector2(1920, 1080)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_marfr"]
+shader = ExtResource("2_5lr05")
+shader_parameter/contrast = 1.2
+shader_parameter/saturation = 0.78
+shader_parameter/brightness = 0.95
+shader_parameter/shadow_strength = 0.3
+shader_parameter/warm_highlights = 0.7430000352925
+shader_parameter/cold_shadows = 0.2
+shader_parameter/vignette_strength = 0.0
+shader_parameter/vignette_size = 0.0
+shader_parameter/grain_strength = 0.0250000011875
+shader_parameter/scanline_strength = 0.0
+shader_parameter/flicker_strength = 0.0
+shader_parameter/glow_strength = 0.15
+
+[node name="Filters" type="CanvasLayer" unique_id=83533921]
+
+[node name="Glimmeglass" type="ColorRect" parent="." unique_id=1999310964]
+material = SubResource("ShaderMaterial_veryn")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DarkFantasy80s" type="ColorRect" parent="." unique_id=1046182560]
+visible = false
+material = SubResource("ShaderMaterial_marfr")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
