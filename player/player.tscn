@@ -13,7 +13,9 @@ script = ExtResource("1_rkbax")
 
 [node name="PlayerSprite" type="AnimatedSprite2D" parent="." unique_id=2110065278]
 sprite_frames = ExtResource("2_g1dw6")
-animation = &"attack_up"
+animation = &"attack_down"
+frame = 3
+frame_progress = 1.0
 script = ExtResource("3_g1dw6")
 
 [node name="PlayerCollision" type="CollisionShape2D" parent="." unique_id=1572234854]
