@@ -4,8 +4,8 @@ class_name PlayerDatas extends RefCounted
 
 const INIT_MAX_HP: int = 10
 const INIT_SPEED: float = 380
-const INIT_FRICTION: float = 2500.0
-const INIT_ACCELERATION: float = 2000.0
+const INIT_FRICTION: float = 2000.0
+const INIT_ACCELERATION: float = 2500.0
 const INIT_KNOCKBACK_STRENGTH: float = 110.0
 
 signal defeat()
