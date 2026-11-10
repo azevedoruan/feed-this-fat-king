@@ -4,7 +4,9 @@
 ## @tutorial(Godot Compositions) https://www.youtube.com/watch?v=rCu8vQrdDDI
 class_name Player extends CharacterBody2D
 
-@export var attack_cooldown := 0.25
+const DASH_STRENGHT: float = 900.0
+
+@export var attack_cooldown := 0.14
 @export var dash_speed := 1000.0
 @export var dash_duration := 0.15
 @export var dash_cooldown := 1.5
@@ -41,7 +43,8 @@ func _physics_process(delta: float) -> void:
 			velocity = velocity.move_toward(input_vector * max_speed, acceleration * delta)
 			move_and_slide()
 		DASH:
-			_dash_process(delta)
+			velocity = velocity.move_toward(Vector2.ZERO, friction * delta)
+			move_and_slide()
 
 func _movement_process(input_vector: Vector2, delta: float) -> void:
 	if input_vector != Vector2.ZERO:
@@ -86,13 +89,12 @@ func _direction_to_vector(dir: int) -> Vector2:
 
 
 func _start_dash() -> void:
-	dash_direction = InputHandler.movement_direction
-	if dash_direction == Vector2.ZERO:
-		dash_direction = _direction_to_vector(animation.current_direction)
+	dash_direction = _direction_to_vector(animation.current_direction)
+	velocity += dash_direction * DASH_STRENGHT
 	current_state = DASH
-	can_dash = false
-	dash_time_left = dash_duration
-	animation.speed_scale = 15.0
+	animation.play_dash()
+	await animation.animation_finished
+	current_state = IDLE
 
 
 func _dash_process(delta: float) -> void:
