@@ -48,7 +48,7 @@ func _physics_process(delta: float) -> void:
 			velocity = velocity.move_toward(input_vector * max_speed, acceleration * delta)
 			move_and_slide()
 		DASH:
-			velocity = velocity.move_toward(Vector2.ZERO, friction * delta)
+			velocity = velocity.move_toward(Vector2.ZERO, acceleration * delta)
 			move_and_slide()
 
 func _movement_process(input_vector: Vector2, delta: float) -> void:
@@ -101,20 +101,3 @@ func _start_dash() -> void:
 	animation.play_dash()
 	await animation.animation_finished
 	current_state = IDLE
-
-
-func _dash_process(delta: float) -> void:
-	dash_time_left -= delta
-	velocity = dash_direction * dash_speed
-	move_and_slide()
-	animation.movement_process(dash_direction, "walk")
-	if dash_time_left <= 0.0:
-		_end_dash()
-
-
-func _end_dash() -> void:
-	animation.speed_scale = 1.0
-	velocity = velocity.limit_length(max_speed)
-	current_state = IDLE
-	await get_tree().create_timer(dash_cooldown).timeout
-	can_dash = true
