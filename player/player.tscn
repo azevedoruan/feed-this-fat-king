@@ -24,5 +24,5 @@ shape = SubResource("CapsuleShape2D_marfr")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1764258923]
 limit_left = 0
 limit_top = 0
-limit_right = 2000
-limit_bottom = 1100
+limit_right = 1280
+limit_bottom = 796
