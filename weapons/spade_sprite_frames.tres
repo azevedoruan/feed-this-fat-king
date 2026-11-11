@@ -1,0 +1,25 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bi616nfbp0l54"]
+
+[ext_resource type="Texture2D" uid="uid://dpx1whg44ucvx" path="res://weapons/spade_spritesheet.png" id="1_cx5qq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i2cin"]
+atlas = ExtResource("1_cx5qq")
+region = Rect2(0, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wo7te"]
+atlas = ExtResource("1_cx5qq")
+region = Rect2(0, 320, 320, 320)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i2cin")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wo7te")
+}],
+"loop": 0,
+"name": &"attacking",
+"speed": 12.0
+}]

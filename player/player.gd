@@ -23,10 +23,15 @@ var can_attack: = true
 var can_dash := true
 var dash_time_left := 0.0
 var dash_direction := Vector2.DOWN
+var current_weapon: Weapon
 
 func _ready() -> void:
 	InputHandler.release_attack.connect(_on_release_attack)
 	InputHandler.dash_pressed.connect(_on_dash_pressed)
+	
+	var spade_scene := load("res://weapons/spade_weapon.tscn") as PackedScene
+	current_weapon = spade_scene.instantiate()
+	call_deferred("add_child", current_weapon)
 
 
 #########################MOVEMENT################################
@@ -67,6 +72,7 @@ func _attack() -> void:
 	current_state = ATTACKING #Precisa da sprite de ataque + configurar colisão para a animação
 	can_attack = false
 	animation.play_attack()
+	current_weapon.attack(animation.current_direction)
 	await animation.animation_finished
 	current_state = IDLE
 	await get_tree().create_timer(attack_cooldown).timeout
