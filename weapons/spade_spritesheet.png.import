@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://0vwwlrarfiuv"
-path="res://.godot/imported/dash_down_spritesheet.png-2a6184ce975c263fa3de90dc581856a0.ctex"
+uid="uid://dpx1whg44ucvx"
+path="res://.godot/imported/spade_spritesheet.png-5d72a22ce487c6d0fb2ef3b9fc52c762.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://player/dash_down_spritesheet.png"
-dest_files=["res://.godot/imported/dash_down_spritesheet.png-2a6184ce975c263fa3de90dc581856a0.ctex"]
+source_file="res://weapons/spade_spritesheet.png"
+dest_files=["res://.godot/imported/spade_spritesheet.png-5d72a22ce487c6d0fb2ef3b9fc52c762.ctex"]
 
 [params]
 
