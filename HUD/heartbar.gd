@@ -1,3 +1,4 @@
+class_name HeartBar
 extends HBoxContainer
 
 @export var full_heart := "♥"

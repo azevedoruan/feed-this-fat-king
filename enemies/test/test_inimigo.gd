@@ -13,6 +13,7 @@ enum State { CHASE, ATTACK, KNOCKBACK, DEAD }
 
 @onready var sprite: EnemyAnimation = $AnimatedSprite2D
 @onready var health: HealthComponent = $HealthComponent
+@onready var health_bar: HeartBar = $HeartBar
 @onready var hurtbox: HurtboxComponent = $HurtboxComponent
 @onready var attack_hitbox: HitboxComponent = $AttackHitbox
 
@@ -29,6 +30,7 @@ func _ready() -> void:
 	attack_hitbox.monitoring = false
 	hurtbox.hit.connect(_on_hit)
 	health.died.connect(_on_died)
+	health_bar.setup(health)
 	sprite.play_dir("idle")
 
 func _physics_process(delta: float) -> void:
@@ -92,7 +94,6 @@ func _on_hit(_damage: int, source_position: Vector2, force: float) -> void:
 	knockback_velocity = (global_position - source_position).normalized() * force
 	state = State.KNOCKBACK
 	sprite.play_dir("idle")  # mantém a direção, sem virar para o golpe
-	_flash()
 
 func _on_died() -> void:
 	state = State.DEAD
@@ -102,11 +103,7 @@ func _on_died() -> void:
 	var tween := create_tween()
 	tween.tween_property(sprite, "modulate:a", 0.0, 0.3)
 	tween.tween_callback(queue_free)
-
-func _flash() -> void:
-	material_copy.set_shader_parameter("flash_amount", 1.0)
-	var tween := create_tween()
-	tween.tween_property(material_copy, "shader_parameter/flash_amount", 0.0, 0.15)
+	health_bar.hide()
 
 func _now() -> float:
 	return Time.get_ticks_msec() / 1000.0
