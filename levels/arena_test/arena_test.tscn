@@ -2,6 +2,7 @@
 
 [ext_resource type="TileSet" uid="uid://dliqgsvbxnfo6" path="res://levels/bosque_penhasco_tiles.tres" id="1_cbbta"]
 [ext_resource type="PackedScene" uid="uid://cp6ojcknvd2s0" path="res://player/player.tscn" id="2_atl1l"]
+[ext_resource type="PackedScene" uid="uid://dmht4xvxab2du" path="res://enemies/test/test_inimigo.tscn" id="3_7ffyl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_veryn"]
 size = Vector2(40, 1280)
@@ -44,3 +45,6 @@ rotation = 1.5707964
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WallBottom" unique_id=1659864998]
 position = Vector2(20.000002, 640)
 shape = SubResource("RectangleShape2D_veryn")
+
+[node name="TestInimigo" parent="." unique_id=242370267 instance=ExtResource("3_7ffyl")]
+position = Vector2(972, 636)

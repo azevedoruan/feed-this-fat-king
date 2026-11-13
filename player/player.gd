@@ -6,6 +6,7 @@ class_name Player extends CharacterBody2D
 
 const DASH_STRENGHT: float = 900.0
 
+@export var knockback_decay := 1200.0
 @export var attack_cooldown := 0.14
 @export var dash_speed := 1000.0
 @export var dash_duration := 0.15
@@ -18,6 +19,7 @@ enum { IDLE, WALK, ATTACKING, DASH }
 @onready var friction: float = Game.player_datas.friction
 @onready var animation: PlayerAnimation = $PlayerSprite
 @onready var health: HealthComponent = $HealthComponent
+@onready var hurtbox: HurtboxComponent = $HurtboxComponent
 
 var current_state: int = IDLE
 var can_attack: = true
@@ -25,10 +27,12 @@ var can_dash := true
 var dash_time_left := 0.0
 var dash_direction := Vector2.DOWN
 var current_weapon: Weapon
+var knockback_velocity := Vector2.ZERO
 
 func _ready() -> void:
 	InputHandler.release_attack.connect(_on_release_attack)
 	InputHandler.dash_pressed.connect(_on_dash_pressed)
+	hurtbox.hit.connect(_on_hit)
 	health.died.connect(_on_died)
 	var spade_scene := load("res://weapons/spade_weapon.tscn") as PackedScene
 	current_weapon = spade_scene.instantiate()
@@ -55,9 +59,11 @@ func _physics_process(delta: float) -> void:
 func _movement_process(input_vector: Vector2, delta: float) -> void:
 	if input_vector != Vector2.ZERO:
 		velocity = velocity.move_toward(input_vector * max_speed, acceleration * delta)
+		knockback_velocity = knockback_velocity.move_toward(Vector2.ZERO, knockback_decay * delta)
 		current_state = WALK
 	else:
 		velocity = velocity.move_toward(Vector2.ZERO, friction * delta)
+		knockback_velocity = knockback_velocity.move_toward(Vector2.ZERO, knockback_decay * delta)
 		current_state = IDLE
 	move_and_slide()
 
@@ -114,3 +120,6 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _on_died() -> void:
 	queue_free()#Animação de morte
+
+func _on_hit(_damage: int, source_position: Vector2, force: float) -> void:
+	knockback_velocity = (global_position - source_position).normalized() * force
