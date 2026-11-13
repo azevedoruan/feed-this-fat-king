@@ -16,6 +16,8 @@ sprite_frames = ExtResource("1_renq2")
 animation = &"attacking"
 
 [node name="HitBoxArea" type="Area2D" parent="Pivot" unique_id=886392582]
+collision_layer = 16
+collision_mask = 16
 monitorable = false
 
 [node name="HitBoxCollision" type="CollisionPolygon2D" parent="Pivot/HitBoxArea" unique_id=1714356755]
