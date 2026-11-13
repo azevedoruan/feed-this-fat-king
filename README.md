@@ -1,16 +1,53 @@
 # Feed This Fat King!
 
-Um jogo de aventura no qual você atravessa o reino caçando animais místicos em busca de satisfazer a fome insaciável do grande Rei Gordo.
+Jogo de aventura top-down 2D feito em Godot. Você é o melhor caçador do reino e foi contratado para saciar a fome insaciável do Rei Gordo, caçando três criaturas místicas.
 
-Você é o melhor caçador do reino que foi contratado para conter a crise de fome do rei. Para isso, você precisa ir em busca das carnes suculentas de 3 criaturas místicas que se escondem ao redor do reino.
+> **Status:** em desenvolvimento.
 
-Em cada jornada, você passará por combates e desafios. Após receber o chamado do rei, você irá caçar animais fantásticos para ele em 3 levels diferentes. Em cada level, você irá batalhar tanto com criaturas selvagens quanto com soldados de um império decadente. Além das batalhas, você terá que lidar com armadilhas e obstáculos. O player poderá obter armas diferentes para seu auxílio como espada para cortar arbustos pelo caminho; e a marreta para quebrar passagens e golpear inimigos para longe.
+## Sobre o jogo
 
-# Características Gerais
+O jogador atravessa regiões do reino enfrentando animais selvagens e soldados de um império decadente, desviando de armadilhas e obstáculos. Cada região termina com a caça de uma fera mitológica, que deve ser entregue ao Rei no castelo para liberar a próxima fase.
 
-- **Gênero:** Action-adventure.
-    - **Perspectiva:** top-down.
-- **Câmera:** 2D semi-persegue o jogador. As vezes fica presa à um quadrante, as vezes persegue o jogador quando quadrante é mais estendido. Mas sempre limitado ao quadrante atual.
-- **Estilo de Arte:** Hand-drawn.
-- **Steam Tags:** top-down, hand-drawn, action-adventure e linear.
-- **Formato:** Jogo finito.
+- **Gênero:** action-adventure, perspectiva top-down
+- **Arte:** desenhada à mão
+- **Formato:** jogo finito, 5 fases (Bosque dos Ventos, Castelo, Penhascos Uivantes, Pico do Firmamento e Caverna da Angústia)
+- **Armas:** espada e marreta; ferramentas consumíveis (bomba, besta e trap)
+
+O design completo está no Mini GDD do projeto.
+
+## Como jogar
+
+Cada versão é disponibilizada como executável na aba **Releases** do repositório, junto da tag correspondente (por exemplo, `v0.0.1`). Baixe a versão desejada, extraia o arquivo se necessário e execute.
+
+## Para desenvolvedores
+
+**Requisitos:** [Godot 4.7](https://godotengine.org/download) (stable).
+
+1. Clone o repositório.
+2. Abra o Godot e importe o `project.godot` da raiz.
+3. Aperte **F5** para rodar.
+
+## Estrutura do projeto
+
+```
+res://
+├── camera/        câmera
+├── components/    componentes reutilizáveis (HealthComponent, Hurtbox, Hitbox)
+├── enemies/       inimigos
+├── HUD/           interface de jogo
+├── levels/        fases e arenas de teste
+├── player/        jogador e animações
+├── shaders/       shaders
+├── systems/       autoloads (Game, InputHandler)
+└── weapons/       armas
+```
+
+## Equipe
+
+| Integrante | Função |
+|---|---|
+| Felipe Martins | Programador A: jogador e UI |
+| Lucas Ricieri | Programador B: mundo e entidades |
+| Ruan Azevedo | Artista técnico |
+
+Todos colaboram no game design.
