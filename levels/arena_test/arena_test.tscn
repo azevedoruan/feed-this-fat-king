@@ -3,16 +3,13 @@
 [ext_resource type="TileSet" uid="uid://dliqgsvbxnfo6" path="res://levels/bosque_penhasco_tiles.tres" id="1_cbbta"]
 [ext_resource type="Script" uid="uid://ciukn0g8de838" path="res://camera/camera_2d.gd" id="1_t8awp"]
 [ext_resource type="PackedScene" uid="uid://cp6ojcknvd2s0" path="res://player/player.tscn" id="2_atl1l"]
-<<<<<<< HEAD
-[ext_resource type="PackedScene" uid="uid://dmht4xvxab2du" path="res://enemies/test/test_inimigo.tscn" id="3_7ffyl"]
-=======
+
 [ext_resource type="Texture2D" uid="uid://d345xo6ge112o" path="res://levels/bosque_dos_ventos/vegetations_bosque.png" id="3_bctcf"]
 [ext_resource type="PackedScene" uid="uid://bx6vhr3tftpgi" path="res://levels/bosque_dos_ventos/elements/top_bound_01.tscn" id="3_hayh0"]
 [ext_resource type="PackedScene" uid="uid://c8ces2anqmxpo" path="res://levels/bosque_dos_ventos/elements/corner_top_bound_01.tscn" id="4_31ccy"]
 [ext_resource type="PackedScene" uid="uid://bmj5yo4ehx66r" path="res://levels/bosque_dos_ventos/elements/side_bound_01.tscn" id="5_xquls"]
 [ext_resource type="PackedScene" uid="uid://dma10b08sr32b" path="res://levels/bosque_dos_ventos/elements/corner_bottom_bound_01.tscn" id="6_xquls"]
 [ext_resource type="PackedScene" uid="uid://b3aw1p7od3bf6" path="res://levels/bosque_dos_ventos/elements/bottom_bound_01.tscn" id="7_t8awp"]
->>>>>>> e1614c6 (map bounds)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_povu2"]
 texture = ExtResource("3_bctcf")
