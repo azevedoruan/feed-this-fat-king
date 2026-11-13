@@ -17,6 +17,7 @@ enum { IDLE, WALK, ATTACKING, DASH }
 @onready var acceleration: float = Game.player_datas.acceleration
 @onready var friction: float = Game.player_datas.friction
 @onready var animation: PlayerAnimation = $PlayerSprite
+@onready var health: HealthComponent = $HealthComponent
 
 var current_state: int = IDLE
 var can_attack: = true
@@ -28,11 +29,11 @@ var current_weapon: Weapon
 func _ready() -> void:
 	InputHandler.release_attack.connect(_on_release_attack)
 	InputHandler.dash_pressed.connect(_on_dash_pressed)
-	
+	health.died.connect(_on_died)
 	var spade_scene := load("res://weapons/spade_weapon.tscn") as PackedScene
 	current_weapon = spade_scene.instantiate()
 	call_deferred("add_child", current_weapon)
-
+	Game.register_player(self)
 
 #########################MOVEMENT################################
 func _physics_process(delta: float) -> void:
@@ -101,3 +102,15 @@ func _start_dash() -> void:
 	animation.play_dash()
 	await animation.animation_finished
 	current_state = IDLE
+
+###################### HEALTH ##########################
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_L:
+			health.take_damage(1)
+		elif event.keycode == KEY_O:
+			health.heal(1)
+
+func _on_died() -> void:
+	queue_free()#Animação de morte

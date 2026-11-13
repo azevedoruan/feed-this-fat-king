@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dsy33edeo54y6"]
+
+[ext_resource type="Script" uid="uid://c2ayjm5sgnlro" path="res://systems/game.gd" id="1_udmc5"]
+[ext_resource type="PackedScene" uid="uid://carqmj7a6rrqd" path="res://HUD/hud.tscn" id="2_xkpjx"]
+
+[node name="Game" type="Node" unique_id=1212980348]
+script = ExtResource("1_udmc5")
+
+[node name="HUD" parent="." unique_id=1479946518 instance=ExtResource("2_xkpjx")]
