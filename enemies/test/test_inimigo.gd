@@ -27,7 +27,8 @@ func _ready() -> void:
 	sprite.material = material_copy
 	material_copy.set_shader_parameter("hue_shift", hue_shift)
 
-	attack_hitbox.monitoring = false
+	attack_hitbox.activate()
+	
 	hurtbox.hit.connect(_on_hit)
 	health.died.connect(_on_died)
 	health_bar.setup(health)
@@ -67,17 +68,16 @@ func _chase() -> void:
 func _start_attack() -> void:
 	state = State.ATTACK
 	next_attack_time = _now() + attack_cooldown
-	# o golpe sai para onde o sprite está virado
 	attack_hitbox.position = sprite.direction_vector() * 50.0
 	# quando tiver a animação: sprite.play_dir("attack")
 
 	await get_tree().create_timer(attack_windup).timeout
 	if state != State.ATTACK:
 		return
-	attack_hitbox.set_deferred("monitoring", true)
+	attack_hitbox.activate()
 
 	await get_tree().create_timer(attack_duration).timeout
-	attack_hitbox.set_deferred("monitoring", false)
+	attack_hitbox.deactivate()
 	if state == State.ATTACK:
 		state = State.CHASE
 
