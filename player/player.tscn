@@ -14,6 +14,8 @@ height = 60.0
 size = Vector2(80, 107)
 
 [node name="Player" type="CharacterBody2D" unique_id=593923174]
+collision_layer = 9
+collision_mask = 9
 script = ExtResource("1_rkbax")
 
 [node name="PlayerSprite" type="AnimatedSprite2D" parent="." unique_id=2110065278]
@@ -22,8 +24,7 @@ animation = &"idle_down"
 script = ExtResource("3_g1dw6")
 
 [node name="PlayerCollision" type="CollisionShape2D" parent="." unique_id=1572234854]
-visible = false
-position = Vector2(0, 23)
+position = Vector2(0, 22)
 shape = SubResource("CapsuleShape2D_marfr")
 
 [node name="HurtboxComponent" type="Area2D" parent="." unique_id=582419455]

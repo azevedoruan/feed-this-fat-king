@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dma10b08sr32b"]
+
+[ext_resource type="Texture2D" uid="uid://3kpgqsmcw8n3" path="res://levels/bosque_dos_ventos/bosque_bounds.png" id="1_trqfs"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_veryn"]
+atlas = ExtResource("1_trqfs")
+region = Rect2(800, 800, 320, 320)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_veryn"]
+size = Vector2(152.91348, 322.44073)
+
+[node name="CornerBottom_bound_01" type="Sprite2D" unique_id=776145877]
+texture = SubResource("AtlasTexture_veryn")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1917604064]
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1315043787]
+position = Vector2(-2.436924, 3.5630684)
+rotation = 1.0471976
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("RectangleShape2D_veryn")
