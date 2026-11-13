@@ -32,7 +32,6 @@ func attack(direction: int) -> void:
 func _activate() -> void:
 	sprites.visible = true
 	pivot.call_deferred("add_child", hitbox)
-
 func _disable() -> void:
 	sprites.stop()
 	sprites.visible = false

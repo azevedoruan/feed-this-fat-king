@@ -57,14 +57,15 @@ func _physics_process(delta: float) -> void:
 			move_and_slide()
 
 func _movement_process(input_vector: Vector2, delta: float) -> void:
+	knockback_velocity = knockback_velocity.move_toward(Vector2.ZERO, knockback_decay * delta)
 	if input_vector != Vector2.ZERO:
 		velocity = velocity.move_toward(input_vector * max_speed, acceleration * delta)
-		knockback_velocity = knockback_velocity.move_toward(Vector2.ZERO, knockback_decay * delta)
 		current_state = WALK
 	else:
 		velocity = velocity.move_toward(Vector2.ZERO, friction * delta)
-		knockback_velocity = knockback_velocity.move_toward(Vector2.ZERO, knockback_decay * delta)
 		current_state = IDLE
+	if knockback_velocity.length() > 1.0:
+		velocity = knockback_velocity
 	move_and_slide()
 
 
