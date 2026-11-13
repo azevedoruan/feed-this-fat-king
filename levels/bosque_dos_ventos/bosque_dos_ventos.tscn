@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dputkqwinvw7c" path="res://shaders/filters.tscn" id="1_ppgal"]
 [ext_resource type="Script" uid="uid://ciukn0g8de838" path="res://camera/camera_2d.gd" id="2_5y8aw"]
 [ext_resource type="TileSet" uid="uid://dliqgsvbxnfo6" path="res://levels/bosque_penhasco_tiles.tres" id="2_ppgal"]
+[ext_resource type="PackedScene" uid="uid://carqmj7a6rrqd" path="res://HUD/hud.tscn" id="6_oerfb"]
 
 [node name="BosqueDosVentos" type="Node2D" unique_id=1339136846]
 
@@ -20,3 +21,5 @@ tile_set = ExtResource("2_ppgal")
 
 [node name="Player" parent="Floor1" unique_id=593923174 instance=ExtResource("1_gmqlg")]
 position = Vector2(641, 494)
+
+[node name="Hud" parent="Floor1" unique_id=1479946518 instance=ExtResource("6_oerfb")]
