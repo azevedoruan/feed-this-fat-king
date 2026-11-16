@@ -2,9 +2,12 @@
 
 [ext_resource type="Script" uid="uid://nkmhebm6dxuo" path="res://HUD/heartbar.gd" id="1_ql3w4"]
 
-[node name="Heartbar" type="Node2D" unique_id=38318113]
+[node name="Heartbar" type="Control" unique_id=1585639033]
+layout_mode = 3
+anchors_preset = 0
 
 [node name="HeartBar" type="HBoxContainer" parent="." unique_id=1946897796]
+layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("1_ql3w4")

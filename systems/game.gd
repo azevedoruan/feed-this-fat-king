@@ -4,9 +4,11 @@ extends Node
 
 enum { UP, DOWN, LEFT, RIGHT }
 
+@onready var hud: HUD = $HUD
+
 var player_datas: PlayerDatas
 var player: Player
-@onready var hud: HUD = $HUD
+var current_checkpoint: Vector2
 
 func _ready() -> void:
 	player_datas = PlayerDatas.new()
@@ -14,4 +16,5 @@ func _ready() -> void:
 
 func register_player(new_player: Player) -> void:
 	player = new_player
+	current_checkpoint = player.global_position # Posição inicial do player (por enquanto)
 	hud.setup(player.health)
