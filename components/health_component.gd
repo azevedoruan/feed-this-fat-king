@@ -14,6 +14,7 @@ var is_dead: bool = false
 func _ready() -> void:
 	current_health = max_health
 	is_dead = false
+
 func take_damage(amount: int) -> void:
 	if is_dead or amount <= 0:
 		return

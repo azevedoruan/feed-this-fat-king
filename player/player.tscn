@@ -8,26 +8,28 @@
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_marfr"]
 radius = 24.0
-height = 60.0
+height = 48.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oh10f"]
-size = Vector2(80, 107)
+size = Vector2(60, 59)
 
-[node name="Player" type="CharacterBody2D" unique_id=593923174]
+[node name="Player" type="CharacterBody2D" unique_id=593923174 groups=["hole faller"]]
 collision_layer = 9
-collision_mask = 9
 script = ExtResource("1_rkbax")
 
 [node name="PlayerSprite" type="AnimatedSprite2D" parent="." unique_id=2110065278]
 sprite_frames = ExtResource("2_g1dw6")
 animation = &"idle_down"
+offset = Vector2(0, -36)
 script = ExtResource("3_g1dw6")
 
 [node name="PlayerCollision" type="CollisionShape2D" parent="." unique_id=1572234854]
-position = Vector2(0, 22)
+position = Vector2(0, -4)
 shape = SubResource("CapsuleShape2D_marfr")
+debug_color = Color(0, 0.6, 0.7019608, 0.19607843)
 
 [node name="HurtboxComponent" type="Area2D" parent="." unique_id=582419455]
+position = Vector2(0, -23)
 collision_layer = 32
 collision_mask = 0
 script = ExtResource("4_qjkh3")
@@ -35,8 +37,9 @@ invincibility_time = 0.8
 metadata/_custom_type_script = "uid://c745gmtwno3y4"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent" unique_id=1212626533]
-position = Vector2(-3, 1.5)
+position = Vector2(0, 11.5)
 shape = SubResource("RectangleShape2D_oh10f")
+debug_color = Color(0.54901963, 0.5647059, 0.05882353, 0.19607843)
 
 [node name="HealthComponent" type="Node" parent="." unique_id=404038774]
 script = ExtResource("4_yw30f")

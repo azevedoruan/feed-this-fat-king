@@ -22,25 +22,52 @@ enum { IDLE, WALK, ATTACKING, DASH }
 @onready var hurtbox: HurtboxComponent = $HurtboxComponent
 
 var current_state: int = IDLE
-var can_attack: = true
+var can_move := true
+var can_attack := true
 var can_dash := true
 var dash_time_left := 0.0
 var dash_direction := Vector2.DOWN
 var current_weapon: Weapon
 var knockback_velocity := Vector2.ZERO
 
+func fall_in_hole(pos: Node2D = null) -> void:
+	if current_state in [DASH]:
+		return
+	
+	var posfall: Vector2 = pos.global_position if pos else global_position
+	global_position = posfall
+	var tween := create_tween()
+	animation.play_falling()
+	can_move = false
+	velocity = Vector2.ZERO
+	tween.tween_property(animation, "modulate", Color.TRANSPARENT, 0.5)
+	tween.tween_callback(func():
+			respawn(Game.current_checkpoint)
+	).set_delay(0.25)
+
+func respawn(pos: Vector2) -> void:
+	print("animação piscando")
+	global_position = pos
+	animation.modulate = Color.WHITE
+	can_move = true
+
 func _ready() -> void:
 	InputHandler.release_attack.connect(_on_release_attack)
 	InputHandler.dash_pressed.connect(_on_dash_pressed)
 	hurtbox.hit.connect(_on_hit)
 	health.died.connect(_on_died)
+	
 	var spade_scene := load("res://weapons/spade_weapon.tscn") as PackedScene
 	current_weapon = spade_scene.instantiate()
 	call_deferred("add_child", current_weapon)
+	
 	Game.register_player(self)
 
 #########################MOVEMENT################################
 func _physics_process(delta: float) -> void:
+	if not can_move:
+		return
+	
 	var input_vector: Vector2 = InputHandler.movement_direction
 	match(current_state):
 		IDLE:

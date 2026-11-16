@@ -3,7 +3,7 @@
 [ext_resource type="TileSet" uid="uid://dliqgsvbxnfo6" path="res://levels/bosque_penhasco_tiles.tres" id="1_cbbta"]
 [ext_resource type="Script" uid="uid://ciukn0g8de838" path="res://camera/camera_2d.gd" id="1_t8awp"]
 [ext_resource type="PackedScene" uid="uid://cp6ojcknvd2s0" path="res://player/player.tscn" id="2_atl1l"]
-
+[ext_resource type="PackedScene" uid="uid://dmht4xvxab2du" path="res://enemies/test/test_inimigo.tscn" id="3_7ffyl"]
 [ext_resource type="Texture2D" uid="uid://d345xo6ge112o" path="res://levels/bosque_dos_ventos/vegetations_bosque.png" id="3_bctcf"]
 [ext_resource type="PackedScene" uid="uid://bx6vhr3tftpgi" path="res://levels/bosque_dos_ventos/elements/top_bound_01.tscn" id="3_hayh0"]
 [ext_resource type="PackedScene" uid="uid://c8ces2anqmxpo" path="res://levels/bosque_dos_ventos/elements/corner_top_bound_01.tscn" id="4_31ccy"]
@@ -110,3 +110,6 @@ position = Vector2(360, 880)
 
 [node name="Bottom_bound_02" parent="." unique_id=616903100 instance=ExtResource("7_t8awp")]
 position = Vector2(952, 880)
+
+[node name="TestInimigo" parent="." unique_id=242370267 instance=ExtResource("3_7ffyl")]
+position = Vector2(456, 425)

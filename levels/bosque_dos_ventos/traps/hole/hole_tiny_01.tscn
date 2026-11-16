@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://br4bwaf63lnfw"]
+
+[ext_resource type="Texture2D" uid="uid://cn7joxdwslb8p" path="res://levels/bosque_dos_ventos/sprites_traps_bosque_dos_ventos.png" id="1_o67qj"]
+[ext_resource type="Script" uid="uid://crvw2tehhvyvs" path="res://levels/bosque_dos_ventos/traps/hole/hole.gd" id="2_ospia"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_veryn"]
+atlas = ExtResource("1_o67qj")
+region = Rect2(0, 0, 80, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_veryn"]
+size = Vector2(12, 12)
+
+[node name="Hole_tiny_01" type="Sprite2D" unique_id=639327697 node_paths=PackedStringArray("position_to_fall")]
+texture = SubResource("AtlasTexture_veryn")
+offset = Vector2(40, 40)
+script = ExtResource("2_ospia")
+position_to_fall = NodePath("PositionToFall")
+
+[node name="HoleArea" type="Area2D" parent="." unique_id=1349758833]
+position = Vector2(40, 32)
+collision_layer = 0
+collision_mask = 8
+monitorable = false
+
+[node name="HoleDetector" type="CollisionShape2D" parent="HoleArea" unique_id=613034464]
+shape = SubResource("RectangleShape2D_veryn")
+
+[node name="PositionToFall" type="Marker2D" parent="." unique_id=737863232]
+position = Vector2(40, 56)
+
+[connection signal="body_entered" from="HoleArea" to="." method="_on_hole_area_body_entered"]

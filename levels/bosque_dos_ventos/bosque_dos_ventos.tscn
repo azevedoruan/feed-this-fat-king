@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cp6ojcknvd2s0" path="res://player/player.tscn" id="1_gmqlg"]
 [ext_resource type="PackedScene" uid="uid://dputkqwinvw7c" path="res://shaders/filters.tscn" id="1_ppgal"]
-[ext_resource type="Script" uid="uid://ciukn0g8de838" path="res://camera/camera_2d.gd" id="2_5y8aw"]
+[ext_resource type="PackedScene" uid="uid://ctbvf6tsuf0c" path="res://camera/camera_player.tscn" id="2_6o1et"]
 [ext_resource type="TileSet" uid="uid://dliqgsvbxnfo6" path="res://levels/bosque_penhasco_tiles.tres" id="2_ppgal"]
 [ext_resource type="Texture2D" uid="uid://d345xo6ge112o" path="res://levels/bosque_dos_ventos/vegetations_bosque.png" id="3_5p80l"]
 [ext_resource type="Texture2D" uid="uid://3kpgqsmcw8n3" path="res://levels/bosque_dos_ventos/bosque_bounds.png" id="6_6o1et"]
@@ -73,10 +73,8 @@ sources/0 = SubResource("TileSetAtlasSource_oerfb")
 
 [node name="Filters" parent="." unique_id=83533921 instance=ExtResource("1_ppgal")]
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=2144375720 node_paths=PackedStringArray("player_node")]
+[node name="Camera2D" parent="." unique_id=219824831 instance=ExtResource("2_6o1et")]
 position = Vector2(1920, 1200)
-script = ExtResource("2_5y8aw")
-player_node = NodePath("../Enviroment/Vegetations/Player")
 
 [node name="Enviroment" type="Node2D" parent="." unique_id=1535198019]
 y_sort_enabled = true

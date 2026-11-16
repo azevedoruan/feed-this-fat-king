@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://ctbvf6tsuf0c"]
+
+[ext_resource type="Script" uid="uid://ciukn0g8de838" path="res://camera/camera_2d.gd" id="1_cepni"]
+
+[node name="Camera2D" type="Camera2D" unique_id=219824831 node_paths=PackedStringArray("player_node")]
+script = ExtResource("1_cepni")
+player_node = NodePath("")
