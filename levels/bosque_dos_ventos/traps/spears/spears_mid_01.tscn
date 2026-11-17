@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://gngm2le5l7qj"]
+
+[ext_resource type="Texture2D" uid="uid://cn7joxdwslb8p" path="res://levels/bosque_dos_ventos/sprites_traps_bosque_dos_ventos.png" id="1_cw5o5"]
+[ext_resource type="Script" uid="uid://dg5f2qyee1u51" path="res://levels/bosque_dos_ventos/traps/spears/spears.gd" id="2_idi0p"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_veryn"]
+atlas = ExtResource("1_cw5o5")
+region = Rect2(80, 0, 160, 160)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xfrcn"]
+radius = 32.0
+height = 111.99999
+
+[node name="Spears_mid_01" type="Sprite2D" unique_id=1724148735]
+texture = SubResource("AtlasTexture_veryn")
+offset = Vector2(80, 80)
+script = ExtResource("2_idi0p")
+
+[node name="HitArea" type="Area2D" parent="." unique_id=1955750336]
+position = Vector2(80, 80)
+collision_layer = 0
+collision_mask = 40
+monitorable = false
+
+[node name="HitCollision" type="CollisionShape2D" parent="HitArea" unique_id=291569941]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_xfrcn")
+
+[connection signal="area_entered" from="HitArea" to="." method="_on_hit_area_area_entered"]

@@ -20,6 +20,7 @@ enum { IDLE, WALK, ATTACKING, DASH }
 @onready var animation: PlayerAnimation = $PlayerSprite
 @onready var health: HealthComponent = $HealthComponent
 @onready var hurtbox: HurtboxComponent = $HurtboxComponent
+@onready var collision: CollisionShape2D = $PlayerCollision
 
 var current_state: int = IDLE
 var can_move := true
@@ -29,27 +30,31 @@ var dash_time_left := 0.0
 var dash_direction := Vector2.DOWN
 var current_weapon: Weapon
 var knockback_velocity := Vector2.ZERO
+var anim_end_pending: Tween
 
 func fall_in_hole(pos: Node2D = null) -> void:
 	if current_state in [DASH]:
 		return
 	
-	var posfall: Vector2 = pos.global_position if pos else global_position
-	global_position = posfall
-	var tween := create_tween()
+	var fallpos: Vector2 = pos.global_position if pos else global_position
+	global_position = fallpos
 	animation.play_falling()
 	can_move = false
 	velocity = Vector2.ZERO
+	health.take_damage(1)
+	var tween := create_tween()
 	tween.tween_property(animation, "modulate", Color.TRANSPARENT, 0.5)
 	tween.tween_callback(func():
-			respawn(Game.current_checkpoint)
+		respawn(Game.current_checkpoint)
 	).set_delay(0.25)
+
 
 func respawn(pos: Vector2) -> void:
 	print("animação piscando")
 	global_position = pos
 	animation.modulate = Color.WHITE
 	can_move = true
+
 
 func _ready() -> void:
 	InputHandler.release_attack.connect(_on_release_attack)
@@ -63,7 +68,7 @@ func _ready() -> void:
 	
 	Game.register_player(self)
 
-#########################MOVEMENT################################
+
 func _physics_process(delta: float) -> void:
 	if not can_move:
 		return
@@ -83,20 +88,22 @@ func _physics_process(delta: float) -> void:
 			velocity = velocity.move_toward(Vector2.ZERO, acceleration * delta)
 			move_and_slide()
 
+
 func _movement_process(input_vector: Vector2, delta: float) -> void:
 	knockback_velocity = knockback_velocity.move_toward(Vector2.ZERO, knockback_decay * delta)
+	
 	if input_vector != Vector2.ZERO:
 		velocity = velocity.move_toward(input_vector * max_speed, acceleration * delta)
 		current_state = WALK
 	else:
 		velocity = velocity.move_toward(Vector2.ZERO, friction * delta)
 		current_state = IDLE
+	
 	if knockback_velocity.length() > 1.0:
 		velocity = knockback_velocity
 	move_and_slide()
 
 
-#########################ATTACK################################
 func _on_release_attack() -> void:
 	if current_state in [ATTACKING, DASH] or not can_attack:
 		return
@@ -114,7 +121,6 @@ func _attack() -> void:
 	can_attack = true
 
 
-#########################DASH################################
 func _on_dash_pressed() -> void:
 	if not can_dash or current_state in [ATTACKING, DASH]:
 		return
@@ -134,10 +140,19 @@ func _start_dash() -> void:
 	velocity += dash_direction * DASH_STRENGHT
 	current_state = DASH
 	animation.play_dash()
-	await animation.animation_finished
+	if anim_end_pending:
+		anim_end_pending.kill()
+	anim_end_pending = create_tween()
+	anim_end_pending.tween_await(animation.animation_finished)
+	anim_end_pending.tween_callback(_end_dash)
+
+
+func _end_dash() -> void:
+	# Gambiarra para caso o player tenha finalizado o dash já dentro de uma área, ela possa detecta-lo.
+	collision.set_deferred("disabled", true)
+	collision.set_deferred("disabled", false)
 	current_state = IDLE
 
-###################### HEALTH ##########################
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
@@ -146,8 +161,17 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif event.keycode == KEY_O:
 			health.heal(1)
 
+
 func _on_died() -> void:
-	queue_free()#Animação de morte
+	#queue_free()#Animação de morte
+	var tween: Tween = create_tween()
+	tween.tween_callback(func(): Game.back_to_main_manu()).set_delay(0.5)
+
 
 func _on_hit(_damage: int, source_position: Vector2, force: float) -> void:
+	if current_state == DASH and anim_end_pending:
+		velocity = Vector2.ZERO
+		anim_end_pending.kill()
+		_end_dash()
+	
 	knockback_velocity = (global_position - source_position).normalized() * force
