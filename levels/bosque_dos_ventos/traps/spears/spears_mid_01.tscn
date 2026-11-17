@@ -13,7 +13,7 @@ height = 111.99999
 
 [node name="Spears_mid_01" type="Sprite2D" unique_id=1724148735]
 texture = SubResource("AtlasTexture_veryn")
-offset = Vector2(80, 80)
+centered = false
 script = ExtResource("2_idi0p")
 
 [node name="HitArea" type="Area2D" parent="." unique_id=1955750336]

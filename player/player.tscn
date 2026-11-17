@@ -14,7 +14,7 @@ height = 48.0
 size = Vector2(60, 59)
 
 [node name="Player" type="CharacterBody2D" unique_id=593923174 groups=["hole faller"]]
-collision_layer = 9
+collision_layer = 11
 script = ExtResource("1_rkbax")
 
 [node name="PlayerSprite" type="AnimatedSprite2D" parent="." unique_id=2110065278]
