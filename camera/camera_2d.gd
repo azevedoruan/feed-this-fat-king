@@ -17,7 +17,7 @@ func _process(_delta: float) -> void:
 
 
 func set_screen_position() -> void:
-	var player_pos := player_node.global_position
+	var player_pos := player_node.global_position if player_node else Vector2.ZERO
 	matrix_index = Vector2(floor(player_pos.x / screen_size.x), floor(player_pos.y / screen_size.y))
 	var x: float = floor(player_pos.x / screen_size.x) * screen_size.x + screen_size.x / 2
 	var y: float = floor(player_pos.y / screen_size.y) * screen_size.y + screen_size.y / 2

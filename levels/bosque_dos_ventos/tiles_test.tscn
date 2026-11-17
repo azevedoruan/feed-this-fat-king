@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://djrg6iixj0wts" path="res://levels/bosque_dos_ventos/tiles_floor_bosque_dos_ventos.png" id="2_qvbfd"]
 [ext_resource type="Texture2D" uid="uid://cgmllx1j4hc5o" path="res://levels/bosque_dos_ventos/bounds_bush_01.png" id="3_wipbk"]
 [ext_resource type="Texture2D" uid="uid://dylgk6eyvk7vd" path="res://levels/bosque_dos_ventos/tiles_obstacles_bosque_dos_ventos.png" id="4_wipbk"]
+[ext_resource type="PackedScene" uid="uid://gngm2le5l7qj" path="res://levels/bosque_dos_ventos/traps/spears/spears_mid_01.tscn" id="6_xfrcn"]
 [ext_resource type="PackedScene" uid="uid://br4bwaf63lnfw" path="res://levels/bosque_dos_ventos/traps/hole/hole_tiny_01.tscn" id="7_w242j"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xfrcn"]
@@ -144,6 +145,9 @@ tile_set = SubResource("TileSet_mdmow")
 [node name="Player" parent="Environment/Obstacles" unique_id=593923174 instance=ExtResource("2_fw785")]
 y_sort_enabled = true
 position = Vector2(480, 464)
+
+[node name="Spears_mid_01" parent="Environment/Obstacles" unique_id=1724148735 instance=ExtResource("6_xfrcn")]
+position = Vector2(478, 200)
 
 [node name="Camera2D" parent="." unique_id=219824831 node_paths=PackedStringArray("player_node") instance=ExtResource("1_t5sxb")]
 position = Vector2(640, 400)
