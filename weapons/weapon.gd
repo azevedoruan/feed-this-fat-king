@@ -13,6 +13,7 @@ func _ready() -> void:
 	sprites.animation_finished.connect(_disable)
 	_disable()
 
+
 func attack(direction: int) -> void:
 	_activate()
 	match(direction):
@@ -29,9 +30,12 @@ func attack(direction: int) -> void:
 			sprites.play("attacking")
 			pivot.set_rotation(deg_to_rad(DOWN_DEG))
 
+
 func _activate() -> void:
 	sprites.visible = true
 	pivot.call_deferred("add_child", hitbox)
+
+
 func _disable() -> void:
 	sprites.stop()
 	sprites.visible = false

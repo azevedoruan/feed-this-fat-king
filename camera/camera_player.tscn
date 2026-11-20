@@ -1,7 +1,51 @@
 [gd_scene format=3 uid="uid://ctbvf6tsuf0c"]
 
 [ext_resource type="Script" uid="uid://ciukn0g8de838" path="res://camera/camera_2d.gd" id="1_cepni"]
+[ext_resource type="Texture2D" uid="uid://fc1lps2v8bxa" path="res://levels/bosque_dos_ventos/tiles_leafs_bosque_dos_ventos.png" id="2_xqi2d"]
+[ext_resource type="PackedScene" uid="uid://dputkqwinvw7c" path="res://shaders/filters.tscn" id="3_dcl01"]
 
-[node name="Camera2D" type="Camera2D" unique_id=219824831 node_paths=PackedStringArray("player_node")]
+[sub_resource type="AtlasTexture" id="AtlasTexture_cepni"]
+atlas = ExtResource("2_xqi2d")
+region = Rect2(40, 0, 40, 40)
+
+[sub_resource type="Curve" id="Curve_cepni"]
+_data = [Vector2(0, 0), 0.0, 8.222384e-07, 0, 0, Vector2(0.1, 1), 0.0, 0.0, 0, 0, Vector2(0.7, 1), -9.110032e-07, -9.110032e-07, 0, 0, Vector2(0.9925651, 0.01000011), -8.667769, 0.0, 0, 0]
+point_count = 4
+metadata/_snap_enabled = true
+
+[sub_resource type="CurveTexture" id="CurveTexture_qvbfd"]
+curve = SubResource("Curve_cepni")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_xqi2d"]
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(640, 200, 1)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+direction = Vector3(-1, 0, 0)
+spread = 180.0
+angular_velocity_min = -25.000015
+angular_velocity_max = 24.999983
+orbit_velocity_min = 9.49949e-08
+orbit_velocity_max = 0.025000095
+radial_velocity_min = -2.2351742e-05
+radial_velocity_max = -2.2351742e-05
+gravity = Vector3(-10, 5, 0)
+linear_accel_min = 4.9999976
+linear_accel_max = 4.9999976
+radial_accel_min = -2.2351742e-06
+radial_accel_max = 9.999997
+tangential_accel_min = -2.2351742e-06
+tangential_accel_max = -2.2351742e-06
+alpha_curve = SubResource("CurveTexture_qvbfd")
+
+[node name="Camera2D" type="Camera2D" unique_id=219824831]
 script = ExtResource("1_cepni")
-player_node = NodePath("")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1423950122]
+position = Vector2(293, -231)
+amount = 10
+texture = SubResource("AtlasTexture_cepni")
+lifetime = 10.0
+process_material = SubResource("ParticleProcessMaterial_xqi2d")
+
+[node name="Filters" parent="." unique_id=83533921 instance=ExtResource("3_dcl01")]

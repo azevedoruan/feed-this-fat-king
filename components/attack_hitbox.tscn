@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cm160qch0hfaq"]
+
+[ext_resource type="Script" uid="uid://c82dtd4ogvt5s" path="res://systems/hitbox_component.gd" id="1_teq7i"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bvgp5"]
+radius = 16.0
+
+[node name="AttackHitbox" type="Area2D" unique_id=1252152540]
+collision_layer = 0
+collision_mask = 32
+script = ExtResource("1_teq7i")
+metadata/_custom_type_script = "uid://c82dtd4ogvt5s"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=123396328]
+shape = SubResource("CircleShape2D_bvgp5")
+debug_color = Color(0.9882353, 0.10980392, 0, 0.09803922)
