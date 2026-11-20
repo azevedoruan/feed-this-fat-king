@@ -35,6 +35,7 @@ func _ready() -> void:
 	sprite.play_dir("idle")
 
 func _physics_process(delta: float) -> void:
+	
 	match state:
 		State.CHASE:
 			_chase()
@@ -51,8 +52,8 @@ func _chase() -> void:
 		velocity = Vector2.ZERO
 		sprite.play_dir("idle")
 		return
-
-	var to_player := Game.player.global_position - global_position
+	
+	var to_player: Vector2 = Game.player.global_position - global_position
 	sprite.face(to_player)
 
 	if to_player.length() <= attack_range:

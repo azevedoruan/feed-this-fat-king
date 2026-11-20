@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://oid1m0pwvehg"]
+
+[ext_resource type="Script" uid="uid://chawoy6ja71fr" path="res://enemies/bosque_devil/bosque_devil.gd" id="1_y7cya"]
+[ext_resource type="Texture2D" uid="uid://ctt3mm8s18vhw" path="res://icon.svg" id="2_8uo6x"]
+[ext_resource type="PackedScene" uid="uid://tn7sr77m8yx2" path="res://components/health_component.tscn" id="2_vivtv"]
+[ext_resource type="PackedScene" uid="uid://b3isn4hr7cgre" path="res://components/hurtbox_component.tscn" id="4_yf6yh"]
+[ext_resource type="Script" uid="uid://c82dtd4ogvt5s" path="res://systems/hitbox_component.gd" id="5_yf6yh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bvgp5"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_veryn"]
+radius = 40.12
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_marfr"]
+radius = 443.1907
+
+[node name="BosqueDevil" type="CharacterBody2D" unique_id=634876145]
+collision_layer = 4
+collision_mask = 32
+script = ExtResource("1_y7cya")
+speed = 75.0
+
+[node name="HealthComponent" parent="." unique_id=1455847838 instance=ExtResource("2_vivtv")]
+max_health = 5
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1812367747]
+texture = ExtResource("2_8uo6x")
+
+[node name="AttackHitbox" type="Area2D" parent="." unique_id=1252152540 node_paths=PackedStringArray("source_node")]
+scale = Vector2(3, 3)
+collision_layer = 0
+collision_mask = 32
+script = ExtResource("5_yf6yh")
+knockback_force = 600.0
+source_node = NodePath("..")
+metadata/_custom_type_script = "uid://c82dtd4ogvt5s"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox" unique_id=123396328]
+shape = SubResource("CircleShape2D_bvgp5")
+debug_color = Color(0.9882353, 0.10980392, 0, 0.09803922)
+
+[node name="HurtboxComponent" parent="." unique_id=1499345079 node_paths=PackedStringArray("health_component") instance=ExtResource("4_yf6yh")]
+health_component = NodePath("../HealthComponent")
+invincibility_time = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1382909267]
+shape = SubResource("CircleShape2D_veryn")
+
+[node name="PlayerDetectorArea" type="Area2D" parent="." unique_id=1053139841]
+collision_layer = 0
+collision_mask = 2
+
+[node name="PlayerDetectorCollision" type="CollisionShape2D" parent="PlayerDetectorArea" unique_id=368820453]
+shape = SubResource("CircleShape2D_marfr")
+debug_color = Color(0.64705884, 0.52156866, 0.023529412, 0.09803922)
+
+[connection signal="body_entered" from="PlayerDetectorArea" to="." method="_on_player_detector_area_body_entered"]
+[connection signal="body_exited" from="PlayerDetectorArea" to="." method="_on_player_detector_area_body_exited"]

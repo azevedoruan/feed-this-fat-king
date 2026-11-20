@@ -2,12 +2,12 @@
 
 [ext_resource type="Shader" uid="uid://562v8y11xyy8" path="res://enemies/test/enemy_tint.gdshader" id="1_1mvvw"]
 [ext_resource type="Script" uid="uid://d02061x104jmn" path="res://enemies/test/test_inimigo.gd" id="1_4nnvh"]
-[ext_resource type="Script" uid="uid://brwd4pbjk1gqy" path="res://components/health_component.gd" id="1_o34gi"]
 [ext_resource type="Texture2D" uid="uid://f47h0hlt2hkj" path="res://enemies/inimigoparado.png" id="1_wh6yh"]
 [ext_resource type="Texture2D" uid="uid://ddlo6ofgedd3w" path="res://player/walk.png" id="4_lb42f"]
-[ext_resource type="Script" uid="uid://c745gmtwno3y4" path="res://systems/hurtbox_component.gd" id="5_j0v26"]
 [ext_resource type="Script" uid="uid://d0pmmfrb35qnk" path="res://enemies/test/enemy_animation.gd" id="5_lb42f"]
-[ext_resource type="Script" uid="uid://c82dtd4ogvt5s" path="res://systems/hitbox_component.gd" id="6_4nnvh"]
+[ext_resource type="PackedScene" uid="uid://tn7sr77m8yx2" path="res://components/health_component.tscn" id="6_n055a"]
+[ext_resource type="PackedScene" uid="uid://b3isn4hr7cgre" path="res://components/hurtbox_component.tscn" id="7_n055a"]
+[ext_resource type="PackedScene" uid="uid://cm160qch0hfaq" path="res://components/attack_hitbox.tscn" id="8_n055a"]
 [ext_resource type="Script" uid="uid://nkmhebm6dxuo" path="res://HUD/heartbar.gd" id="9_n055a"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_spvhh"]
@@ -288,12 +288,6 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_7ffyl"]
 radius = 17.31
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_bvgp5"]
-size = Vector2(111, 139)
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_bvgp5"]
-radius = 16.0
-
 [node name="TestInimigo" type="CharacterBody2D" unique_id=242370267]
 collision_layer = 4
 script = ExtResource("1_4nnvh")
@@ -308,30 +302,11 @@ script = ExtResource("5_lb42f")
 position = Vector2(2, 46)
 shape = SubResource("CircleShape2D_7ffyl")
 
-[node name="HealthComponent" type="Node" parent="." unique_id=2062122849]
-script = ExtResource("1_o34gi")
-metadata/_custom_type_script = "uid://brwd4pbjk1gqy"
+[node name="HealthComponent" parent="." unique_id=1455847838 instance=ExtResource("6_n055a")]
 
-[node name="HurtboxComponent" type="Area2D" parent="." unique_id=1184726452 node_paths=PackedStringArray("health_component")]
-collision_layer = 16
-collision_mask = 0
-script = ExtResource("5_j0v26")
-health_component = NodePath("../HealthComponent")
-metadata/_custom_type_script = "uid://c745gmtwno3y4"
+[node name="HurtboxComponent" parent="." unique_id=1499345079 instance=ExtResource("7_n055a")]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent" unique_id=940087806]
-position = Vector2(-1, 1)
-shape = SubResource("RectangleShape2D_bvgp5")
-
-[node name="AttackHitbox" type="Area2D" parent="." unique_id=2052457794]
-collision_layer = 0
-collision_mask = 32
-script = ExtResource("6_4nnvh")
-metadata/_custom_type_script = "uid://c82dtd4ogvt5s"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox" unique_id=1566016596]
-position = Vector2(-8, 3)
-shape = SubResource("CircleShape2D_bvgp5")
+[node name="AttackHitbox" parent="." unique_id=1252152540 instance=ExtResource("8_n055a")]
 
 [node name="HeartBar" type="HBoxContainer" parent="." unique_id=2117125187]
 custom_minimum_size = Vector2(48, 0)

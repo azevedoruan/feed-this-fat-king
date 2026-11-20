@@ -4,12 +4,9 @@
 ## @tutorial(Godot Compositions) https://www.youtube.com/watch?v=rCu8vQrdDDI
 class_name Player extends CharacterBody2D
 
-const DASH_STRENGHT: float = 900.0
-
 @export var knockback_decay := 1200.0
 @export var attack_cooldown := 0.14
-@export var dash_speed := 1000.0
-@export var dash_duration := 0.15
+@export var dash_speed := 1250.0
 @export var dash_cooldown := 1.5
 
 enum { IDLE, WALK, ATTACKING, DASH }
@@ -137,7 +134,7 @@ func _direction_to_vector(dir: int) -> Vector2:
 
 func _start_dash() -> void:
 	dash_direction = _direction_to_vector(animation.current_direction)
-	velocity += dash_direction * DASH_STRENGHT
+	velocity = dash_direction * dash_speed
 	current_state = DASH
 	animation.play_dash()
 	if anim_end_pending:
