@@ -5,7 +5,7 @@
 class_name Player extends CharacterBody2D
 
 @export var knockback_decay := 1200.0
-@export var attack_cooldown := 0.14
+@export var attack_cooldown := 0.1
 @export var dash_speed := 1250.0
 @export var dash_cooldown := 1.5
 

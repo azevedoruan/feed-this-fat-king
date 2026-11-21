@@ -39,9 +39,11 @@ tangential_accel_max = -2.2351742e-06
 alpha_curve = SubResource("CurveTexture_qvbfd")
 
 [node name="Camera2D" type="Camera2D" unique_id=219824831]
+position = Vector2(640, 400)
 script = ExtResource("1_cepni")
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1423950122]
+z_index = 10
 position = Vector2(293, -231)
 amount = 10
 texture = SubResource("AtlasTexture_cepni")
