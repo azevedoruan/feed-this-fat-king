@@ -11,15 +11,19 @@ var _player_node: Node2D
 var _last_matrix: Vector2 = Vector2.ZERO
 
 func _ready() -> void:
-	_player_node = Game.player
-	set_screen_position()
-	await get_tree().process_frame
-	position_smoothing_enabled = true
-	position_smoothing_speed = 7.0
+	call_deferred("_initialize_camera")
 
 
 func _process(_delta: float) -> void:
 	set_screen_position()
+
+
+func _initialize_camera() -> void:
+	await get_tree().process_frame # garante que ser chamado no próximo frame
+	_player_node = Game.player
+	set_screen_position()
+	position_smoothing_enabled = true
+	position_smoothing_speed = 7.0
 
 
 func set_screen_position() -> void:

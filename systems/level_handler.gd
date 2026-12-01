@@ -10,24 +10,23 @@ var grid_areas: ArrayMatrix
 var current_grid_pos: Vector2i
 
 func _ready() -> void:
-	cam_player.position_changed.connect(_on_area_changed)
-	_initialize_areas()
+	_prepare_areas()
 	_desactive_all_areas()
-	
+	call_deferred("_initialize_level")
+
+
+func _initialize_level() -> void:
+	cam_player.position_changed.connect(_on_area_changed)
 	var lvl_datas := LevelDTO.new(
 		grid_areas,
 		name,
 		current_grid_pos,
 		cam_player.position_changed
 	)
-	call_deferred("_register_level", lvl_datas)
-
-
-func _register_level(lvl_datas: LevelDTO) -> void:
 	Game.register_level(lvl_datas)
 
 
-func _initialize_areas() -> void:
+func _prepare_areas() -> void:
 	grid_areas = ArrayMatrix.new(grid_width, grid_height)
 	
 	var childreans: Array[Node] = get_children()

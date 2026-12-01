@@ -28,3 +28,8 @@ func set_hud_menu_select() -> void:
 func set_hud_gameplay() -> void:
 	hud_gameplay.visible = true
 	hud_menuselect.visible = false
+
+
+func set_all_menu_desactivated() -> void:
+	hud_gameplay.visible = false
+	hud_menuselect.visible = false
