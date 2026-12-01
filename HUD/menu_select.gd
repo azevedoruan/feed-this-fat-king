@@ -8,7 +8,7 @@ var icon_map_scene: PackedScene = preload("res://HUD/cell_map.tscn")
 var icon_player_scene: PackedScene = preload("res://HUD/player_icon.tscn")
 
 var grid_area_icons: ArrayMatrix
-var _icon_player: TextureRect
+var _icon_player: PlayerIcon
 
 func setup(lvl_datas: LevelDTO) -> void:
 	lvl_datas.on_area_change.connect(_on_visit_map)
@@ -43,4 +43,4 @@ func _on_visit_map(grid_pos: Vector2i) -> void:
 	if _icon_player.get_parent():
 		_icon_player.get_parent().call_deferred("remove_child", _icon_player)
 	map_icon.call_deferred("add_child", _icon_player)
-	_icon_player.visible = true
+	_icon_player.set_blink_on()
