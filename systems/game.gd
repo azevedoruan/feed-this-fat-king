@@ -6,7 +6,7 @@ enum { UP, DOWN, LEFT, RIGHT }
 enum { MAIN_MENU, GAMEPLAY, PAUSE, MENU_SELECT }
 
 @onready var hud: HUD = $HUD
-@onready var gameplay_scene: PackedScene = preload("res://levels/bosque_dos_ventos/tiles_test.tscn") as PackedScene
+@onready var gameplay_scene: PackedScene = preload("res://levels/bosque_dos_ventos/bosque_dos_ventos.tscn") as PackedScene
 @onready var main_menu_scene: PackedScene = preload("res://scenes/main_menu.tscn") as PackedScene
 
 var player_datas: PlayerDatas
@@ -30,12 +30,14 @@ func register_player(new_player: Player) -> void:
 
 func register_level(level_datas: LevelDTO) -> void:
 	current_level_name = level_datas.current_level_name
+	hud.set_hud_gameplay()
 	hud.setup_level_map(level_datas)
-	
-	# Para sincronizar o estado correto do game quando iniciar direto nas cenas de level
-	if OS.has_feature("editor"):
-		if current_level_name != "MainMenu":
-			current_game_state = GAMEPLAY
+	current_game_state = GAMEPLAY
+
+
+func register_main_menu() -> void:
+	hud.set_all_menu_desactivated()
+	current_game_state = MAIN_MENU
 
 
 func playgame() -> void:

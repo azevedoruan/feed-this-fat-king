@@ -54,16 +54,7 @@ func respawn(pos: Vector2) -> void:
 
 
 func _ready() -> void:
-	InputHandler.release_attack.connect(_on_release_attack)
-	InputHandler.dash_pressed.connect(_on_dash_pressed)
-	hurtbox.hit.connect(_on_hit)
-	health.died.connect(_on_died)
-	
-	var spade_scene := load("res://weapons/spade_weapon.tscn") as PackedScene
-	current_weapon = spade_scene.instantiate()
-	call_deferred("add_child", current_weapon)
-	
-	Game.register_player(self)
+	call_deferred("_initialize_player")
 
 
 func _physics_process(delta: float) -> void:
@@ -84,6 +75,19 @@ func _physics_process(delta: float) -> void:
 		DASH:
 			velocity = velocity.move_toward(Vector2.ZERO, acceleration * delta)
 			move_and_slide()
+
+
+func _initialize_player() -> void:
+	InputHandler.release_attack.connect(_on_release_attack)
+	InputHandler.dash_pressed.connect(_on_dash_pressed)
+	hurtbox.hit.connect(_on_hit)
+	health.died.connect(_on_died)
+	
+	var spade_scene := load("res://weapons/spade_weapon.tscn") as PackedScene
+	current_weapon = spade_scene.instantiate()
+	call_deferred("add_child", current_weapon)
+	
+	Game.register_player(self)
 
 
 func _movement_process(input_vector: Vector2, delta: float) -> void:
