@@ -47,7 +47,7 @@ func fall_in_hole(pos: Node2D = null) -> void:
 
 
 func respawn(pos: Vector2) -> void:
-	print("animação piscando")
+	print("TODO animação piscando")
 	global_position = pos
 	animation.modulate = Color.WHITE
 	can_move = true

@@ -1,0 +1,38 @@
+class_name MenuSelect
+extends Control
+
+const OFFSET_AREA_ICON: int = -7
+
+@onready var grid_areas_map_pivot: Control = $Panel/ElementsMargin/Container/Map/MapContainer/GridAreasMap/Pivot
+@onready var icon_map_scene: PackedScene = load("res://HUD/cell_map.tscn")
+
+var grid_area_icons: ArrayMatrix
+
+func setup(lvl_datas: LevelDTO) -> void:
+	lvl_datas.on_area_change.connect(_on_visit_map)
+	var grid_areas := lvl_datas.grid_areas
+	grid_area_icons = ArrayMatrix.new(grid_areas.width, grid_areas.height)
+	
+	for row in range(grid_area_icons.width):
+		for col in range(grid_area_icons.height):
+			var area: Area = grid_areas.get_value(row, col)
+			if area:
+				var area_icon: CellMapIcon = icon_map_scene.instantiate()
+				grid_area_icons.add(area_icon, row, col)
+				grid_areas_map_pivot.call_deferred("add_child", area_icon)
+				area_icon.ready.connect(func():
+					var new_pos := Vector2(
+						row * (area_icon.size.x + OFFSET_AREA_ICON),
+						col * (area_icon.size.y + OFFSET_AREA_ICON)
+					)
+					area_icon.position = new_pos
+					area_icon.set_hidden()
+				)
+	
+	call_deferred("_on_visit_map", lvl_datas.current_grid_pos)
+
+
+func _on_visit_map(grid_pos: Vector2i) -> void:
+	var map_icon: CellMapIcon = grid_area_icons.get_value(grid_pos.x, grid_pos.y)
+	map_icon.set_visited()
+	# TODO definir como vizinhos próximos

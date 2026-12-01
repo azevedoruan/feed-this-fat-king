@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://dgioouwvjvba6"]
+
+[ext_resource type="Script" uid="uid://5106qtxie1r2" path="res://HUD/cell_map.gd" id="1_8cqyb"]
+[ext_resource type="Texture2D" uid="uid://ckt2bwaaqm773" path="res://HUD/ui_textures.png" id="1_i20kd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_veryn"]
+atlas = ExtResource("1_i20kd")
+region = Rect2(590, 320, 50, 30)
+
+[node name="CellMap" type="NinePatchRect" unique_id=1441261930]
+offset_right = 60.0
+offset_bottom = 40.0
+texture = ExtResource("1_i20kd")
+region_rect = Rect2(0, 320, 80, 40)
+patch_margin_left = 20
+patch_margin_top = 20
+patch_margin_right = 10
+patch_margin_bottom = 20
+script = ExtResource("1_8cqyb")
+
+[node name="Background" type="TextureRect" parent="." unique_id=152495560]
+self_modulate = Color(0.42365062, 0.42365065, 0.42365062, 1)
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -3.0
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_veryn")
+expand_mode = 1

@@ -3,6 +3,7 @@
 extends Node
 
 enum { UP, DOWN, LEFT, RIGHT }
+enum { MAIN_MENU, GAMEPLAY, PAUSE, MENU_SELECT }
 
 @onready var hud: HUD = $HUD
 @onready var gameplay_scene: PackedScene = preload("res://levels/bosque_dos_ventos/tiles_test.tscn") as PackedScene
@@ -11,21 +12,54 @@ enum { UP, DOWN, LEFT, RIGHT }
 var player_datas: PlayerDatas
 var player: Player
 var current_checkpoint: Vector2
+var current_game_state: int = MAIN_MENU
+var current_level_name: String
 
 func _ready() -> void:
 	player_datas = PlayerDatas.new()
 	player_datas.initialize()
+	
+	InputHandler.select_pressed.connect(toggle_menu_select)
+
 
 func register_player(new_player: Player) -> void:
 	player = new_player
 	current_checkpoint = player.global_position # Posição inicial do player (por enquanto)
-	hud.setup(player.health)
+	hud.setup_player_health(player.health)
+
+
+func register_level(level_datas: LevelDTO) -> void:
+	current_level_name = level_datas.current_level_name
+	hud.setup_level_map(level_datas)
+	
+	# Para sincronizar o estado correto do game quando iniciar direto nas cenas de level
+	if OS.has_feature("editor"):
+		if current_level_name != "MainMenu":
+			current_game_state = GAMEPLAY
+
 
 func playgame() -> void:
 	get_tree().change_scene_to_packed(gameplay_scene)
+	current_game_state = GAMEPLAY
+
 
 func back_to_main_manu() -> void:
 	get_tree().change_scene_to_packed(main_menu_scene)
+	current_game_state = MAIN_MENU
+
 
 func quit_game() -> void:
 	get_tree().quit()
+
+
+func toggle_menu_select() -> void:
+	if not current_game_state in [GAMEPLAY, MENU_SELECT]:
+		return
+	
+	if current_game_state == MENU_SELECT:
+		hud.set_hud_gameplay()
+		current_game_state = GAMEPLAY
+		return
+	
+	hud.set_hud_menu_select()
+	current_game_state = MENU_SELECT

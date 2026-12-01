@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://de1by800u8lgh"]
+
+[ext_resource type="Script" uid="uid://nkmhebm6dxuo" path="res://HUD/heartbar.gd" id="1_nvt35"]
+
+[node name="Gameplay" type="Control" unique_id=999829889]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=328734325]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="TopContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1224587477]
+layout_mode = 2
+
+[node name="HeartBar" type="HBoxContainer" parent="MarginContainer/TopContainer" unique_id=866057351]
+layout_mode = 2
+script = ExtResource("1_nvt35")
