@@ -150,7 +150,7 @@ func _end_dash() -> void:
 	collision.set_deferred("disabled", false)
 	current_state = IDLE
 
-
+# For TEST. Remove late...
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_L:
@@ -160,9 +160,16 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _on_died() -> void:
-	#queue_free()#Animação de morte
-	var tween: Tween = create_tween()
-	tween.tween_callback(func(): Game.back_to_main_manu()).set_delay(0.5)
+	if anim_end_pending:
+		anim_end_pending.kill()
+	
+	anim_end_pending = create_tween()
+	anim_end_pending.tween_callback(func():
+		set_physics_process(false)
+		animation.play_dead()
+	)
+	anim_end_pending.tween_await(animation.animation_finished)
+	anim_end_pending.tween_callback(func(): Game.back_to_main_manu()).set_delay(2.0)
 
 
 func _on_hit(_damage: int, source_position: Vector2, force: float) -> void:
