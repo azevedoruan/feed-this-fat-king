@@ -1,7 +1,30 @@
 class_name HUD
 extends CanvasLayer
 
-@onready var heart_bar: HeartBar = $MarginContainer/HeartBar
+@onready var hud_gameplay: Control = $Gameplay
+@onready var hud_menuselect: MenuSelect = $MenuSelect
 
-func setup(health: HealthComponent) -> void:
+var heart_bar: HeartBar
+
+
+func _ready() -> void:
+	heart_bar = hud_gameplay.get_node("MarginContainer/TopContainer/HeartBar")
+	set_hud_gameplay()
+
+
+func setup_player_health(health: HealthComponent) -> void:
 	heart_bar.setup(health)
+
+
+func setup_level_map(lvl_datas: LevelDTO) -> void:
+	hud_menuselect.setup(lvl_datas)
+
+
+func set_hud_menu_select() -> void:
+	hud_gameplay.visible = false
+	hud_menuselect.visible = true
+
+
+func set_hud_gameplay() -> void:
+	hud_gameplay.visible = true
+	hud_menuselect.visible = false

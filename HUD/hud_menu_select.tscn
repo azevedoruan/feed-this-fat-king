@@ -1,0 +1,130 @@
+[gd_scene format=3 uid="uid://btxcy1xuok4ge"]
+
+[ext_resource type="Script" uid="uid://bir7mfqa4koqk" path="res://HUD/menu_select.gd" id="1_daia4"]
+[ext_resource type="Texture2D" uid="uid://ckt2bwaaqm773" path="res://HUD/ui_textures.png" id="1_iwvl8"]
+[ext_resource type="Theme" uid="uid://pl4sugwgtfs3" path="res://HUD/themes/titles.tres" id="2_o45tb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_marfr"]
+atlas = ExtResource("1_iwvl8")
+region = Rect2(320, 320, 320, 160)
+
+[node name="MenuSelect" type="Control" unique_id=17131026]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_daia4")
+
+[node name="Panel" type="NinePatchRect" parent="." unique_id=759190286]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -200.0
+offset_right = 400.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_iwvl8")
+region_rect = Rect2(0, 0, 640, 320)
+patch_margin_left = 300
+patch_margin_top = 90
+patch_margin_right = 300
+patch_margin_bottom = 90
+axis_stretch_horizontal = 1
+
+[node name="BackgroundMargin" type="MarginContainer" parent="Panel" unique_id=383837647]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 7
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 6
+
+[node name="Background" type="TextureRect" parent="Panel/BackgroundMargin" unique_id=820487241]
+self_modulate = Color(0, 0, 0, 0.6862745)
+show_behind_parent = true
+layout_mode = 2
+texture = SubResource("AtlasTexture_marfr")
+
+[node name="ElementsMargin" type="MarginContainer" parent="Panel" unique_id=1665321790]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 76
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 72
+
+[node name="Container" type="HBoxContainer" parent="Panel/ElementsMargin" unique_id=411642336]
+layout_mode = 2
+theme_override_constants/separation = 385
+alignment = 1
+
+[node name="Goal" type="Control" parent="Panel/ElementsMargin/Container" unique_id=1264562834]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/ElementsMargin/Container/Goal" unique_id=1157582139]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleGoal" type="Label" parent="Panel/ElementsMargin/Container/Goal/VBoxContainer" unique_id=375044207]
+layout_mode = 2
+theme = ExtResource("2_o45tb")
+text = "GOAL"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextGoal" type="Label" parent="Panel/ElementsMargin/Container/Goal/VBoxContainer" unique_id=1531900551]
+layout_mode = 2
+text = "Collect coins..."
+
+[node name="Map" type="Control" parent="Panel/ElementsMargin/Container" unique_id=819016020]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="MapContainer" type="VBoxContainer" parent="Panel/ElementsMargin/Container/Map" unique_id=786768144]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 32
+
+[node name="titlaMap" type="Label" parent="Panel/ElementsMargin/Container/Map/MapContainer" unique_id=1099055329]
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("2_o45tb")
+text = "MAP"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GridAreasMap" type="Control" parent="Panel/ElementsMargin/Container/Map/MapContainer" unique_id=673216025]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+
+[node name="Pivot" type="Control" parent="Panel/ElementsMargin/Container/Map/MapContainer/GridAreasMap" unique_id=934179684]
+anchors_preset = 0
+offset_left = -100.0
+offset_top = -10.0
+offset_right = 200.0
+offset_bottom = 170.0

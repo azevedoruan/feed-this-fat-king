@@ -13,6 +13,18 @@ func _ready() -> void:
 	cam_player.position_changed.connect(_on_area_changed)
 	_initialize_areas()
 	_desactive_all_areas()
+	
+	var lvl_datas := LevelDTO.new(
+		grid_areas,
+		name,
+		current_grid_pos,
+		cam_player.position_changed
+	)
+	call_deferred("_register_level", lvl_datas)
+
+
+func _register_level(lvl_datas: LevelDTO) -> void:
+	Game.register_level(lvl_datas)
 
 
 func _initialize_areas() -> void:
@@ -68,7 +80,7 @@ func _on_area_changed(pos: Vector2i) -> void:
 			if pos.x != 0:
 				_active_area(grid_areas.get_value(pos.x - 1, pos.y), false) # left
 			if pos.x != grid_areas.width:
-				_active_area(grid_areas.get_value(pos.x + 1, pos.y), false) # right
+				_active_area(grid_areas.get_value(pos.x + 1, pos.y), false) # rigth
 		).set_delay(1.0)
 		
 		print("current ", area.name)

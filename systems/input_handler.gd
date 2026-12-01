@@ -4,6 +4,7 @@ extends Node
 
 signal release_attack()
 signal dash_pressed()
+signal select_pressed()
 
 var movement_direction: Vector2
 
@@ -15,5 +16,12 @@ func _physics_process(_delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("attack"):
 		release_attack.emit()
-	elif event.is_action_pressed("dash"):
+		return
+	
+	if event.is_action_pressed("dash"):
 		dash_pressed.emit()
+		return
+	
+	if event.is_action_pressed("select"):
+		select_pressed.emit()
+		return
