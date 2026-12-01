@@ -36,8 +36,14 @@ func play_attack() -> void:
 func play_dash() -> void:
 	play_last_direction("dash")
 
+
 func play_falling() -> void:
 	play("idle_down")
+
+
+func play_dead() -> void:
+	play("dead")
+
 
 ## Inicia uma animação apontado para o último estado de direção sem necessidade de atualizar todo o tempo.[br]
 ## [param prefix_anim] -> prefixo do nome da animação. Ex: 'idle' para animações de 'idle_left', 'idle_right', etc...
