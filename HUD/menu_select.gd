@@ -4,9 +4,11 @@ extends Control
 const OFFSET_AREA_ICON: int = -7
 
 @onready var grid_areas_map_pivot: Control = $Panel/ElementsMargin/Container/Map/MapContainer/GridAreasMap/Pivot
-@onready var icon_map_scene: PackedScene = load("res://HUD/cell_map.tscn")
+var icon_map_scene: PackedScene = preload("res://HUD/cell_map.tscn")
+var icon_player_scene: PackedScene = preload("res://HUD/player_icon.tscn")
 
 var grid_area_icons: ArrayMatrix
+var _icon_player: TextureRect
 
 func setup(lvl_datas: LevelDTO) -> void:
 	lvl_datas.on_area_change.connect(_on_visit_map)
@@ -29,10 +31,16 @@ func setup(lvl_datas: LevelDTO) -> void:
 					area_icon.set_hidden()
 				)
 	
+	_icon_player = icon_player_scene.instantiate()
+	_icon_player.visible = false
 	call_deferred("_on_visit_map", lvl_datas.current_grid_pos)
 
 
 func _on_visit_map(grid_pos: Vector2i) -> void:
 	var map_icon: CellMapIcon = grid_area_icons.get_value(grid_pos.x, grid_pos.y)
 	map_icon.set_visited()
-	# TODO definir como vizinhos próximos
+	
+	if _icon_player.get_parent():
+		_icon_player.get_parent().call_deferred("remove_child", _icon_player)
+	map_icon.call_deferred("add_child", _icon_player)
+	_icon_player.visible = true

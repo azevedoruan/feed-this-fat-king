@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bmmdb8ll22tq8"]
+
+[ext_resource type="Texture2D" uid="uid://ckt2bwaaqm773" path="res://HUD/ui_textures.png" id="1_w1nc0"]
+[ext_resource type="Script" uid="uid://dtht2xpcgix54" path="res://HUD/player_icon.gd" id="2_kver8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_marfr"]
+atlas = ExtResource("1_w1nc0")
+region = Rect2(0, 360, 80, 40)
+
+[node name="PlayerIcon" type="TextureRect" unique_id=258236282]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_marfr")
+expand_mode = 1
+script = ExtResource("2_kver8")
