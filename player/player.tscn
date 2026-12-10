@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://wgkaui0agsfe" path="res://player/player.gd" id="1_rkbax"]
 [ext_resource type="SpriteFrames" uid="uid://d1668qp6fu7j8" path="res://player/player_sprite_frames.tres" id="2_g1dw6"]
 [ext_resource type="Script" uid="uid://c2semqy17x161" path="res://player/player_animation.gd" id="3_g1dw6"]
+[ext_resource type="Script" uid="uid://cws665wn5v3t5" path="res://camera/game_camera.gd" id="4_game_camera"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_marfr"]
 radius = 24.0
@@ -25,3 +26,4 @@ limit_left = 0
 limit_top = 0
 limit_right = 2000
 limit_bottom = 1100
+script = ExtResource("4_game_camera")
