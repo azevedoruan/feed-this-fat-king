@@ -9,9 +9,10 @@
 [ext_resource type="PackedScene" uid="uid://udcvc8irnxnv" path="res://levels/bosque_dos_ventos/areas/area_20.tscn" id="7_oerfb"]
 [ext_resource type="PackedScene" uid="uid://bf65vq6ks0ivu" path="res://levels/bosque_dos_ventos/areas/area_30.tscn" id="8_asi8t"]
 
-[node name="BosqueDosVentos" type="Node2D" unique_id=1339136846]
+[node name="BosqueDosVentos" type="Node2D" unique_id=1339136846 node_paths=PackedStringArray("cam_player")]
 script = ExtResource("1_asi8t")
 grid_width = 4
+cam_player = NodePath("Camera2D")
 
 [node name="Camera2D" parent="." unique_id=219824831 instance=ExtResource("2_6o1et")]
 

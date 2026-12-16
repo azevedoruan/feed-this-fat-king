@@ -3,8 +3,7 @@ extends Node2D
 
 @export var grid_width: int = 3
 @export var grid_height: int = 3
-
-@onready var cam_player: CameraPlayer = $Camera2D
+@export var cam_player: CameraPlayer
 
 var grid_areas: ArrayMatrix
 var current_grid_pos: Vector2i

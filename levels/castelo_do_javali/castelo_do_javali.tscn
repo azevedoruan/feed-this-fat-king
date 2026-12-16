@@ -1,0 +1,89 @@
+[gd_scene format=4 uid="uid://5hiptxb00vof"]
+
+[ext_resource type="Texture2D" uid="uid://bcfyirxn3p3jl" path="res://levels/castelo_do_javali/tiles_castle_prod.png" id="1_etmle"]
+[ext_resource type="PackedScene" uid="uid://cp6ojcknvd2s0" path="res://player/player.tscn" id="2_dlq2c"]
+[ext_resource type="PackedScene" uid="uid://ctbvf6tsuf0c" path="res://camera/camera_player.tscn" id="3_dlq2c"]
+[ext_resource type="Texture2D" uid="uid://picuxorlegs6" path="res://levels/castelo_do_javali/castle_obstacles_prod.png" id="3_udeq1"]
+[ext_resource type="PackedScene" uid="uid://dksrnr6laawy7" path="res://fatking/fatking.tscn" id="4_322gh"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dlq2c"]
+texture = ExtResource("1_etmle")
+texture_region_size = Vector2i(160, 160)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(40, 80, 40, 40, 80, 40, 80, -80, -80, -80, -80, 80)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-80, 40, 80, 40, 80, -80, -80, -80)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-80, 40, -40, 40, -40, 80, 80, 80, 80, -80, -80, -80)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -80, -40, 80, 80, 80, 80, -80)
+1:1/0 = 0
+1:1/0/probability = 0.9
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(40, -80, 40, 80, -80, 80, -80, -80)
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(40, -80, 40, -40, 80, -40, 80, 80, -80, 80, -80, -80)
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-80, -40, 80, -40, 80, 80, -80, 80)
+2:2/0 = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-80, -40, -40, -40, -40, -80, 80, -80, 80, 80, -80, 80)
+3:1/0 = 0
+3:1/0/probability = 0.2
+3:0/0 = 0
+3:0/0/probability = 0.1
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+2:4/0 = 0
+1:4/0 = 0
+0:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+3:2/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_etmle"]
+tile_size = Vector2i(160, 160)
+physics_layer_0/collision_layer = 1
+physics_layer_0/collision_mask = 0
+sources/0 = SubResource("TileSetAtlasSource_dlq2c")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_if23q"]
+texture = ExtResource("3_udeq1")
+texture_region_size = Vector2i(160, 160)
+0:0/size_in_atlas = Vector2i(1, 2)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, 80)
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -60, -40, 40, 40, 40, 40, -60)
+
+[sub_resource type="TileSet" id="TileSet_veryn"]
+tile_size = Vector2i(160, 160)
+physics_layer_0/collision_layer = 1
+physics_layer_0/collision_mask = 0
+sources/1 = SubResource("TileSetAtlasSource_if23q")
+
+[node name="CasteloDoJavali" type="Node2D" unique_id=497960079]
+
+[node name="Camera2D" parent="." unique_id=219824831 instance=ExtResource("3_dlq2c")]
+
+[node name="foliage_particles" parent="Camera2D" index="0" unique_id=1423950122]
+process_mode = 4
+visible = false
+emitting = false
+
+[node name="Bounds" type="TileMapLayer" parent="." unique_id=1469422298]
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAEAAAAAAAEAAAAAAAEAAAAAAAIAAAAAAAEAAAAAAAMAAAAAAAEAAAAAAAQAAAAAAAIAAAABAAAAAAABAAEAAAABAAEAAAABAAEAAAABAAIAAAABAAEAAAABAAMAAAADAAAAAAABAAQAAAABAAIAAAACAAIAAAADAAIAAAACAAMAAAABAAEAAAACAAQAAAABAAIAAAADAAAAAAAAAAQAAAADAAEAAAAAAAQAAAADAAIAAAAAAAUAAAADAAMAAAADAAEAAAADAAQAAAABAAIAAAAEAAAAAAACAAQAAAAEAAEAAAACAAQAAAAEAAIAAAACAAUAAAAEAAMAAAABAAEAAAAEAAQAAAABAAIAAAAFAAAAAAADAAAAAAAFAAEAAAADAAEAAAAFAAIAAAADAAIAAAAFAAMAAAABAAEAAAAFAAQAAAABAAIAAAAGAAAAAAADAAEAAAAGAAEAAAABAAEAAAAGAAIAAAABAAEAAAAGAAMAAAABAAEAAAAGAAQAAAABAAIAAAAHAAAAAAACAAEAAAAHAAEAAAACAAEAAAAHAAIAAAACAAEAAAAHAAMAAAACAAEAAAAHAAQAAAACAAIAAAAAAP//AAAAAAEAAAAAAP7/AAAAAAEAAAAAAP3/AAAAAAEAAAAAAPz/AAAAAAEAAAAAAPv/AAAAAAEAAAAAAPr/AAAAAAEAAAAAAPn/AAAAAAEAAAAAAPj/AAAAAAEAAAAAAPf/AAAAAAEAAAAHAP//AAACAAEAAAAHAP7/AAACAAEAAAAHAP3/AAACAAEAAAAHAPz/AAACAAEAAAAHAPv/AAACAAEAAAAHAPr/AAACAAEAAAAHAPn/AAACAAEAAAAHAPj/AAACAAEAAAAHAPf/AAACAAEAAAAHAPb/AAACAAAAAAAAAPb/AAAAAAAAAAABAPb/AAABAAAAAAACAPb/AAABAAAAAAADAPb/AAABAAAAAAAEAPb/AAABAAAAAAAFAPb/AAABAAAAAAAGAPb/AAABAAAAAAABAPf/AAABAAEAAAABAPj/AAABAAEAAAABAPn/AAABAAEAAAABAPr/AAABAAEAAAABAPv/AAABAAEAAAABAPz/AAABAAEAAAABAP3/AAADAAEAAAABAP7/AAABAAEAAAABAP//AAADAAEAAAACAPf/AAAAAAMAAAACAPj/AAAAAAQAAAACAPn/AAAAAAUAAAADAPf/AAABAAMAAAADAPj/AAABAAQAAAADAPn/AAABAAUAAAADAPr/AAABAAEAAAADAPv/AAADAAEAAAADAPz/AAAAAAMAAAADAP3/AAAAAAQAAAADAP7/AAAAAAQAAAADAP//AAAAAAQAAAAEAPf/AAABAAMAAAAEAPj/AAABAAQAAAAEAPn/AAABAAUAAAAEAPr/AAADAAEAAAAEAPv/AAABAAEAAAAEAPz/AAACAAMAAAAEAP3/AAACAAQAAAAEAP7/AAACAAQAAAAEAP//AAACAAQAAAAFAPf/AAACAAMAAAAFAPj/AAACAAQAAAAFAPn/AAACAAUAAAAFAPr/AAABAAEAAAAFAPv/AAABAAEAAAAFAPz/AAADAAIAAAAFAP3/AAABAAEAAAAFAP7/AAABAAEAAAAFAP//AAADAAIAAAAGAPf/AAADAAEAAAAGAPj/AAABAAEAAAAGAPn/AAABAAEAAAAGAPr/AAABAAEAAAAGAPv/AAABAAEAAAAGAPz/AAABAAEAAAAGAP3/AAABAAEAAAAGAP7/AAABAAEAAAAGAP//AAABAAEAAAACAPr/AAABAAEAAAACAPv/AAABAAEAAAACAPz/AAADAAIAAAACAP3/AAADAAEAAAACAP7/AAABAAEAAAACAP//AAADAAIAAAACAAAAAAABAAEAAAACAAEAAAADAAEAAAA=")
+tile_set = SubResource("TileSet_etmle")
+
+[node name="Obstacles" type="TileMapLayer" parent="." unique_id=806928971]
+y_sort_enabled = true
+tile_map_data = PackedByteArray("AAACAPz/AQAAAAAAAAAFAPz/AQAAAAAAAAACAP//AQAAAAAAAAAFAP//AQAAAAAAAAACAAIAAQAAAAAAAAAFAAIAAQAAAAAAAAA=")
+tile_set = SubResource("TileSet_veryn")
+
+[node name="Player" parent="Obstacles" unique_id=593923174 instance=ExtResource("2_dlq2c")]
+position = Vector2(586, 350)
+
+[node name="Fatking" parent="Obstacles" unique_id=1958969777 instance=ExtResource("4_322gh")]
+position = Vector2(637, -1385)
+
+[editable path="Camera2D"]

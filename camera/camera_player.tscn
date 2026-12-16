@@ -42,7 +42,7 @@ alpha_curve = SubResource("CurveTexture_qvbfd")
 position = Vector2(640, 400)
 script = ExtResource("1_cepni")
 
-[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1423950122]
+[node name="foliage_particles" type="GPUParticles2D" parent="." unique_id=1423950122]
 z_index = 10
 position = Vector2(293, -231)
 amount = 10
