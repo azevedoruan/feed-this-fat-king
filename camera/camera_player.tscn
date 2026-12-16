@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ciukn0g8de838" path="res://camera/camera_2d.gd" id="1_cepni"]
 [ext_resource type="Texture2D" uid="uid://fc1lps2v8bxa" path="res://levels/bosque_dos_ventos/tiles_leafs_bosque_dos_ventos.png" id="2_xqi2d"]
 [ext_resource type="PackedScene" uid="uid://dputkqwinvw7c" path="res://shaders/filters.tscn" id="3_dcl01"]
+[ext_resource type="Script" uid="uid://b8skirg8nuaq3" path="res://camera/camera_shaker.gd" id="4_jeptt"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cepni"]
 atlas = ExtResource("2_xqi2d")
@@ -51,3 +52,7 @@ lifetime = 10.0
 process_material = SubResource("ParticleProcessMaterial_xqi2d")
 
 [node name="Filters" parent="." unique_id=83533921 instance=ExtResource("3_dcl01")]
+
+[node name="CameraShaker" type="Node" parent="." unique_id=1598931561]
+script = ExtResource("4_jeptt")
+shake_decay = 1.1

@@ -2,6 +2,10 @@
 ## Classe responsável por gerenciar os core systems do game.
 extends Node
 
+const DEFAULT_SHAKE_STRENGTH: float = 15.0
+
+signal camera_shake_requested(strength: float)
+
 enum { UP, DOWN, LEFT, RIGHT }
 enum { MAIN_MENU, GAMEPLAY, PAUSE, MENU_SELECT }
 
@@ -65,3 +69,9 @@ func toggle_menu_select() -> void:
 	
 	hud.set_hud_menu_select()
 	current_game_state = MENU_SELECT
+
+
+## Ativa o camera shake na câmera ativa a partir de qualquer parte do código.[br]
+## [param strength] define a força do shake em pixels (ex: 5.0 = fraco, 15.0 = médio, 35.0 = forte).
+func shake_camera(strength: float = DEFAULT_SHAKE_STRENGTH) -> void:
+	camera_shake_requested.emit(strength)

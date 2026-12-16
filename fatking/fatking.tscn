@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://ciyqjvrc7l8vt" path="res://fatking/fatking_spritesheet.png" id="1_bpqrv"]
 [ext_resource type="Script" uid="uid://bwsa4o7cppt8s" path="res://fatking/fatking.gd" id="1_j6fn2"]
 [ext_resource type="Texture2D" uid="uid://ccew4xuosi26g" path="res://player/shadow.png" id="1_ru10r"]
+[ext_resource type="AudioStream" uid="uid://brftvf1wpal7s" path="res://fatking/stomach-grownling.mp3" id="4_x3u3j"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3ckrk"]
 atlas = ExtResource("1_bpqrv")
@@ -166,6 +167,8 @@ texture = ExtResource("1_ru10r")
 sprite_frames = SubResource("SpriteFrames_veryn")
 animation = &"idle"
 autoplay = "idle"
+frame = 11
+frame_progress = 0.3447376
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1959487343]
 position = Vector2(0, 28)
@@ -174,3 +177,9 @@ collision_mask = 0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=527680949]
 position = Vector2(0, 33)
 shape = SubResource("CircleShape2D_veryn")
+
+[node name="SFX" type="AudioStreamPlayer2D" parent="." unique_id=269288320]
+stream = ExtResource("4_x3u3j")
+volume_db = 10.0
+pitch_scale = 0.8
+bus = &"sfx"
