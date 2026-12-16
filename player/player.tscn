@@ -32,6 +32,7 @@ debug_color = Color(0, 0.6, 0.7019608, 0.19607843)
 position = Vector2(0, -23)
 collision_layer = 32
 collision_mask = 0
+monitoring = false
 script = ExtResource("4_qjkh3")
 invincibility_time = 0.8
 metadata/_custom_type_script = "uid://c745gmtwno3y4"

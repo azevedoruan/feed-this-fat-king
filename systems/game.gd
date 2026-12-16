@@ -75,3 +75,17 @@ func toggle_menu_select() -> void:
 ## [param strength] define a força do shake em pixels (ex: 5.0 = fraco, 15.0 = médio, 35.0 = forte).
 func shake_camera(strength: float = DEFAULT_SHAKE_STRENGTH) -> void:
 	camera_shake_requested.emit(strength)
+
+
+func start_npc_dialogue() -> void:
+	hud.start_npc_dialogue()
+	player.freeze()
+
+
+func finish_npc_dialogue() -> void:
+	hud.finish_npc_dialogue()
+	player.unfreeze()
+
+
+func show_interaction_marker(_show: bool) -> void:
+	hud.show_interaction_marker(_show)

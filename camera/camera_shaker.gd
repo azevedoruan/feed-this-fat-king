@@ -24,7 +24,7 @@ func _process(delta: float) -> void:
 
 ## Ativa o camera shake com a força informada em pixels.
 func shake(strength: float = 15.0) -> void:
-	if not _camera.enabled or not _camera.is_current():
+	if _camera and not _camera.enabled or not _camera.is_current():
 		return
 	
 	var target_strength: float = strength * shake_multiplier

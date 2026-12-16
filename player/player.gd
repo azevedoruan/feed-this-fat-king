@@ -52,6 +52,22 @@ func respawn(pos: Vector2) -> void:
 	can_move = true
 
 
+func freeze() -> void:
+	can_move = false
+	can_attack = false
+	can_dash = false
+	velocity = Vector2.ZERO
+	animation.play_last_direction("idle")
+	set_physics_process(false)
+
+
+func unfreeze() -> void:
+	can_move = true
+	can_attack = true
+	can_dash = true
+	set_physics_process(true)
+
+
 func _ready() -> void:
 	call_deferred("_initialize_player")
 

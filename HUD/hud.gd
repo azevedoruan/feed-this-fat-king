@@ -3,6 +3,8 @@ extends CanvasLayer
 
 @onready var hud_gameplay: Control = $Gameplay
 @onready var hud_menuselect: MenuSelect = $MenuSelect
+@onready var dialogue_box: DialogueBox = $DialogueBox
+@onready var interaction_marker: Control = $InteractionMarker
 
 var heart_bar: HeartBar
 
@@ -33,3 +35,18 @@ func set_hud_gameplay() -> void:
 func set_all_menu_desactivated() -> void:
 	hud_gameplay.visible = false
 	hud_menuselect.visible = false
+
+
+func start_npc_dialogue() -> void:
+	hud_gameplay.visible = false
+	dialogue_box.visible = true
+	dialogue_box.start_dialogue()
+
+
+func finish_npc_dialogue() -> void:
+	hud_gameplay.visible = true
+	dialogue_box.visible = false
+
+
+func show_interaction_marker(_show: bool) -> void:
+	interaction_marker.visible = _show

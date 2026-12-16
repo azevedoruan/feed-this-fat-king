@@ -5,6 +5,7 @@ extends Node
 signal release_attack()
 signal dash_pressed()
 signal select_pressed()
+signal interact_pressed()
 
 var movement_direction: Vector2
 
@@ -24,4 +25,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	
 	if event.is_action_pressed("select"):
 		select_pressed.emit()
+		return
+	
+	if event.is_action_pressed("interact"):
+		interact_pressed.emit()
 		return

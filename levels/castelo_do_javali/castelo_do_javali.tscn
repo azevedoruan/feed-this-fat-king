@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dksrnr6laawy7" path="res://fatking/fatking.tscn" id="4_322gh"]
 [ext_resource type="AudioStream" uid="uid://brftvf1wpal7s" path="res://fatking/stomach-grownling.mp3" id="6_63j65"]
 [ext_resource type="AudioStream" uid="uid://dsgcb2dxkrjqb" path="res://fatking/heavy-breathing.mp3" id="7_0tx3p"]
+[ext_resource type="PackedScene" uid="uid://ct70v5harw4xt" path="res://npc/npc.tscn" id="8_0tx3p"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dlq2c"]
 texture = ExtResource("1_etmle")
@@ -91,5 +92,8 @@ sounds_effects = Dictionary[String, AudioStreamMP3]({
 "hangry": ExtResource("6_63j65"),
 "idle": ExtResource("7_0tx3p")
 })
+
+[node name="Npc" parent="Obstacles" unique_id=472005453 instance=ExtResource("8_0tx3p")]
+position = Vector2(837, -1125)
 
 [editable path="Camera2D"]

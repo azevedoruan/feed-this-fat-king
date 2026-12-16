@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://cm8wkc834sr5i"]
+
+[node name="InteractionMarker" type="Control" unique_id=1221585891]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarkerPivot" type="Control" parent="." unique_id=1624776271]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -75.0
+offset_top = -71.0
+offset_right = -35.0
+offset_bottom = -31.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="MarkerIcon" type="TextureRect" parent="MarkerPivot" unique_id=158016113]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarkerLabel" type="Label" parent="MarkerPivot" unique_id=1114008453]
+layout_mode = 0
+offset_left = -15.0
+offset_top = 26.0
+offset_right = 47.0
+offset_bottom = 49.0
+text = "Interact"

@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://6hnnqdbkshph"]
+
+[ext_resource type="Texture2D" uid="uid://ckt2bwaaqm773" path="res://HUD/ui_textures.png" id="1_7yt8x"]
+[ext_resource type="Script" uid="uid://cix1y7s0nsgij" path="res://HUD/dialogue_box.gd" id="1_pn10e"]
+[ext_resource type="FontFile" uid="uid://r3v2k858kgdg" path="res://fonts/Oldenburg-Regular.ttf" id="2_pn10e"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mu6c4"]
+atlas = ExtResource("1_7yt8x")
+region = Rect2(320, 320, 320, 160)
+
+[node name="DialogueBox" type="Control" unique_id=1646186750]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("1_pn10e")
+
+[node name="Panel" type="NinePatchRect" parent="." unique_id=1695977617]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = -289.0
+offset_right = 400.0
+offset_bottom = -29.0
+grow_horizontal = 2
+texture = ExtResource("1_7yt8x")
+region_rect = Rect2(0, 0, 640, 320)
+patch_margin_left = 300
+patch_margin_top = 90
+patch_margin_right = 300
+patch_margin_bottom = 90
+axis_stretch_horizontal = 1
+
+[node name="BackgroundMargin" type="MarginContainer" parent="Panel" unique_id=253377]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 7
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 6
+
+[node name="Background" type="TextureRect" parent="Panel/BackgroundMargin" unique_id=1431832899]
+self_modulate = Color(0, 0, 0, 0.6862745)
+show_behind_parent = true
+layout_mode = 2
+texture = SubResource("AtlasTexture_mu6c4")
+
+[node name="ElementsMargin" type="MarginContainer" parent="Panel" unique_id=1875438730]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 82
+theme_override_constants/margin_top = 65
+theme_override_constants/margin_right = 82
+theme_override_constants/margin_bottom = 65
+
+[node name="TextDialogue" type="RichTextLabel" parent="Panel/ElementsMargin" unique_id=1049495767]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("2_pn10e")
+theme_override_font_sizes/normal_font_size = 28
+text = "oi fulano de tal"
+scroll_active = false

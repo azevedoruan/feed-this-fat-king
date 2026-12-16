@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://24fl3nrtcn06" path="res://HUD/hud.gd" id="1_mi5n8"]
 [ext_resource type="PackedScene" uid="uid://de1by800u8lgh" path="res://HUD/hud_gameplay.tscn" id="2_mi5n8"]
 [ext_resource type="PackedScene" uid="uid://btxcy1xuok4ge" path="res://HUD/hud_menu_select.tscn" id="3_yu8mg"]
+[ext_resource type="PackedScene" uid="uid://6hnnqdbkshph" path="res://HUD/dialogue_box.tscn" id="4_jvmdh"]
+[ext_resource type="PackedScene" uid="uid://cm8wkc834sr5i" path="res://HUD/interaction_marker.tscn" id="5_1rsjr"]
 
 [node name="Hud" type="CanvasLayer" unique_id=1511876035]
 script = ExtResource("1_mi5n8")
@@ -10,3 +12,9 @@ script = ExtResource("1_mi5n8")
 [node name="Gameplay" parent="." unique_id=999829889 instance=ExtResource("2_mi5n8")]
 
 [node name="MenuSelect" parent="." unique_id=17131026 instance=ExtResource("3_yu8mg")]
+
+[node name="DialogueBox" parent="." unique_id=1646186750 instance=ExtResource("4_jvmdh")]
+visible = false
+
+[node name="InteractionMarker" parent="." unique_id=1221585891 instance=ExtResource("5_1rsjr")]
+visible = false

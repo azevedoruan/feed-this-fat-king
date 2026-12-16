@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://ct70v5harw4xt"]
+
+[ext_resource type="Texture2D" uid="uid://ctt3mm8s18vhw" path="res://icon.svg" id="1_2xp5l"]
+[ext_resource type="Script" uid="uid://de586x46avodx" path="res://npc/npc.gd" id="1_nhy3c"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_veryn"]
+radius = 62.008064
+
+[node name="Npc" type="Node2D" unique_id=472005453]
+script = ExtResource("1_nhy3c")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1417175925]
+texture = ExtResource("1_2xp5l")
+
+[node name="AreaDetect" type="Area2D" parent="." unique_id=1698603400]
+collision_layer = 64
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionDetect" type="CollisionShape2D" parent="AreaDetect" unique_id=1889906024]
+shape = SubResource("CircleShape2D_veryn")
+
+[connection signal="body_entered" from="AreaDetect" to="." method="_on_area_detect_body_entered"]
+[connection signal="body_exited" from="AreaDetect" to="." method="_on_area_detect_body_exited"]
