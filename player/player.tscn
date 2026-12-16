@@ -19,20 +19,16 @@ script = ExtResource("1_rkbax")
 
 [node name="PlayerSprite" type="AnimatedSprite2D" parent="." unique_id=2110065278]
 sprite_frames = ExtResource("2_g1dw6")
-animation = &"dead"
-frame = 6
-frame_progress = 1.0
+animation = &"idle_down"
 offset = Vector2(0, -36)
 script = ExtResource("3_g1dw6")
 
 [node name="PlayerCollision" type="CollisionShape2D" parent="." unique_id=1572234854]
-visible = false
 position = Vector2(0, -4)
 shape = SubResource("CapsuleShape2D_marfr")
 debug_color = Color(0, 0.6, 0.7019608, 0.19607843)
 
 [node name="HurtboxComponent" type="Area2D" parent="." unique_id=582419455]
-visible = false
 position = Vector2(0, -23)
 collision_layer = 32
 collision_mask = 0
@@ -47,4 +43,5 @@ debug_color = Color(0.54901963, 0.5647059, 0.05882353, 0.19607843)
 
 [node name="HealthComponent" type="Node" parent="." unique_id=404038774]
 script = ExtResource("4_yw30f")
+max_health = 10
 metadata/_custom_type_script = "uid://brwd4pbjk1gqy"
