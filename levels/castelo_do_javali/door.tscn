@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://b0r263thv7hov"]
+
+[ext_resource type="Script" uid="uid://b8fkj588u17a8" path="res://levels/castelo_do_javali/door.gd" id="1_u1mjy"]
+[ext_resource type="Texture2D" uid="uid://ce7o8yfv0ehyj" path="res://levels/castelo_do_javali/door_spritesheet.png" id="1_ve1lv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u1mjy"]
+atlas = ExtResource("1_ve1lv")
+region = Rect2(0, 0, 160, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6cl75"]
+atlas = ExtResource("1_ve1lv")
+region = Rect2(0, 0, 160, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h4x8p"]
+atlas = ExtResource("1_ve1lv")
+region = Rect2(160, 0, 160, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0kbni"]
+atlas = ExtResource("1_ve1lv")
+region = Rect2(320, 0, 160, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4b7kl"]
+atlas = ExtResource("1_ve1lv")
+region = Rect2(480, 0, 160, 320)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_veryn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u1mjy")
+}],
+"loop": 0,
+"name": &"closed",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6cl75")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h4x8p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0kbni")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4b7kl")
+}],
+"loop": 0,
+"name": &"opening",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_veryn"]
+size = Vector2(144.5, 36.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_marfr"]
+size = Vector2(130, 87)
+
+[node name="Door" type="Node2D" unique_id=950974562]
+script = ExtResource("1_u1mjy")
+
+[node name="Animation" type="AnimatedSprite2D" parent="." unique_id=478308138]
+sprite_frames = SubResource("SpriteFrames_veryn")
+animation = &"closed"
+offset = Vector2(0, 65)
+
+[node name="StaticWall" type="StaticBody2D" parent="." unique_id=39208327]
+position = Vector2(0, 65)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticWall" unique_id=1686787049]
+position = Vector2(7, 61)
+shape = SubResource("RectangleShape2D_veryn")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticWall" unique_id=678535037]
+position = Vector2(7, -61)
+shape = SubResource("RectangleShape2D_veryn")
+
+[node name="Exit" type="Area2D" parent="." unique_id=270950138]
+position = Vector2(0, 65)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Exit" unique_id=1264230158]
+position = Vector2(-10, 0.5)
+shape = SubResource("RectangleShape2D_marfr")
+debug_color = Color(0.84424186, 0.0010430897, 0.9147864, 0.41960785)
+
+[connection signal="body_entered" from="Exit" to="." method="_on_exit_body_entered"]

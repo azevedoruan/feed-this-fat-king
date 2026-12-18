@@ -18,6 +18,7 @@ var player: Player
 var current_checkpoint: Vector2
 var current_game_state: int = GAMEPLAY
 var current_level_name: String
+var end_conversation_callback: Callable
 
 func _ready() -> void:
 	player_datas = PlayerDatas.new()
@@ -77,11 +78,12 @@ func shake_camera(strength: float = DEFAULT_SHAKE_STRENGTH) -> void:
 	camera_shake_requested.emit(strength)
 
 
-func start_npc_dialogue(dialogue_props: NpcDialogueProperties) -> void:
+func start_npc_dialogue(dialogue_props: NpcDialogueProperties, _end_conversation_callback: Callable) -> void:
 	if current_game_state != GAMEPLAY:
 		print("Game State is not in GAMEPLAY")
 		return
 	
+	end_conversation_callback = _end_conversation_callback
 	hud.start_npc_dialogue(dialogue_props)
 	player.freeze()
 	current_game_state = DIALOGUE
@@ -95,6 +97,9 @@ func finish_npc_dialogue() -> void:
 	hud.finish_npc_dialogue()
 	player.unfreeze()
 	current_game_state = GAMEPLAY
+	if end_conversation_callback.is_valid():
+		end_conversation_callback.call()
+		end_conversation_callback = Callable()
 
 
 func show_interaction_marker(_show: bool) -> void:
