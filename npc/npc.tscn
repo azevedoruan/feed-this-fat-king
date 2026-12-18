@@ -2,12 +2,14 @@
 
 [ext_resource type="Texture2D" uid="uid://ctt3mm8s18vhw" path="res://icon.svg" id="1_2xp5l"]
 [ext_resource type="Script" uid="uid://de586x46avodx" path="res://npc/npc.gd" id="1_nhy3c"]
+[ext_resource type="Resource" uid="uid://chrwtnin7laq7" path="res://npc/royal_mentor/royal_mentor_dialogues.tres" id="2_3i1kj"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_veryn"]
 radius = 62.008064
 
 [node name="Npc" type="Node2D" unique_id=472005453]
 script = ExtResource("1_nhy3c")
+dialogue_porperties = ExtResource("2_3i1kj")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1417175925]
 texture = ExtResource("1_2xp5l")

@@ -1,5 +1,7 @@
 class_name Npc extends Node2D
 
+@export var dialogue_porperties: NpcDialogueProperties
+
 var _is_player_closing: bool = false
 var _is_dialogue_started: bool = false
 
@@ -14,7 +16,7 @@ func _initialize() -> void:
 func _on_interact_is_pressed() -> void:
 	if _is_player_closing and not _is_dialogue_started:
 		_is_dialogue_started = true
-		Game.start_npc_dialogue()
+		Game.start_npc_dialogue(dialogue_porperties)
 
 
 func _on_area_detect_body_entered(_body: Node2D) -> void:

@@ -7,7 +7,7 @@ const DEFAULT_SHAKE_STRENGTH: float = 15.0
 signal camera_shake_requested(strength: float)
 
 enum { UP, DOWN, LEFT, RIGHT }
-enum { MAIN_MENU, GAMEPLAY, PAUSE, MENU_SELECT }
+enum { MAIN_MENU, GAMEPLAY, PAUSE, MENU_SELECT, DIALOGUE }
 
 @onready var hud: HUD = $HUD
 @onready var gameplay_scene: PackedScene = preload("res://levels/bosque_dos_ventos/bosque_dos_ventos.tscn") as PackedScene
@@ -16,7 +16,7 @@ enum { MAIN_MENU, GAMEPLAY, PAUSE, MENU_SELECT }
 var player_datas: PlayerDatas
 var player: Player
 var current_checkpoint: Vector2
-var current_game_state: int = MAIN_MENU
+var current_game_state: int = GAMEPLAY
 var current_level_name: String
 
 func _ready() -> void:
@@ -77,14 +77,24 @@ func shake_camera(strength: float = DEFAULT_SHAKE_STRENGTH) -> void:
 	camera_shake_requested.emit(strength)
 
 
-func start_npc_dialogue() -> void:
-	hud.start_npc_dialogue()
+func start_npc_dialogue(dialogue_props: NpcDialogueProperties) -> void:
+	if current_game_state != GAMEPLAY:
+		print("Game State is not in GAMEPLAY")
+		return
+	
+	hud.start_npc_dialogue(dialogue_props)
 	player.freeze()
+	current_game_state = DIALOGUE
 
 
 func finish_npc_dialogue() -> void:
+	if current_game_state != DIALOGUE:
+		print("Game State is not in DIALOGUE")
+		return
+	
 	hud.finish_npc_dialogue()
 	player.unfreeze()
+	current_game_state = GAMEPLAY
 
 
 func show_interaction_marker(_show: bool) -> void:

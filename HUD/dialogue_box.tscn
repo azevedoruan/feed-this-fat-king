@@ -8,6 +8,13 @@
 atlas = ExtResource("1_7yt8x")
 region = Rect2(320, 320, 320, 160)
 
+[sub_resource type="LabelSettings" id="LabelSettings_veryn"]
+font = ExtResource("2_pn10e")
+font_size = 42
+shadow_size = 14
+shadow_color = Color(0, 0, 0, 0.6)
+shadow_offset = Vector2(0, 0)
+
 [node name="DialogueBox" type="Control" unique_id=1646186750]
 layout_mode = 3
 anchors_preset = 7
@@ -73,3 +80,17 @@ theme_override_fonts/normal_font = ExtResource("2_pn10e")
 theme_override_font_sizes/normal_font_size = 28
 text = "oi fulano de tal"
 scroll_active = false
+
+[node name="LabelNpcName" type="Label" parent="." unique_id=756020976]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = -398.0
+offset_top = -328.0
+offset_right = 400.0
+offset_bottom = -274.0
+grow_horizontal = 2
+text = "Fulano"
+label_settings = SubResource("LabelSettings_veryn")
+horizontal_alignment = 1
+vertical_alignment = 1

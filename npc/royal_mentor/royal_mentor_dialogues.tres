@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="NpcDialogueProperties" format=3 uid="uid://chrwtnin7laq7"]
+
+[ext_resource type="Script" uid="uid://1ffxeauhkbug" path="res://npc/npc_dialogue_properties.gd" id="1_jt3lc"]
+
+[resource]
+script = ExtResource("1_jt3lc")
+npc_name = "Conselheiro Real"
+dialogues = Array[PackedStringArray]([PackedStringArray("Ah, finalmente você chegou", "O caçador mais habilidoso do feudo... é... assim eu espero.", "Como pode ver, o estômago de vossa majestade não aguenta mais esperar. (ultimo texto)"), PackedStringArray("Ja tentamos de tudo... todas as receitas de todo o tipo de comida. Nenhum foi páreo para saciar a fome do rei.", "Mas existe uma esperança. Há um temido e gigantesco Javali ao leste do reino. Tão grande quanto o próprio rei. Somente sua carne pode matar sua fome.", "Vá caçador. Com suas habilidades, você poderá salvar vossa majestade. (ultimo texto)")])
+metadata/_custom_type_script = "uid://1ffxeauhkbug"

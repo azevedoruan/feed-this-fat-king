@@ -37,10 +37,10 @@ func set_all_menu_desactivated() -> void:
 	hud_menuselect.visible = false
 
 
-func start_npc_dialogue() -> void:
+func start_npc_dialogue(dialogue_props: NpcDialogueProperties) -> void:
 	hud_gameplay.visible = false
 	dialogue_box.visible = true
-	dialogue_box.start_dialogue()
+	dialogue_box.start_dialogue(dialogue_props)
 
 
 func finish_npc_dialogue() -> void:
