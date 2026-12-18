@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://ecq083h3r0o4"]
+
+[ext_resource type="Texture2D" uid="uid://ccew4xuosi26g" path="res://player/shadow.png" id="1_b23vn"]
+[ext_resource type="Texture2D" uid="uid://ivmecyot2m6l" path="res://soldier/soldier_spritesheet.png" id="1_qee1f"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b23vn"]
+atlas = ExtResource("1_qee1f")
+region = Rect2(0, 0, 160, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y7dba"]
+atlas = ExtResource("1_qee1f")
+region = Rect2(160, 0, 160, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a0mi8"]
+atlas = ExtResource("1_qee1f")
+region = Rect2(320, 0, 160, 160)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_veryn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b23vn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y7dba")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a0mi8")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 4.0
+}]
+
+[node name="Soldier" type="Node2D" unique_id=403996399]
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1772544429]
+self_modulate = Color(0, 0, 0, 0.49019608)
+position = Vector2(-2.3841858e-07, 44)
+scale = Vector2(0.5, 0.22499998)
+texture = ExtResource("1_b23vn")
+
+[node name="Animation" type="AnimatedSprite2D" parent="." unique_id=502051735]
+sprite_frames = SubResource("SpriteFrames_veryn")
+animation = &"idle"
+autoplay = "idle"

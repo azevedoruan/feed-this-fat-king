@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://b0r263thv7hov" path="res://levels/castelo_do_javali/door.tscn" id="9_n514d"]
 [ext_resource type="Script" uid="uid://p654xbl4m6e0" path="res://levels/castelo_do_javali/event_open_door.gd" id="10_cevtk"]
 [ext_resource type="Texture2D" uid="uid://ce7o8yfv0ehyj" path="res://levels/castelo_do_javali/door_spritesheet.png" id="11_fqwso"]
+[ext_resource type="PackedScene" uid="uid://ecq083h3r0o4" path="res://soldier/soldier.tscn" id="12_skbma"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dlq2c"]
 texture = ExtResource("1_etmle")
@@ -142,7 +143,7 @@ tile_map_data = PackedByteArray("AAACAPz/AQAAAAAAAAAFAPz/AQAAAAAAAAACAP//AQAAAAA
 tile_set = SubResource("TileSet_veryn")
 
 [node name="Player" parent="Obstacles" unique_id=593923174 instance=ExtResource("2_dlq2c")]
-position = Vector2(586, 350)
+position = Vector2(645, 616)
 
 [node name="Fatking" parent="Obstacles" unique_id=1958969777 instance=ExtResource("4_322gh")]
 position = Vector2(637, -1385)
@@ -177,6 +178,19 @@ shape = SubResource("RectangleShape2D_veryn")
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Obstacles/DoorEnter/StaticWall" unique_id=678535037]
 position = Vector2(7, -61)
 shape = SubResource("RectangleShape2D_veryn")
+
+[node name="Soldier" parent="Obstacles" unique_id=403996399 instance=ExtResource("12_skbma")]
+position = Vector2(401, 455)
+
+[node name="Soldier3" parent="Obstacles" unique_id=1712185652 instance=ExtResource("12_skbma")]
+position = Vector2(245, -1411)
+
+[node name="Soldier4" parent="Obstacles" unique_id=580673647 instance=ExtResource("12_skbma")]
+position = Vector2(1051, -1411)
+
+[node name="Soldier2" parent="Obstacles" unique_id=1590206991 instance=ExtResource("12_skbma")]
+position = Vector2(883, 455)
+scale = Vector2(-1, 1)
 
 [connection signal="conversation_end" from="Obstacles/Npc" to="Event_OpenDoor" method="open_door"]
 
