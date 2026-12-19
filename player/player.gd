@@ -4,10 +4,16 @@
 ## @tutorial(Godot Compositions) https://www.youtube.com/watch?v=rCu8vQrdDDI
 class_name Player extends CharacterBody2D
 
-@export var knockback_decay := 1200.0
+@export_group("Attack")
 @export var attack_cooldown := 0.1
+
+@export_group("Movements")
+@export var knockback_decay := 1200.0
 @export var dash_speed := 1250.0
 @export var dash_cooldown := 1.5
+
+@export_group("SFX")
+@export var audios: Dictionary[String, AudioStreamMP3]
 
 enum { IDLE, WALK, ATTACKING, DASH, DYING }
 
@@ -18,6 +24,7 @@ enum { IDLE, WALK, ATTACKING, DASH, DYING }
 @onready var health: HealthComponent = $HealthComponent
 @onready var hurtbox: HurtboxComponent = $HurtboxComponent
 @onready var collision: CollisionShape2D = $PlayerCollision
+@onready var sfx_player: AudioStreamPlayer2D = $SFXPlayer
 
 var current_state: int = IDLE
 var can_move := true
@@ -78,9 +85,11 @@ func _physics_process(delta: float) -> void:
 		IDLE:
 			_movement_process(input_vector, delta)
 			animation.movement_process(input_vector, "idle")
+			_stop_sfx_process()
 		WALK:
 			_movement_process(input_vector, delta)
 			animation.movement_process(input_vector, "walk")
+			_play_sfx_process("steps_reverb")
 		ATTACKING:
 			velocity = velocity.move_toward(input_vector * max_speed, acceleration * delta)
 		DASH:
@@ -111,6 +120,7 @@ func _movement_process(input_vector: Vector2, delta: float) -> void:
 	if input_vector != Vector2.ZERO:
 		velocity = velocity.move_toward(input_vector * max_speed, acceleration * delta)
 		current_state = WALK
+		
 	else:
 		velocity = velocity.move_toward(Vector2.ZERO, friction * delta)
 		current_state = IDLE
@@ -198,3 +208,18 @@ func _on_hit(_damage: int, source_position: Vector2, force: float) -> void:
 		_end_dash()
 	
 	velocity = (global_position - source_position).normalized() * force
+
+
+func _play_sfx_process(sfx_key: String) -> void:
+	if sfx_player.is_playing():
+		return
+	
+	sfx_player.stream = audios[sfx_key]
+	sfx_player.play()
+
+
+func _stop_sfx_process() -> void:
+	if not sfx_player.is_playing():
+		return
+	
+	sfx_player.stop()
