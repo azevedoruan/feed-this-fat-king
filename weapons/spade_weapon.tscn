@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cy1pbh32euso7" path="res://weapons/weapon.gd" id="1_i2cin"]
 [ext_resource type="SpriteFrames" uid="uid://bi616nfbp0l54" path="res://weapons/spade_sprite_frames.tres" id="1_renq2"]
 [ext_resource type="Script" uid="uid://c82dtd4ogvt5s" path="res://systems/hitbox_component.gd" id="3_wo7te"]
+[ext_resource type="AudioStream" uid="uid://8so08fxah1og" path="res://weapons/sword_slice.mp3" id="4_vkkmk"]
 
 [node name="Spade_weapon" type="Node2D" unique_id=1228600012 node_paths=PackedStringArray("sprites", "pivot", "hitbox")]
 script = ExtResource("1_i2cin")
@@ -26,3 +27,8 @@ script = ExtResource("3_wo7te")
 [node name="HitBoxCollision" type="CollisionPolygon2D" parent="Pivot/HitBoxArea" unique_id=1714356755]
 self_modulate = Color(1, 1, 1, 0.39215687)
 polygon = PackedVector2Array(-80, 0, 86, 0, 57, 91, 4, 127, -56, 89)
+
+[node name="SliceSFX" type="AudioStreamPlayer" parent="." unique_id=1688236677]
+stream = ExtResource("4_vkkmk")
+volume_db = -5.0
+pitch_scale = 0.9

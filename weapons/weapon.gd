@@ -9,6 +9,8 @@ const DOWN_DEG: float = 0.0
 @export var pivot: Node2D
 @export var hitbox: Area2D
 
+@onready var slice_sfx: AudioStreamPlayer = $SliceSFX
+
 func _ready() -> void:
 	sprites.animation_finished.connect(_disable)
 	_disable()
@@ -16,6 +18,7 @@ func _ready() -> void:
 
 func attack(direction: int) -> void:
 	_activate()
+	_play_slice_sfx()
 	match(direction):
 		Game.RIGHT:
 			sprites.play("attacking")
@@ -40,4 +43,9 @@ func _disable() -> void:
 	sprites.stop()
 	sprites.visible = false
 	pivot.call_deferred("remove_child", hitbox)
+
+
+func _play_slice_sfx() -> void:
+	slice_sfx.pitch_scale = randf_range(0.9, 1.1)
+	slice_sfx.play()
 	
