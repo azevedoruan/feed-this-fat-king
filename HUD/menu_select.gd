@@ -4,6 +4,8 @@ extends Control
 const OFFSET_AREA_ICON: int = -7
 
 @onready var grid_areas_map_pivot: Control = $Panel/ElementsMargin/Container/Map/MapContainer/GridAreasMap/Pivot
+@onready var text_goal: Label = $Panel/ElementsMargin/Container/Goal/VBoxContainer/TextGoal
+
 var icon_map_scene: PackedScene = preload("res://HUD/cell_map.tscn")
 var icon_player_scene: PackedScene = preload("res://HUD/player_icon.tscn")
 
@@ -11,8 +13,15 @@ var grid_area_icons: ArrayMatrix
 var _icon_player: PlayerIcon
 
 func setup(lvl_datas: LevelDTO) -> void:
-	lvl_datas.on_area_change.connect(_on_visit_map)
+	if not lvl_datas.on_area_change.is_null():
+		lvl_datas.on_area_change.connect(_on_visit_map)
+	
 	var grid_areas := lvl_datas.grid_areas
+	text_goal.text = lvl_datas.goal_description
+	
+	if grid_areas.size == 0:
+		return
+	
 	grid_area_icons = ArrayMatrix.new(grid_areas.width, grid_areas.height)
 	
 	for row in range(grid_area_icons.width):

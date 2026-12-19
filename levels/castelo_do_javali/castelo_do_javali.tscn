@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://5hiptxb00vof"]
 
 [ext_resource type="Texture2D" uid="uid://bcfyirxn3p3jl" path="res://levels/castelo_do_javali/tiles_castle_prod.png" id="1_etmle"]
+[ext_resource type="Script" uid="uid://dh6lceggtpeyo" path="res://levels/castelo_do_javali/castelo_do_javali.gd" id="1_jhac7"]
 [ext_resource type="PackedScene" uid="uid://cp6ojcknvd2s0" path="res://player/player.tscn" id="2_dlq2c"]
 [ext_resource type="PackedScene" uid="uid://ctbvf6tsuf0c" path="res://camera/camera_player.tscn" id="3_dlq2c"]
 [ext_resource type="Texture2D" uid="uid://picuxorlegs6" path="res://levels/castelo_do_javali/castle_obstacles_prod.png" id="3_udeq1"]
@@ -121,6 +122,7 @@ animations = [{
 size = Vector2(144.5, 36.5)
 
 [node name="CasteloDoJavali" type="Node2D" unique_id=497960079]
+script = ExtResource("1_jhac7")
 
 [node name="Event_OpenDoor" type="Node" parent="." unique_id=1508190329 node_paths=PackedStringArray("door")]
 script = ExtResource("10_cevtk")

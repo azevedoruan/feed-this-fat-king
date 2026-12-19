@@ -3,10 +3,15 @@
 [ext_resource type="Script" uid="uid://bir7mfqa4koqk" path="res://HUD/menu_select.gd" id="1_daia4"]
 [ext_resource type="Texture2D" uid="uid://ckt2bwaaqm773" path="res://HUD/ui_textures.png" id="1_iwvl8"]
 [ext_resource type="Theme" uid="uid://pl4sugwgtfs3" path="res://HUD/themes/titles.tres" id="2_o45tb"]
+[ext_resource type="FontFile" uid="uid://r3v2k858kgdg" path="res://fonts/Oldenburg-Regular.ttf" id="4_gp322"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_marfr"]
 atlas = ExtResource("1_iwvl8")
 region = Rect2(320, 320, 320, 160)
+
+[sub_resource type="LabelSettings" id="LabelSettings_jhac7"]
+font = ExtResource("4_gp322")
+font_size = 20
 
 [node name="MenuSelect" type="Control" unique_id=17131026]
 layout_mode = 3
@@ -84,6 +89,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 14
 
 [node name="TitleGoal" type="Label" parent="Panel/ElementsMargin/Container/Goal/VBoxContainer" unique_id=375044207]
 layout_mode = 2
@@ -95,6 +101,7 @@ vertical_alignment = 1
 [node name="TextGoal" type="Label" parent="Panel/ElementsMargin/Container/Goal/VBoxContainer" unique_id=1531900551]
 layout_mode = 2
 text = "Collect coins..."
+label_settings = SubResource("LabelSettings_jhac7")
 
 [node name="Map" type="Control" parent="Panel/ElementsMargin/Container" unique_id=819016020]
 layout_mode = 2

@@ -17,6 +17,8 @@ func _ready() -> void:
 func _initialize_level() -> void:
 	cam_player.position_changed.connect(_on_area_changed)
 	var lvl_datas := LevelDTO.new(
+		"Chegue ao Castelo",
+		"Chegue ao Castelo",
 		grid_areas,
 		name,
 		current_grid_pos,
