@@ -74,9 +74,10 @@ dialogue_porperties = ExtResource("2_3i1kj")
 sprite_frames = SubResource("SpriteFrames_veryn")
 animation = &"idle"
 autoplay = "idle"
+offset = Vector2(0, -32)
 
 [node name="AreaDetect" type="Area2D" parent="." unique_id=1698603400]
-position = Vector2(-63, 35)
+position = Vector2(-63, 3)
 collision_layer = 64
 collision_mask = 2
 monitorable = false
@@ -86,7 +87,7 @@ shape = SubResource("CircleShape2D_veryn")
 debug_color = Color(0.6820725, 0.50305635, 3.85046e-07, 0.41960785)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1385213077]
-position = Vector2(0, 54)
+position = Vector2(0, 22)
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1469995104]

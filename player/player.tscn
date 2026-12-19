@@ -8,28 +8,9 @@
 [ext_resource type="AudioStream" uid="uid://dheqdr4dh2l7v" path="res://player/dash.mp3" id="4_hg6s5"]
 [ext_resource type="Script" uid="uid://c745gmtwno3y4" path="res://systems/hurtbox_component.gd" id="4_qjkh3"]
 [ext_resource type="Script" uid="uid://brwd4pbjk1gqy" path="res://components/health_component.gd" id="4_yw30f"]
+[ext_resource type="Material" uid="uid://480de2q82mg4" path="res://player/steps_particles.tres" id="6_2ieo8"]
 [ext_resource type="AudioStream" uid="uid://cmgv5it4f1bew" path="res://player/steps_hard_ground_reverb.mp3" id="7_boad6"]
-
-[sub_resource type="Gradient" id="Gradient_hg6s5"]
-offsets = PackedFloat32Array(0, 0.97119343, 1)
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.063063025, 1, 1, 1, 0)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_marfr"]
-gradient = SubResource("Gradient_hg6s5")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_veryn"]
-lifetime_randomness = 0.75
-particle_flag_align_y = true
-particle_flag_disable_z = true
-emission_shape = 1
-emission_sphere_radius = 12.0
-velocity_pivot = Vector3(0, 10, 0)
-direction = Vector3(1, -1, 0)
-gravity = Vector3(0, -90, 0)
-scale_min = 0.19999999
-scale_max = 0.5
-color = Color(0.5568628, 0.5568628, 0.5568628, 0.6862745)
-color_ramp = SubResource("GradientTexture1D_marfr")
+[ext_resource type="Material" uid="uid://bonycmvque3yc" path="res://player/dash_particles.tres" id="7_ebec5"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_marfr"]
 radius = 24.0
@@ -49,15 +30,26 @@ audios = Dictionary[String, AudioStreamMP3]({
 curr_steps_sfx = "steps_reverb"
 
 [node name="StepsParticles" type="GPUParticles2D" parent="." unique_id=70781516]
-position = Vector2(0, 12)
+position = Vector2(0, 4)
 amount = 4
 texture = ExtResource("2_g6k8r")
-lifetime = 0.25
+lifetime = 0.2
 speed_scale = 0.5
 randomness = 0.5
 use_fixed_seed = true
 seed = 4212716293
-process_material = SubResource("ParticleProcessMaterial_veryn")
+process_material = ExtResource("6_2ieo8")
+
+[node name="DashParticles" type="GPUParticles2D" parent="." unique_id=841490440]
+position = Vector2(0, 1)
+emitting = false
+amount = 24
+texture = ExtResource("2_g6k8r")
+lifetime = 0.25
+one_shot = true
+use_fixed_seed = true
+seed = 4212716293
+process_material = ExtResource("7_ebec5")
 
 [node name="Shadow" type="Sprite2D" parent="." unique_id=353221168]
 self_modulate = Color(0, 0, 0, 0.49019608)

@@ -1,0 +1,22 @@
+[gd_resource type="ParticleProcessMaterial" format=3 uid="uid://480de2q82mg4"]
+
+[sub_resource type="Gradient" id="Gradient_g0t0e"]
+offsets = PackedFloat32Array(0, 0.93415636, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.93415636, 0.93415636, 0.93415636, 0.06584364, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_g0t0e"]
+gradient = SubResource("Gradient_g0t0e")
+
+[resource]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 10.0
+direction = Vector3(0, -1, 0)
+spread = 90.0
+initial_velocity_min = 50.0
+initial_velocity_max = 100.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.25
+scale_max = 0.5
+color = Color(0.38170326, 0.38170323, 0.38170323, 1)
+color_ramp = SubResource("GradientTexture1D_g0t0e")

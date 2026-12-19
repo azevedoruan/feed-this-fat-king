@@ -151,8 +151,8 @@ animations = [{
 "speed": 8.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_veryn"]
-radius = 116.01724
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6hlyt"]
+size = Vector2(207, 116)
 
 [node name="Fatking" type="Node2D" unique_id=1958969777]
 script = ExtResource("1_j6fn2")
@@ -171,13 +171,12 @@ frame = 11
 frame_progress = 0.3447376
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1959487343]
-visible = false
 position = Vector2(0, 28)
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=527680949]
-position = Vector2(0, 33)
-shape = SubResource("CircleShape2D_veryn")
+position = Vector2(-6.5, 26)
+shape = SubResource("RectangleShape2D_6hlyt")
 
 [node name="SFX" type="AudioStreamPlayer2D" parent="." unique_id=269288320]
 stream = ExtResource("4_x3u3j")

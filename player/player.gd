@@ -27,6 +27,7 @@ enum { IDLE, WALK, ATTACKING, DASH, DYING }
 @onready var collision: CollisionShape2D = $PlayerCollision
 @onready var sfx_player: AudioStreamPlayer2D = $SFXPlayer
 @onready var steps_particles: GPUParticles2D = $StepsParticles
+@onready var dash_particles: GPUParticles2D = $DashParticles
 
 var current_state: int = IDLE
 var can_move := true
@@ -115,6 +116,9 @@ func _initialize_player() -> void:
 	hurtbox.hit.connect(_on_hit)
 	health.died.connect(_on_died)
 	
+	dash_particles.emitting = false
+	steps_particles.emitting = false
+	
 	var spade_scene := load("res://weapons/spade_weapon.tscn") as PackedScene
 	current_weapon = spade_scene.instantiate()
 	call_deferred("add_child", current_weapon)
@@ -176,6 +180,9 @@ func _start_dash() -> void:
 		sfx_player.stop()
 	sfx_player.stream = audios["dash"]
 	sfx_player.play()
+	
+	dash_particles.emitting = true
+	steps_particles.emitting = false
 	
 	if anim_end_pending:
 		anim_end_pending.kill()
