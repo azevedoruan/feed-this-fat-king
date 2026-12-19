@@ -5,9 +5,31 @@
 [ext_resource type="Texture2D" uid="uid://dnrrjx38bcu6t" path="res://sprites_misc/shadow_fade.png" id="2_g6k8r"]
 [ext_resource type="AudioStream" uid="uid://bsa6eu6nu5j3c" path="res://player/steps_hard_ground.mp3" id="2_rgyib"]
 [ext_resource type="Script" uid="uid://c2semqy17x161" path="res://player/player_animation.gd" id="3_g1dw6"]
+[ext_resource type="AudioStream" uid="uid://dheqdr4dh2l7v" path="res://player/dash.mp3" id="4_hg6s5"]
 [ext_resource type="Script" uid="uid://c745gmtwno3y4" path="res://systems/hurtbox_component.gd" id="4_qjkh3"]
 [ext_resource type="Script" uid="uid://brwd4pbjk1gqy" path="res://components/health_component.gd" id="4_yw30f"]
 [ext_resource type="AudioStream" uid="uid://cmgv5it4f1bew" path="res://player/steps_hard_ground_reverb.mp3" id="7_boad6"]
+
+[sub_resource type="Gradient" id="Gradient_hg6s5"]
+offsets = PackedFloat32Array(0, 0.97119343, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.063063025, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_marfr"]
+gradient = SubResource("Gradient_hg6s5")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_veryn"]
+lifetime_randomness = 0.75
+particle_flag_align_y = true
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 12.0
+velocity_pivot = Vector3(0, 10, 0)
+direction = Vector3(1, -1, 0)
+gravity = Vector3(0, -90, 0)
+scale_min = 0.19999999
+scale_max = 0.5
+color = Color(0.5568628, 0.5568628, 0.5568628, 0.6862745)
+color_ramp = SubResource("GradientTexture1D_marfr")
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_marfr"]
 radius = 24.0
@@ -20,9 +42,22 @@ size = Vector2(60, 59)
 collision_layer = 11
 script = ExtResource("1_rkbax")
 audios = Dictionary[String, AudioStreamMP3]({
+"dash": ExtResource("4_hg6s5"),
 "steps": ExtResource("2_rgyib"),
 "steps_reverb": ExtResource("7_boad6")
 })
+curr_steps_sfx = "steps_reverb"
+
+[node name="StepsParticles" type="GPUParticles2D" parent="." unique_id=70781516]
+position = Vector2(0, 12)
+amount = 4
+texture = ExtResource("2_g6k8r")
+lifetime = 0.25
+speed_scale = 0.5
+randomness = 0.5
+use_fixed_seed = true
+seed = 4212716293
+process_material = SubResource("ParticleProcessMaterial_veryn")
 
 [node name="Shadow" type="Sprite2D" parent="." unique_id=353221168]
 self_modulate = Color(0, 0, 0, 0.49019608)

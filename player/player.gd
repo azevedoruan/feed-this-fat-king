@@ -14,6 +14,7 @@ class_name Player extends CharacterBody2D
 
 @export_group("SFX")
 @export var audios: Dictionary[String, AudioStreamMP3]
+@export_enum("steps", "steps_reverb") var curr_steps_sfx: String
 
 enum { IDLE, WALK, ATTACKING, DASH, DYING }
 
@@ -25,6 +26,7 @@ enum { IDLE, WALK, ATTACKING, DASH, DYING }
 @onready var hurtbox: HurtboxComponent = $HurtboxComponent
 @onready var collision: CollisionShape2D = $PlayerCollision
 @onready var sfx_player: AudioStreamPlayer2D = $SFXPlayer
+@onready var steps_particles: GPUParticles2D = $StepsParticles
 
 var current_state: int = IDLE
 var can_move := true
@@ -85,11 +87,18 @@ func _physics_process(delta: float) -> void:
 		IDLE:
 			_movement_process(input_vector, delta)
 			animation.movement_process(input_vector, "idle")
-			_stop_sfx_process()
+			if sfx_player.playing:
+				sfx_player.stop()
+			if steps_particles.emitting:
+				steps_particles.emitting = false
 		WALK:
 			_movement_process(input_vector, delta)
 			animation.movement_process(input_vector, "walk")
-			_play_sfx_process("steps_reverb")
+			if not sfx_player.playing:
+				sfx_player.stream = audios[curr_steps_sfx]
+				sfx_player.play()
+			if not steps_particles.emitting:
+				steps_particles.emitting = true
 		ATTACKING:
 			velocity = velocity.move_toward(input_vector * max_speed, acceleration * delta)
 		DASH:
@@ -162,6 +171,12 @@ func _start_dash() -> void:
 	velocity = dash_direction * dash_speed
 	current_state = DASH
 	animation.play_dash()
+	
+	if sfx_player.playing:
+		sfx_player.stop()
+	sfx_player.stream = audios["dash"]
+	sfx_player.play()
+	
 	if anim_end_pending:
 		anim_end_pending.kill()
 	anim_end_pending = create_tween()
@@ -208,18 +223,3 @@ func _on_hit(_damage: int, source_position: Vector2, force: float) -> void:
 		_end_dash()
 	
 	velocity = (global_position - source_position).normalized() * force
-
-
-func _play_sfx_process(sfx_key: String) -> void:
-	if sfx_player.is_playing():
-		return
-	
-	sfx_player.stream = audios[sfx_key]
-	sfx_player.play()
-
-
-func _stop_sfx_process() -> void:
-	if not sfx_player.is_playing():
-		return
-	
-	sfx_player.stop()
