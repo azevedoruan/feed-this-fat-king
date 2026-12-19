@@ -30,5 +30,5 @@ polygon = PackedVector2Array(-80, 0, 86, 0, 57, 91, 4, 127, -56, 89)
 
 [node name="SliceSFX" type="AudioStreamPlayer" parent="." unique_id=1688236677]
 stream = ExtResource("4_vkkmk")
-volume_db = -5.0
 pitch_scale = 0.9
+bus = &"sfx"

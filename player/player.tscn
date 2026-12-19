@@ -91,4 +91,5 @@ metadata/_custom_type_script = "uid://brwd4pbjk1gqy"
 
 [node name="SFXPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1418767063]
 stream = ExtResource("7_boad6")
-volume_db = -5.0
+volume_db = 8.0
+bus = &"sfx"

@@ -9,12 +9,12 @@ func _ready() -> void:
 	$Animation.animation_finished.connect(func():
 		call_deferred("add_child", _exit_area)
 		opened.emit()
-		print("porta abriu")
 	)
 
 
 func open() -> void:
 	$Animation.play("opening")
+	$DoorSFX.play()
 
 
 func _on_exit_body_entered(body: Node2D) -> void:

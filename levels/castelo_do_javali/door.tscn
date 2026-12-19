@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b8fkj588u17a8" path="res://levels/castelo_do_javali/door.gd" id="1_u1mjy"]
 [ext_resource type="Texture2D" uid="uid://ce7o8yfv0ehyj" path="res://levels/castelo_do_javali/door_spritesheet.png" id="1_ve1lv"]
+[ext_resource type="AudioStream" uid="uid://cv4id1fpmq6qu" path="res://levels/castelo_do_javali/door_opening_raw.mp3" id="3_6cl75"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_u1mjy"]
 atlas = ExtResource("1_ve1lv")
@@ -87,5 +88,9 @@ monitorable = false
 position = Vector2(-10, 0.5)
 shape = SubResource("RectangleShape2D_marfr")
 debug_color = Color(0.84424186, 0.0010430897, 0.9147864, 0.41960785)
+
+[node name="DoorSFX" type="AudioStreamPlayer2D" parent="." unique_id=1985750453]
+stream = ExtResource("3_6cl75")
+bus = &"sfx"
 
 [connection signal="body_entered" from="Exit" to="." method="_on_exit_body_entered"]
