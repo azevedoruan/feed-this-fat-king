@@ -32,6 +32,9 @@ animations = [{
 "speed": 4.0
 }]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_veryn"]
+radius = 35.014282
+
 [node name="Soldier" type="Node2D" unique_id=403996399]
 
 [node name="Shadow" type="Sprite2D" parent="." unique_id=1772544429]
@@ -44,3 +47,9 @@ texture = ExtResource("1_b23vn")
 sprite_frames = SubResource("SpriteFrames_veryn")
 animation = &"idle"
 autoplay = "idle"
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=66103165]
+position = Vector2(0, 28)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1980375328]
+shape = SubResource("CircleShape2D_veryn")

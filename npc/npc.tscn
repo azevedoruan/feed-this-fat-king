@@ -1,26 +1,102 @@
 [gd_scene format=3 uid="uid://ct70v5harw4xt"]
 
-[ext_resource type="Texture2D" uid="uid://ctt3mm8s18vhw" path="res://icon.svg" id="1_2xp5l"]
 [ext_resource type="Script" uid="uid://de586x46avodx" path="res://npc/npc.gd" id="1_nhy3c"]
 [ext_resource type="Resource" uid="uid://chrwtnin7laq7" path="res://npc/royal_mentor/royal_mentor_dialogues.tres" id="2_3i1kj"]
+[ext_resource type="Texture2D" uid="uid://c0n2jifcjiodg" path="res://npc/npc_spritesheet.png" id="3_3i1kj"]
+[ext_resource type="AudioStream" uid="uid://dyrwp1i4o21cc" path="res://npc/royal_mentor/old_man_talking.mp3" id="4_o6cys"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o6cys"]
+atlas = ExtResource("3_3i1kj")
+region = Rect2(0, 0, 160, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ldo70"]
+atlas = ExtResource("3_3i1kj")
+region = Rect2(160, 0, 160, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fnhme"]
+atlas = ExtResource("3_3i1kj")
+region = Rect2(320, 0, 160, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uamtn"]
+atlas = ExtResource("3_3i1kj")
+region = Rect2(0, 160, 160, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ocili"]
+atlas = ExtResource("3_3i1kj")
+region = Rect2(160, 160, 160, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_phifv"]
+atlas = ExtResource("3_3i1kj")
+region = Rect2(320, 160, 160, 160)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_veryn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o6cys")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ldo70")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fnhme")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uamtn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ocili")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_phifv")
+}],
+"loop": 1,
+"name": &"talking",
+"speed": 4.0
+}]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_veryn"]
 radius = 62.008064
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_marfr"]
+radius = 30.016663
 
 [node name="Npc" type="Node2D" unique_id=472005453]
 script = ExtResource("1_nhy3c")
 dialogue_porperties = ExtResource("2_3i1kj")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1417175925]
-texture = ExtResource("1_2xp5l")
+[node name="Aniamtion" type="AnimatedSprite2D" parent="." unique_id=112641211]
+sprite_frames = SubResource("SpriteFrames_veryn")
+animation = &"idle"
+autoplay = "idle"
 
 [node name="AreaDetect" type="Area2D" parent="." unique_id=1698603400]
+position = Vector2(-63, 35)
 collision_layer = 64
 collision_mask = 2
 monitorable = false
 
 [node name="CollisionDetect" type="CollisionShape2D" parent="AreaDetect" unique_id=1889906024]
 shape = SubResource("CircleShape2D_veryn")
+debug_color = Color(0.6820725, 0.50305635, 3.85046e-07, 0.41960785)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1385213077]
+position = Vector2(0, 54)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1469995104]
+position = Vector2(4, -3)
+shape = SubResource("CircleShape2D_marfr")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=449913109]
+stream = ExtResource("4_o6cys")
+volume_db = -6.0
+bus = &"sfx"
 
 [connection signal="body_entered" from="AreaDetect" to="." method="_on_area_detect_body_entered"]
 [connection signal="body_exited" from="AreaDetect" to="." method="_on_area_detect_body_exited"]

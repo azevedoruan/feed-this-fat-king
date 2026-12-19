@@ -153,7 +153,7 @@ sounds_effects = Dictionary[String, AudioStreamMP3]({
 })
 
 [node name="Npc" parent="Obstacles" unique_id=472005453 instance=ExtResource("8_0tx3p")]
-position = Vector2(837, -1125)
+position = Vector2(837, -1208)
 
 [node name="DoorExit" parent="Obstacles" unique_id=950974562 instance=ExtResource("9_n514d")]
 position = Vector2(80, -1207)
