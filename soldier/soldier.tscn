@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ecq083h3r0o4"]
 
-[ext_resource type="Texture2D" uid="uid://ccew4xuosi26g" path="res://player/shadow.png" id="1_b23vn"]
+[ext_resource type="Texture2D" uid="uid://dnrrjx38bcu6t" path="res://sprites_misc/shadow_fade.png" id="1_b23vn"]
 [ext_resource type="Texture2D" uid="uid://ivmecyot2m6l" path="res://soldier/soldier_spritesheet.png" id="1_qee1f"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_b23vn"]
@@ -38,9 +38,9 @@ radius = 35.014282
 [node name="Soldier" type="Node2D" unique_id=403996399]
 
 [node name="Shadow" type="Sprite2D" parent="." unique_id=1772544429]
-self_modulate = Color(0, 0, 0, 0.49019608)
-position = Vector2(-2.3841858e-07, 44)
-scale = Vector2(0.5, 0.22499998)
+self_modulate = Color(0, 0, 0, 0.50980395)
+position = Vector2(0, 48.25)
+scale = Vector2(1.6499999, 0.8687501)
 texture = ExtResource("1_b23vn")
 
 [node name="Animation" type="AnimatedSprite2D" parent="." unique_id=502051735]
@@ -49,6 +49,7 @@ animation = &"idle"
 autoplay = "idle"
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=66103165]
+visible = false
 position = Vector2(0, 28)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1980375328]

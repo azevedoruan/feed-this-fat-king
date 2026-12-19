@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://ciyqjvrc7l8vt" path="res://fatking/fatking_spritesheet.png" id="1_bpqrv"]
 [ext_resource type="Script" uid="uid://bwsa4o7cppt8s" path="res://fatking/fatking.gd" id="1_j6fn2"]
-[ext_resource type="Texture2D" uid="uid://ccew4xuosi26g" path="res://player/shadow.png" id="1_ru10r"]
+[ext_resource type="Texture2D" uid="uid://dnrrjx38bcu6t" path="res://sprites_misc/shadow_fade.png" id="2_x3u3j"]
 [ext_resource type="AudioStream" uid="uid://brftvf1wpal7s" path="res://fatking/stomach-grownling.mp3" id="4_x3u3j"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3ckrk"]
@@ -158,10 +158,10 @@ radius = 116.01724
 script = ExtResource("1_j6fn2")
 
 [node name="Shadow" type="Sprite2D" parent="." unique_id=186070646]
-self_modulate = Color(0, 0, 0, 0.50980395)
-position = Vector2(-2.9999962, 80.5)
-scale = Vector2(1.725, 0.94374996)
-texture = ExtResource("1_ru10r")
+self_modulate = Color(0, 0, 0, 0.5882353)
+position = Vector2(1.8189894e-12, 95)
+scale = Vector2(5.0000005, 2.4125004)
+texture = ExtResource("2_x3u3j")
 
 [node name="AnimationSprite" type="AnimatedSprite2D" parent="." unique_id=1894243076]
 sprite_frames = SubResource("SpriteFrames_veryn")
@@ -171,6 +171,7 @@ frame = 11
 frame_progress = 0.3447376
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1959487343]
+visible = false
 position = Vector2(0, 28)
 collision_mask = 0
 

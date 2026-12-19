@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://wgkaui0agsfe" path="res://player/player.gd" id="1_rkbax"]
 [ext_resource type="SpriteFrames" uid="uid://d1668qp6fu7j8" path="res://player/player_sprite_frames.tres" id="2_g1dw6"]
+[ext_resource type="Texture2D" uid="uid://dnrrjx38bcu6t" path="res://sprites_misc/shadow_fade.png" id="2_g6k8r"]
 [ext_resource type="Script" uid="uid://c2semqy17x161" path="res://player/player_animation.gd" id="3_g1dw6"]
 [ext_resource type="Script" uid="uid://c745gmtwno3y4" path="res://systems/hurtbox_component.gd" id="4_qjkh3"]
 [ext_resource type="Script" uid="uid://brwd4pbjk1gqy" path="res://components/health_component.gd" id="4_yw30f"]
@@ -17,6 +18,12 @@ size = Vector2(60, 59)
 collision_layer = 11
 script = ExtResource("1_rkbax")
 
+[node name="Shadow" type="Sprite2D" parent="." unique_id=353221168]
+self_modulate = Color(0, 0, 0, 0.49019608)
+position = Vector2(0, 13)
+scale = Vector2(1, 0.625)
+texture = ExtResource("2_g6k8r")
+
 [node name="PlayerSprite" type="AnimatedSprite2D" parent="." unique_id=2110065278]
 sprite_frames = ExtResource("2_g1dw6")
 animation = &"idle_down"
@@ -24,11 +31,13 @@ offset = Vector2(0, -36)
 script = ExtResource("3_g1dw6")
 
 [node name="PlayerCollision" type="CollisionShape2D" parent="." unique_id=1572234854]
+visible = false
 position = Vector2(0, -4)
 shape = SubResource("CapsuleShape2D_marfr")
 debug_color = Color(0, 0.6, 0.7019608, 0.19607843)
 
 [node name="HurtboxComponent" type="Area2D" parent="." unique_id=582419455]
+visible = false
 position = Vector2(0, -23)
 collision_layer = 32
 collision_mask = 0
