@@ -26,7 +26,6 @@ func _ready() -> void:
 	player_datas.initialize()
 	
 	InputHandler.select_pressed.connect(toggle_menu_select)
-	
 
 
 func register_player(new_player: Player) -> void:
@@ -48,7 +47,8 @@ func register_main_menu() -> void:
 
 
 func register_fx_factory(new_fx_factory: FXFactory) -> void:
-	fx_factory = new_fx_factory
+	if not fx_factory:
+		fx_factory = new_fx_factory
 
 
 func playgame() -> void:

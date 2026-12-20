@@ -4,7 +4,7 @@ extends Area2D
 signal strike(force: float)
 
 @export var damage: int = 1
-@export var knockback_force: float = 250.0
+@export var knockback_force: float = 180.0
 @export var source_node: Node2D
 
 func _ready() -> void:

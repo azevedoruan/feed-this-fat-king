@@ -1,38 +1,61 @@
 class_name BosqueDevil
 extends CharacterBody2D
 
-@export var speed: float = 60.0
-@export var acceleration: float = 800.0
+enum State { IDLE, MOVING, ATTACKING }
+
+@export var obstacle_check_distance: float = 24.0
+
+@export_group("Movements")
+@export var speed: float = 40.0
+@export var attacking_speed: float = 60.0
+@export var acceleration: float = 500.0
+@export var friction: float = 800.0
+
+@export_group("Timers")
+@export var min_move_time: float = 1.0
+@export var max_move_time: float = 3.0
+@export var min_idle_time: float = 1.0
+@export var max_idle_time: float = 3.0
+
+var current_state: State = State.IDLE
+var movement_direction: Vector2 = Vector2.ZERO
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var health: HealthComponent = $HealthComponent
 @onready var hurtbox: HurtboxComponent = $HurtboxComponent
 @onready var collision: CollisionShape2D = $CollisionShape2D
 @onready var hitbox: HitboxComponent = $AttackHitbox
+@onready var obstacle_ray: RayCast2D = $ObstacleRaycast
 
 var _player: Player
+var _timer: float = 0.0
+
 
 func _ready() -> void:
 	hurtbox.hit.connect(_on_hit)
 	health.died.connect(_on_died)
 	hitbox.activate()
+	_choose_idle()
 
-func _physics_process(delta: float) -> void:
-	# If player is not present, stay stopped
-	if not _player:
-		velocity = velocity.move_toward(Vector2.ZERO, acceleration * delta)
-		return
-	
-	# Follow the player if exists
-	var direction: Vector2 = _player.global_position - global_position
-	direction = direction.normalized()
-	velocity = velocity.move_toward(direction * speed, acceleration * delta)
+
+func _physics_process(_delta: float) -> void:
+	match current_state:
+		State.ATTACKING:
+			var direction: Vector2 = _player.global_position - global_position
+			direction = direction.normalized()
+			velocity = velocity.move_toward(direction * attacking_speed, acceleration * _delta)
+		State.IDLE:
+			_process_idle(_delta)
+		State.MOVING:
+			_process_movement(_delta)
 	
 	move_and_slide()
 
 
 func _on_hit(_damage: int, source_position: Vector2, force: float) -> void:
-	velocity = (global_position - source_position).normalized() * force
+	var dir := (global_position - source_position).normalized()
+	velocity = dir * force
+	Game.fx_factory.create_hit_fx(global_position, dir)
 
 
 func _on_died() -> void:
@@ -47,8 +70,59 @@ func _on_died() -> void:
 
 func _on_player_detector_area_body_entered(body: Node2D) -> void:
 	_player = body as Player
+	current_state = State.ATTACKING
 
 
 func _on_player_detector_area_body_exited(_body: Node2D) -> void:
-	_player = null
-	velocity = Vector2.ZERO
+	if health.is_dead:
+		_choose_idle()
+		return
+	_choose_movement()
+
+
+func _process_idle(delta: float) -> void:
+	velocity = velocity.move_toward(Vector2.ZERO, friction * delta)
+	_timer -= delta
+	if _timer <= 0:
+		_choose_movement()
+
+
+func _process_movement(delta: float) -> void:
+	velocity = velocity.move_toward(movement_direction * speed, acceleration * delta)
+	_timer -= delta
+	if _timer <= 0:
+		_choose_idle()
+
+
+func _choose_idle() -> void:
+	current_state = State.IDLE
+	_timer = randf_range(min_idle_time, max_idle_time)
+
+
+func _choose_movement() -> void:
+	current_state = State.MOVING
+	
+	# Escolhe uma direção aleatória
+	var directions: Array[Vector2] = [
+		Vector2.UP,
+		Vector2.DOWN,
+		Vector2.LEFT,
+		Vector2.RIGHT
+	]
+	
+	# Embaralha as direções para evitar uma ordem previsível
+	directions.shuffle()
+
+	# Procura direções sem obstáculos
+	for dir in directions:
+		obstacle_ray.target_position = dir * obstacle_check_distance
+		obstacle_ray.force_raycast_update()
+		
+		if not obstacle_ray.is_colliding():
+			movement_direction = dir
+			current_state = State.MOVING
+			_timer = randf_range(min_move_time, max_move_time)
+			return
+		
+	# Se todas as direções estiverem bloqueadas, fica parado
+	_choose_idle()

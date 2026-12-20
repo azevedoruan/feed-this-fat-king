@@ -31,6 +31,7 @@ tile_set = ExtResource("5_m716s")
 
 [node name="Player" parent="Obstacles" unique_id=593923174 instance=ExtResource("6_bsk7h")]
 position = Vector2(637, 365)
+curr_steps_sfx = "steps"
 
 [node name="SunflaresPivot" type="Node2D" parent="." unique_id=1859374729]
 position = Vector2(894, -63)

@@ -13,13 +13,15 @@ radius = 16.0
 radius = 40.12
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_marfr"]
-radius = 443.1907
+radius = 678.1062
 
 [node name="BosqueDevil" type="CharacterBody2D" unique_id=634876145]
 collision_layer = 4
-collision_mask = 32
+collision_mask = 33
 script = ExtResource("1_y7cya")
-speed = 75.0
+speed = 50.0
+attacking_speed = 75.0
+acceleration = 750.0
 
 [node name="HealthComponent" parent="." unique_id=1455847838 instance=ExtResource("2_vivtv")]
 max_health = 5
@@ -42,7 +44,6 @@ debug_color = Color(0.9882353, 0.10980392, 0, 0.09803922)
 
 [node name="HurtboxComponent" parent="." unique_id=1499345079 node_paths=PackedStringArray("health_component") instance=ExtResource("4_yf6yh")]
 health_component = NodePath("../HealthComponent")
-invincibility_time = 0.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1382909267]
 shape = SubResource("CircleShape2D_veryn")
@@ -54,6 +55,8 @@ collision_mask = 2
 [node name="PlayerDetectorCollision" type="CollisionShape2D" parent="PlayerDetectorArea" unique_id=368820453]
 shape = SubResource("CircleShape2D_marfr")
 debug_color = Color(0.64705884, 0.52156866, 0.023529412, 0.09803922)
+
+[node name="ObstacleRaycast" type="RayCast2D" parent="." unique_id=1645685559]
 
 [connection signal="body_entered" from="PlayerDetectorArea" to="." method="_on_player_detector_area_body_entered"]
 [connection signal="body_exited" from="PlayerDetectorArea" to="." method="_on_player_detector_area_body_exited"]

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cnnppkox602yd" path="res://systems/area.gd" id="1_u2mbi"]
 [ext_resource type="TileSet" uid="uid://d4bki6et0x8a" path="res://levels/bosque_dos_ventos/tiles/tile_grass.tres" id="2_482on"]
 [ext_resource type="TileSet" uid="uid://bda7jr1jubm85" path="res://levels/bosque_dos_ventos/tiles/tile_bounds.tres" id="3_amws1"]
+[ext_resource type="PackedScene" uid="uid://oid1m0pwvehg" path="res://enemies/bosque_devil/bosque_devil.tscn" id="4_482on"]
 
 [node name="Area_01" type="Node2D" unique_id=372248588 node_paths=PackedStringArray("player_owner")]
 script = ExtResource("1_u2mbi")
@@ -17,3 +18,6 @@ tile_map_data = PackedByteArray("AAAIAAAAAwACAAAAAAAGAAAAAwABAAEAAAAJAAAAAwADAAA
 tile_set = ExtResource("3_amws1")
 
 [node name="Obstacles" type="TileMapLayer" parent="." unique_id=2076869578]
+
+[node name="BosqueDevil" parent="Obstacles" unique_id=634876145 instance=ExtResource("4_482on")]
+position = Vector2(404, 500)

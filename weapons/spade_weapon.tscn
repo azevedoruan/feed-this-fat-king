@@ -26,7 +26,7 @@ collision_mask = 16
 monitorable = false
 script = ExtResource("3_wo7te")
 knockback_force = 600.0
-source_node = NodePath("../..")
+source_node = NodePath("..")
 
 [node name="HitBoxCollision" type="CollisionPolygon2D" parent="Pivot/HitBoxArea" unique_id=1714356755]
 self_modulate = Color(1, 1, 1, 0.39215687)
