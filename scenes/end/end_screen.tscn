@@ -1,0 +1,135 @@
+[gd_scene format=3 uid="uid://ccgyrcb3itoam"]
+
+[ext_resource type="Script" uid="uid://b2lflqbtfvvrx" path="res://scenes/end/end_screen.gd" id="1_script"]
+[ext_resource type="Theme" uid="uid://c6dtdg54xwe6d" path="res://HUD/themes/menu_theme.tres" id="2_theme"]
+[ext_resource type="FontFile" uid="uid://r3v2k858kgdg" path="res://fonts/Oldenburg-Regular.ttf" id="4_font"]
+
+[sub_resource type="Gradient" id="Gradient_bg_glow"]
+colors = PackedColorArray(0.24, 0.14, 0.09, 1, 0.05, 0.04, 0.05, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bg_glow"]
+gradient = SubResource("Gradient_bg_glow")
+width = 640
+height = 400
+fill = 1
+fill_from = Vector2(0.72, 0.5)
+fill_to = Vector2(0.72, 1.05)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_frame"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.48, 0.39, 0.25, 0.45)
+
+[sub_resource type="LabelSettings" id="LabelSettings_title"]
+font = ExtResource("4_font")
+font_size = 66
+font_color = Color(0.95, 0.79, 0.42, 1)
+outline_size = 8
+outline_color = Color(0.05, 0.03, 0.03, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_tagline"]
+font = ExtResource("4_font")
+font_size = 22
+font_color = Color(0.8, 0.74, 0.64, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_prompt"]
+font = ExtResource("4_font")
+font_size = 20
+font_color = Color(0.9, 0.86, 0.78, 1)
+
+[node name="EndScreen" type="Control" unique_id=1229042316]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="BackgroundBase" type="ColorRect" parent="." unique_id=905653956]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06, 0.045, 0.055, 1)
+
+[node name="BackgroundGlow" type="TextureRect" parent="." unique_id=1321116477]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_bg_glow")
+
+[node name="FrameBorder" type="Panel" parent="." unique_id=1332622657]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = 18.0
+offset_right = -18.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_frame")
+
+[node name="MainMargin" type="MarginContainer" parent="." unique_id=1817179513]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 88
+theme_override_constants/margin_top = 80
+theme_override_constants/margin_right = 88
+theme_override_constants/margin_bottom = 56
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainMargin" unique_id=1339600517]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="MainMargin/VBoxContainer" unique_id=1033971896]
+layout_mode = 2
+text = "VITÓRIA!"
+label_settings = SubResource("LabelSettings_title")
+
+[node name="TaglineLabel" type="Label" parent="MainMargin/VBoxContainer" unique_id=1785083071]
+layout_mode = 2
+text = "Você derrotou o Javali e superou sua missão.
+Agora o Rei está saciado, e você é o grande herói do reino!
+
+Parabéns caçador!"
+label_settings = SubResource("LabelSettings_tagline")
+
+[node name="Spacer" type="Control" parent="MainMargin/VBoxContainer" unique_id=1340060664]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="PromptLabel" type="Label" parent="MainMargin/VBoxContainer" unique_id=1272795901]
+layout_mode = 2
+text = "Aperte qualquer tecla para retornar ao menu"
+label_settings = SubResource("LabelSettings_prompt")
+
+[node name="Fade" type="ColorRect" parent="." unique_id=1291542334]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
