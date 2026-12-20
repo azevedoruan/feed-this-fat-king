@@ -20,12 +20,14 @@ enum State { IDLE, MOVING, ATTACKING }
 var current_state: State = State.IDLE
 var movement_direction: Vector2 = Vector2.ZERO
 
-@onready var sprite: Sprite2D = $Sprite2D
 @onready var health: HealthComponent = $HealthComponent
 @onready var hurtbox: HurtboxComponent = $HurtboxComponent
 @onready var collision: CollisionShape2D = $CollisionShape2D
 @onready var hitbox: HitboxComponent = $AttackHitbox
 @onready var obstacle_ray: RayCast2D = $ObstacleRaycast
+@onready var animation: AnimatedSprite2D = $Animation
+@onready var hit_fx_shader: ShaderMaterial = material as ShaderMaterial
+@onready var walk_sfx: AudioStreamPlayer2D = $WalkSFX
 
 var _player: Player
 var _timer: float = 0.0
@@ -33,6 +35,9 @@ var _timer: float = 0.0
 
 func _ready() -> void:
 	hurtbox.hit.connect(_on_hit)
+	hurtbox.set_end_hit_callback(func():
+		hit_fx_shader.set_shader_parameter("enable", false)
+	)
 	health.died.connect(_on_died)
 	hitbox.activate()
 	_choose_idle()
@@ -44,10 +49,18 @@ func _physics_process(_delta: float) -> void:
 			var direction: Vector2 = _player.global_position - global_position
 			direction = direction.normalized()
 			velocity = velocity.move_toward(direction * attacking_speed, acceleration * _delta)
+			animation.play("walk")
+			if not walk_sfx.playing:
+				walk_sfx.play()
 		State.IDLE:
 			_process_idle(_delta)
+			animation.play("idle")
+			walk_sfx.stop()
 		State.MOVING:
 			_process_movement(_delta)
+			animation.play("walk")
+			if not walk_sfx.playing:
+				walk_sfx.play()
 	
 	move_and_slide()
 
@@ -56,6 +69,7 @@ func _on_hit(_damage: int, source_position: Vector2, force: float) -> void:
 	var dir := (global_position - source_position).normalized()
 	velocity = dir * force
 	Game.fx_factory.create_hit_fx(global_position, dir)
+	hit_fx_shader.set_shader_parameter("enable", true)
 
 
 func _on_died() -> void:
@@ -63,9 +77,7 @@ func _on_died() -> void:
 	hurtbox.set_deferred("monitorable", false)
 	hitbox.set_deferred("monitorable", false)
 	collision.set_deferred("disabled", true)
-	var tween := create_tween()
-	tween.tween_property(sprite, "modulate:a", 0.0, 0.3)
-	tween.tween_callback(queue_free)
+	print("aniamtion dead")
 
 
 func _on_player_detector_area_body_entered(body: Node2D) -> void:

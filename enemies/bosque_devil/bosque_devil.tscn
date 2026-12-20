@@ -1,13 +1,93 @@
 [gd_scene format=3 uid="uid://oid1m0pwvehg"]
 
+[ext_resource type="Shader" uid="uid://b5jxv4ysrx652" path="res://shaders/hit_fx.gdshader" id="1_08kse"]
 [ext_resource type="Script" uid="uid://chawoy6ja71fr" path="res://enemies/bosque_devil/bosque_devil.gd" id="1_y7cya"]
-[ext_resource type="Texture2D" uid="uid://ctt3mm8s18vhw" path="res://icon.svg" id="2_8uo6x"]
 [ext_resource type="PackedScene" uid="uid://tn7sr77m8yx2" path="res://components/health_component.tscn" id="2_vivtv"]
-[ext_resource type="PackedScene" uid="uid://b3isn4hr7cgre" path="res://components/hurtbox_component.tscn" id="4_yf6yh"]
+[ext_resource type="Texture2D" uid="uid://dnrrjx38bcu6t" path="res://sprites_misc/shadow_fade.png" id="3_6gxq3"]
+[ext_resource type="Texture2D" uid="uid://dsurujcgxib42" path="res://enemies/bosque_devil/devil_spritesheet.png" id="3_yf6yh"]
+[ext_resource type="Script" uid="uid://c745gmtwno3y4" path="res://systems/hurtbox_component.gd" id="5_6gxq3"]
 [ext_resource type="Script" uid="uid://c82dtd4ogvt5s" path="res://systems/hitbox_component.gd" id="5_yf6yh"]
+[ext_resource type="AudioStream" uid="uid://ddcete3c3dpw1" path="res://enemies/bosque_devil/devil_walk.mp3" id="8_x1x1w"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1n6bt"]
+shader = ExtResource("1_08kse")
+shader_parameter/enable = false
+shader_parameter/frequence = 35.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_08kse"]
+atlas = ExtResource("3_yf6yh")
+region = Rect2(0, 0, 160, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x1x1w"]
+atlas = ExtResource("3_yf6yh")
+region = Rect2(0, 160, 160, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bcq77"]
+atlas = ExtResource("3_yf6yh")
+region = Rect2(0, 320, 160, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7fo4l"]
+atlas = ExtResource("3_yf6yh")
+region = Rect2(0, 480, 160, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yf6yh"]
+atlas = ExtResource("3_yf6yh")
+region = Rect2(160, 0, 160, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6gxq3"]
+atlas = ExtResource("3_yf6yh")
+region = Rect2(160, 160, 160, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sjlv0"]
+atlas = ExtResource("3_yf6yh")
+region = Rect2(160, 320, 160, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a2hnp"]
+atlas = ExtResource("3_yf6yh")
+region = Rect2(160, 480, 160, 160)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_veryn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_08kse")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x1x1w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bcq77")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7fo4l")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yf6yh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6gxq3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sjlv0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a2hnp")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 6.0
+}]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bvgp5"]
 radius = 16.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_prfln"]
+size = Vector2(100, 114)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_veryn"]
 radius = 40.12
@@ -16,6 +96,7 @@ radius = 40.12
 radius = 678.1062
 
 [node name="BosqueDevil" type="CharacterBody2D" unique_id=634876145]
+material = SubResource("ShaderMaterial_1n6bt")
 collision_layer = 4
 collision_mask = 33
 script = ExtResource("1_y7cya")
@@ -26,10 +107,20 @@ acceleration = 750.0
 [node name="HealthComponent" parent="." unique_id=1455847838 instance=ExtResource("2_vivtv")]
 max_health = 5
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1812367747]
-texture = ExtResource("2_8uo6x")
+[node name="Shadow" type="Sprite2D" parent="." unique_id=756310847]
+self_modulate = Color(0, 0, 0, 0.50980395)
+position = Vector2(-2.0000033, 48.5)
+scale = Vector2(1.25, 0.7124999)
+texture = ExtResource("3_6gxq3")
+
+[node name="Animation" type="AnimatedSprite2D" parent="." unique_id=1660866627]
+use_parent_material = true
+sprite_frames = SubResource("SpriteFrames_veryn")
+animation = &"idle"
 
 [node name="AttackHitbox" type="Area2D" parent="." unique_id=1252152540 node_paths=PackedStringArray("source_node")]
+visible = false
+position = Vector2(0, 20)
 scale = Vector2(3, 3)
 collision_layer = 0
 collision_mask = 32
@@ -42,13 +133,28 @@ metadata/_custom_type_script = "uid://c82dtd4ogvt5s"
 shape = SubResource("CircleShape2D_bvgp5")
 debug_color = Color(0.9882353, 0.10980392, 0, 0.09803922)
 
-[node name="HurtboxComponent" parent="." unique_id=1499345079 node_paths=PackedStringArray("health_component") instance=ExtResource("4_yf6yh")]
+[node name="HurtboxComponent" type="Area2D" parent="." unique_id=1499345079 node_paths=PackedStringArray("health_component")]
+visible = false
+position = Vector2(0, 20)
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("5_6gxq3")
 health_component = NodePath("../HealthComponent")
+hit_cooldown = 0.5
+metadata/_custom_type_script = "uid://c745gmtwno3y4"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent" unique_id=408124855]
+position = Vector2(0, -20)
+shape = SubResource("RectangleShape2D_prfln")
+debug_color = Color(0.6392157, 0.5254902, 0, 0.23529412)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1382909267]
+visible = false
+position = Vector2(0, 20)
 shape = SubResource("CircleShape2D_veryn")
 
 [node name="PlayerDetectorArea" type="Area2D" parent="." unique_id=1053139841]
+visible = false
 collision_layer = 0
 collision_mask = 2
 
@@ -57,6 +163,12 @@ shape = SubResource("CircleShape2D_marfr")
 debug_color = Color(0.64705884, 0.52156866, 0.023529412, 0.09803922)
 
 [node name="ObstacleRaycast" type="RayCast2D" parent="." unique_id=1645685559]
+
+[node name="WalkSFX" type="AudioStreamPlayer2D" parent="." unique_id=1384225165]
+stream = ExtResource("8_x1x1w")
+max_distance = 900.0
+bus = &"sfx"
+parameters/looping = true
 
 [connection signal="body_entered" from="PlayerDetectorArea" to="." method="_on_player_detector_area_body_entered"]
 [connection signal="body_exited" from="PlayerDetectorArea" to="." method="_on_player_detector_area_body_exited"]
