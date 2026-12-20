@@ -46,7 +46,11 @@ func setup(lvl_datas: LevelDTO) -> void:
 
 
 func _on_visit_map(grid_pos: Vector2i) -> void:
+	print(grid_area_icons.get_value(grid_pos.x, grid_pos.y))
 	var map_icon: CellMapIcon = grid_area_icons.get_value(grid_pos.x, grid_pos.y)
+	if not map_icon:
+		return
+	
 	map_icon.set_visited()
 	
 	if _icon_player.get_parent():
