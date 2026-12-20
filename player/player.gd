@@ -121,6 +121,11 @@ func _initialize_player() -> void:
 	
 	var spade_scene := load("res://weapons/spade_weapon.tscn") as PackedScene
 	current_weapon = spade_scene.instantiate()
+	current_weapon.hitbox.strike.connect(
+		func(_force):
+			var knockback_dir := _direction_to_vector(animation.current_direction) * -1.0 # Direção oposta
+			velocity = knockback_dir * _force
+	)
 	call_deferred("add_child", current_weapon)
 	
 	Game.register_player(self)

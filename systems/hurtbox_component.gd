@@ -4,17 +4,20 @@ extends Area2D
 signal hit(damage: int, source_position: Vector2, knockback_force: float)
 
 @export var health_component: HealthComponent
-@export var invincibility_time := 0.7
+@export var hit_cooldown := 0.7
+@export var is_cooldown_invincible := false
 
 var _invincible := false
+var _end_hit_callback: Callable
 
 func _ready() -> void:
-	if health_component == null and owner:
-		health_component = owner.get_node_or_null("HealthComponent")
-		if health_component == null:
-			for child in owner.find_children("*", "HealthComponent", true, false):
-				health_component = child
-				break
+	if not health_component:
+		printerr("HealthComponent is required for this Hurtbox. Owner %s." % owner.name)
+		get_tree().quit(1)
+		return
+
+func set_end_hit_callback(callback: Callable) -> void:
+	_end_hit_callback = callback
 
 
 func take_hit(damage: int, source_position: Vector2 = Vector2.ZERO, knockback_force: float = 0.0) -> void:
@@ -26,7 +29,9 @@ func take_hit(damage: int, source_position: Vector2 = Vector2.ZERO, knockback_fo
 	
 	hit.emit(damage, source_position, knockback_force)
 	
-	if invincibility_time > 0.0:
-		_invincible = true
-		await get_tree().create_timer(invincibility_time).timeout
+	if hit_cooldown > 0.0:
+		_invincible = true if is_cooldown_invincible else false
+		await get_tree().create_timer(hit_cooldown).timeout
 		_invincible = false
+		if _end_hit_callback.is_valid():
+			_end_hit_callback.call()

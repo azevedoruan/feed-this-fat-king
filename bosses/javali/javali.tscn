@@ -1,11 +1,17 @@
 [gd_scene format=3 uid="uid://cwr7tcdfxovri"]
 
 [ext_resource type="Texture2D" uid="uid://dnrrjx38bcu6t" path="res://sprites_misc/shadow_fade.png" id="1_4yd7k"]
+[ext_resource type="Shader" uid="uid://b5jxv4ysrx652" path="res://shaders/hit_fx.gdshader" id="1_5qvky"]
 [ext_resource type="Texture2D" uid="uid://bg44fldr5dkhp" path="res://bosses/javali/separated_spritesheet.png" id="1_5vphy"]
 [ext_resource type="Script" uid="uid://dtdyr73ibfe3t" path="res://bosses/javali/javali.gd" id="1_m1a4g"]
 [ext_resource type="PackedScene" uid="uid://tn7sr77m8yx2" path="res://components/health_component.tscn" id="1_yq13j"]
 [ext_resource type="Script" uid="uid://c745gmtwno3y4" path="res://systems/hurtbox_component.gd" id="4_4wrln"]
 [ext_resource type="Script" uid="uid://c82dtd4ogvt5s" path="res://systems/hitbox_component.gd" id="5_m1a4g"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iifpx"]
+shader = ExtResource("1_5qvky")
+shader_parameter/enable = false
+shader_parameter/frequence = 35.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4yd7k"]
 atlas = ExtResource("1_5vphy")
@@ -155,6 +161,7 @@ radius = 44.0
 height = 194.0
 
 [node name="Javali" type="CharacterBody2D" unique_id=413152829]
+material = SubResource("ShaderMaterial_iifpx")
 script = ExtResource("1_m1a4g")
 
 [node name="HealthComponent" parent="." unique_id=1455847838 instance=ExtResource("1_yq13j")]
@@ -169,6 +176,7 @@ texture = ExtResource("1_4yd7k")
 
 [node name="Animation" type="AnimatedSprite2D" parent="." unique_id=18398176]
 y_sort_enabled = true
+use_parent_material = true
 sprite_frames = SubResource("SpriteFrames_gni23")
 animation = &"walk_left"
 
@@ -179,7 +187,7 @@ collision_layer = 16
 collision_mask = 0
 script = ExtResource("4_4wrln")
 health_component = NodePath("../HealthComponent")
-invincibility_time = 0.0
+hit_cooldown = 0.5
 metadata/_custom_type_script = "uid://c745gmtwno3y4"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent" unique_id=408124855]

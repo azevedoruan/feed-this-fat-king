@@ -7,7 +7,7 @@ const DOWN_DEG: float = 0.0
 
 @export var sprites: AnimatedSprite2D
 @export var pivot: Node2D
-@export var hitbox: Area2D
+@export var hitbox: HitboxComponent
 
 @onready var slice_sfx: AudioStreamPlayer = $SliceSFX
 

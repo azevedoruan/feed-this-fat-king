@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cic1tsk5shta5"]
+
+[ext_resource type="Texture2D" uid="uid://benlwk4payot2" path="res://sprites_misc/hit.png" id="1_7fn6v"]
+[ext_resource type="Material" uid="uid://cmls5x1d3u6e" path="res://FX/hit_vfx.tres" id="1_k0mew"]
+
+[node name="HitFx" type="Node2D" unique_id=1998520073]
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=602020522]
+emitting = false
+texture = ExtResource("1_7fn6v")
+lifetime = 0.5
+one_shot = true
+speed_scale = 1.75
+explosiveness = 1.0
+use_fixed_seed = true
+seed = 722150781
+process_material = ExtResource("1_k0mew")

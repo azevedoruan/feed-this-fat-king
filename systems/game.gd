@@ -19,12 +19,14 @@ var current_checkpoint: Vector2
 var current_game_state: int = GAMEPLAY
 var current_level_name: String
 var end_conversation_callback: Callable
+var fx_factory: FXFactory
 
 func _ready() -> void:
 	player_datas = PlayerDatas.new()
 	player_datas.initialize()
 	
 	InputHandler.select_pressed.connect(toggle_menu_select)
+	
 
 
 func register_player(new_player: Player) -> void:
@@ -43,6 +45,10 @@ func register_level(level_datas: LevelDTO) -> void:
 func register_main_menu() -> void:
 	hud.set_all_menu_desactivated()
 	current_game_state = MAIN_MENU
+
+
+func register_fx_factory(new_fx_factory: FXFactory) -> void:
+	fx_factory = new_fx_factory
 
 
 func playgame() -> void:

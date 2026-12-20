@@ -8,10 +8,13 @@ class_name Javali extends CharacterBody2D
 @onready var hurtbox: HurtboxComponent = $HurtboxComponent
 @onready var hitbox: HitboxComponent = $AttackHitbox
 @onready var collision: CollisionShape2D = $CollisionShape2D
-
+@onready var hit_fx_shader: ShaderMaterial = material as ShaderMaterial
 
 func _ready() -> void:
 	hurtbox.hit.connect(_on_hit)
+	hurtbox.set_end_hit_callback(func():
+		hit_fx_shader.set_shader_parameter("enable", false)
+	)
 	health.died.connect(_on_died)
 	hitbox.activate()
 
@@ -24,7 +27,10 @@ func _physics_process(delta: float) -> void:
 
 func _on_hit(_damage: int, source_position: Vector2, force: float) -> void:
 	var amortized_force := force - (force * amortize_knockback_force)
-	velocity = (global_position - source_position).normalized() * amortized_force
+	var dir := (global_position - source_position).normalized()
+	velocity = dir * amortized_force
+	Game.fx_factory.create_hit_fx(global_position, dir)
+	hit_fx_shader.set_shader_parameter("enable", true)
 
 
 func _on_died() -> void:

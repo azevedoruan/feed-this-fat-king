@@ -1,6 +1,8 @@
 class_name HitboxComponent
 extends Area2D
 
+signal strike(force: float)
+
 @export var damage: int = 1
 @export var knockback_force: float = 250.0
 @export var source_node: Node2D
@@ -48,3 +50,4 @@ func _process_hit(area: Area2D) -> void:
 			
 		var origin := source_node.global_position
 		area.take_hit(damage, origin, knockback_force)
+		strike.emit(knockback_force)
