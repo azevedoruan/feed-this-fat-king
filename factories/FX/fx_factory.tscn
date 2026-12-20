@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cox11o3uxspqn" path="res://factories/FX/fx_factory.gd" id="1_3exrd"]
 [ext_resource type="AudioStream" uid="uid://c7x6xv3wbmalc" path="res://FX/punch.mp3" id="2_8sj86"]
+[ext_resource type="AudioStream" uid="uid://bg5wge73n1ues" path="res://FX/death_raw.mp3" id="3_ev08r"]
 
 [node name="FXFactory" type="Node" unique_id=1595703624]
 script = ExtResource("1_3exrd")
@@ -9,3 +10,8 @@ script = ExtResource("1_3exrd")
 [node name="HitSFX" type="AudioStreamPlayer" parent="." unique_id=295662168]
 stream = ExtResource("2_8sj86")
 volume_db = 5.0
+
+[node name="DeathSFX" type="AudioStreamPlayer" parent="." unique_id=2048714089]
+stream = ExtResource("3_ev08r")
+volume_db = 5.0
+bus = &"sfx"

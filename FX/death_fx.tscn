@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://c8kpg4jm0q2nk"]
+
+[ext_resource type="Script" uid="uid://de5imrrv14anf" path="res://FX/death_fx.gd" id="1_26isv"]
+[ext_resource type="Texture2D" uid="uid://benlwk4payot2" path="res://sprites_misc/hit.png" id="1_ytfq5"]
+[ext_resource type="Material" uid="uid://b3iygi7cy6f2i" path="res://FX/death_fx.tres" id="2_26isv"]
+
+[node name="DeathFX" type="Node2D" unique_id=2122894846]
+script = ExtResource("1_26isv")
+
+[node name="DeathParticles" type="GPUParticles2D" parent="." unique_id=1286544086]
+emitting = false
+amount = 12
+texture = ExtResource("1_ytfq5")
+lifetime = 0.25
+one_shot = true
+explosiveness = 1.0
+randomness = 0.5
+process_material = ExtResource("2_26isv")

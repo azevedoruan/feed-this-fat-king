@@ -77,7 +77,10 @@ func _on_died() -> void:
 	hurtbox.set_deferred("monitorable", false)
 	hitbox.set_deferred("monitorable", false)
 	collision.set_deferred("disabled", true)
-	print("aniamtion dead")
+	Game.fx_factory.create_death_fx(global_position, Vector2.ZERO)
+	var t: Tween = create_tween()
+	t.tween_property(animation, "self_modulate", Color.TRANSPARENT, 0.5)
+	t.tween_callback(queue_free)
 
 
 func _on_player_detector_area_body_entered(body: Node2D) -> void:
