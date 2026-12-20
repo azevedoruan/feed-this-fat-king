@@ -1,46 +1,54 @@
 <svg width="320" height="120" viewBox="0 0 320 120" xmlns="http://www.w3.org/2000/svg">
   <!-- Shoulder Buttons -->
-  <!-- Left L1/L2 (muted) -->
-  <rect x="78" y="13" width="46" height="14" rx="5" fill="#272025" stroke="#6e5a3c" stroke-width="1.5"/>
+  <!-- Left L2 (muted) -->
+  <rect x="74" y="13" width="46" height="14" rx="5" fill="#272025" stroke="#6e5a3c" stroke-width="1.5"/>
   <!-- Right R2 (Dash - highlighted) -->
-  <path d="M204,7 Q220,3 236,7" fill="none" stroke="#f2c96b" stroke-width="1.8" stroke-linecap="round"/>
-  <rect x="196" y="10" width="48" height="18" rx="6" fill="#f2c96b" stroke="#ffe49a" stroke-width="1.5"/>
+  <path d="M207,7 Q223,3 239,7" fill="none" stroke="#f2c96b" stroke-width="1.8" stroke-linecap="round"/>
+  <rect x="200" y="10" width="46" height="18" rx="6" fill="#f2c96b" stroke="#ffe49a" stroke-width="1.5"/>
 
-  <!-- Gamepad Body Silhouette -->
-  <path d="M94,24 H226 C252,24 270,42 278,74 C284,96 274,112 256,112 C240,112 230,102 220,90 C212,82 200,84 186,84 H134 C120,84 108,82 100,90 C90,102 80,112 64,112 C46,112 36,96 42,74 C50,42 68,24 94,24 Z" fill="#1a1519" stroke="#8f7348" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- PlayStation Controller Silhouette -->
+  <path d="M92,24 H228 C254,24 272,44 280,76 C286,98 276,112 258,112 C242,112 232,102 222,92 C214,86 202,88 190,88 H130 C118,88 106,86 98,92 C88,102 78,112 62,112 C44,112 34,98 40,76 C48,44 66,24 92,24 Z" fill="#1a1519" stroke="#8f7348" stroke-width="2.5" stroke-linejoin="round"/>
 
-  <!-- Left Analog Stick (Mover - highlighted) -->
-  <circle cx="96" cy="50" r="14" fill="#120e11" stroke="#f2c96b" stroke-width="1.8"/>
-  <circle cx="96" cy="50" r="9" fill="#f2c96b"/>
-  <circle cx="96" cy="50" r="5.5" fill="none" stroke="#1a1519" stroke-width="1.2"/>
+  <!-- Upper-Left D-Pad (muted) -->
+  <path d="M91,37 H101 V45 H109 V55 H101 V63 H91 V55 H83 V45 H91 Z" fill="#272025" stroke="#453930" stroke-width="1.2" stroke-linejoin="round"/>
+
+  <!-- Center Touchpad (muted) -->
+  <rect x="136" y="29" width="48" height="26" rx="4" fill="#130f12" stroke="#453930" stroke-width="1.3"/>
+
+  <!-- Share / Select pill (Mapa - highlighted) -->
+  <rect x="125" y="34" width="6" height="14" rx="3" fill="#f2c96b" stroke="#ffe49a" stroke-width="1"/>
+  <!-- Options / Start pill (muted) -->
+  <rect x="189" y="34" width="6" height="14" rx="3" fill="#272025" stroke="#453930" stroke-width="1"/>
+
+  <!-- Lower-Left Analog Stick (Mover - highlighted) -->
+  <circle cx="126" cy="71" r="11.5" fill="#120e11" stroke="#f2c96b" stroke-width="1.8"/>
+  <circle cx="126" cy="71" r="7.6" fill="#f2c96b"/>
+  <circle cx="126" cy="71" r="4.6" fill="none" stroke="#1a1519" stroke-width="1.1"/>
   <!-- Directional ticks around stick -->
-  <polygon points="96,29 93,33 99,33" fill="#f2c96b"/>
-  <polygon points="96,71 93,67 99,67" fill="#f2c96b"/>
-  <polygon points="75,50 79,47 79,53" fill="#f2c96b"/>
-  <polygon points="117,50 113,47 113,53" fill="#f2c96b"/>
+  <polygon points="126,55.5 123.5,58.5 128.5,58.5" fill="#f2c96b"/>
+  <polygon points="126,86.5 123.5,83.5 128.5,83.5" fill="#f2c96b"/>
+  <polygon points="110.5,71 113.5,68.5 113.5,73.5" fill="#f2c96b"/>
+  <polygon points="141.5,71 138.5,68.5 138.5,73.5" fill="#f2c96b"/>
 
-  <!-- D-Pad (muted) -->
-  <path d="M123,59 H131 V65 H137 V73 H131 V79 H123 V73 H117 V65 H123 Z" fill="#272025" stroke="#453930" stroke-width="1.2" stroke-linejoin="round"/>
+  <!-- Lower-Right Analog Stick (muted, symmetrical) -->
+  <circle cx="194" cy="71" r="11.5" fill="#120e11" stroke="#453930" stroke-width="1.4"/>
+  <circle cx="194" cy="71" r="7.2" fill="#272025"/>
 
-  <!-- Center Select (Mapa - highlighted) & Start (muted) -->
-  <rect x="142" y="47" width="15" height="6" rx="3" fill="#f2c96b" stroke="#ffe49a" stroke-width="1"/>
-  <rect x="163" y="47" width="15" height="6" rx="3" fill="#272025" stroke="#453930" stroke-width="1"/>
-  <polygon points="160,60 165,65 160,70 155,65" fill="#2a2224" stroke="#453930" stroke-width="1"/>
+  <!-- Center tiny crest (decorative) -->
+  <circle cx="160" cy="69" r="3" fill="#2a2224" stroke="#453930" stroke-width="1"/>
 
-  <!-- Right Analog Stick (muted) -->
-  <circle cx="194" cy="69" r="10.5" fill="#120e11" stroke="#453930" stroke-width="1.4"/>
-  <circle cx="194" cy="69" r="6.5" fill="#272025"/>
-
-  <!-- Right 4-Button Diamond -->
-  <!-- Y (Top - muted) -->
-  <circle cx="224" cy="36" r="7" fill="#272025" stroke="#453930" stroke-width="1.2"/>
-  <!-- A (Bottom - muted) -->
-  <circle cx="224" cy="64" r="7" fill="#272025" stroke="#453930" stroke-width="1.2"/>
-  <!-- X (Left - Atacar - highlighted royal gold) -->
-  <circle cx="209" cy="50" r="8" fill="#f2c96b" stroke="#ffe49a" stroke-width="1.2"/>
-  <line x1="205.5" y1="46.5" x2="212.5" y2="53.5" stroke="#1a1519" stroke-width="2" stroke-linecap="round"/>
-  <line x1="212.5" y1="46.5" x2="205.5" y2="53.5" stroke="#1a1519" stroke-width="2" stroke-linecap="round"/>
-  <!-- B (Right - Interagir - highlighted crimson matching ui_textures.png) -->
-  <circle cx="239" cy="50" r="8" fill="#c92a2a" stroke="#ff8787" stroke-width="1.2"/>
-  <path d="M236.2,45.5 H239.4 C240.9,45.5 241.8,46.3 241.8,47.6 C241.8,48.6 241.2,49.4 240.3,49.7 C241.5,50 242.2,50.8 242.2,52 C242.2,53.5 241.1,54.5 239.4,54.5 H236.2 Z M237.8,46.9 V49.1 H239.1 C239.9,49.1 240.3,48.7 240.3,48 C240.3,47.3 239.9,46.9 239.1,46.9 Z M237.8,50.5 V53.1 H239.3 C240.2,53.1 240.6,52.6 240.6,51.8 C240.6,51 240.2,50.5 239.3,50.5 Z" fill="#ffffff" fill-rule="evenodd"/>
+  <!-- Upper-Right PlayStation 4-Button Diamond -->
+  <!-- Triangle (Top - muted) -->
+  <circle cx="224" cy="35" r="7.5" fill="#272025" stroke="#453930" stroke-width="1.2"/>
+  <polygon points="224,31 220,38 228,38" fill="none" stroke="#6b5e58" stroke-width="1.3" stroke-linejoin="round"/>
+  <!-- Cross (Bottom - muted) -->
+  <circle cx="224" cy="65" r="7.5" fill="#272025" stroke="#453930" stroke-width="1.2"/>
+  <line x1="221" y1="62" x2="227" y2="68" stroke="#6b5e58" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="227" y1="62" x2="221" y2="68" stroke="#6b5e58" stroke-width="1.4" stroke-linecap="round"/>
+  <!-- Square (Left - Atacar - highlighted royal gold) -->
+  <circle cx="209" cy="50" r="8.2" fill="#f2c96b" stroke="#ffe49a" stroke-width="1.2"/>
+  <rect x="205.5" y="46.5" width="7" height="7" rx="0.6" fill="none" stroke="#1a1519" stroke-width="1.8"/>
+  <!-- Circle (Right - Interagir - highlighted crimson) -->
+  <circle cx="239" cy="50" r="8.2" fill="#c92a2a" stroke="#ff8787" stroke-width="1.2"/>
+  <circle cx="239" cy="50" r="3.9" fill="none" stroke="#ffffff" stroke-width="1.8"/>
 </svg>
