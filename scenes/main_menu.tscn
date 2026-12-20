@@ -1,7 +1,78 @@
 [gd_scene format=3 uid="uid://cjjoumnil0ixx"]
 
 [ext_resource type="Script" uid="uid://dpdrcoms3cwct" path="res://scenes/main_menu/main_menu.gd" id="1_ekxnf"]
-[ext_resource type="Theme" uid="uid://b13qsuxpn0vqg" path="res://HUD/themes/button_menu.tres" id="1_l6cm7"]
+[ext_resource type="Theme" path="res://HUD/themes/menu_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" uid="uid://b1i2spn51h3b0" path="res://fatking/fatking.png" id="3_king"]
+[ext_resource type="FontFile" uid="uid://r3v2k858kgdg" path="res://fonts/Oldenburg-Regular.ttf" id="4_font"]
+[ext_resource type="Texture2D" path="res://scenes/main_menu/controls_keyboard.svg" id="5_keyboard"]
+[ext_resource type="Texture2D" path="res://scenes/main_menu/controls_joystick.svg" id="6_joystick"]
+[ext_resource type="Texture2D" path="res://scenes/main_menu/utfpr_sigla.svg" id="7_utfpr"]
+
+[sub_resource type="Gradient" id="Gradient_bg_glow"]
+colors = PackedColorArray(0.24, 0.14, 0.09, 1, 0.05, 0.04, 0.05, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bg_glow"]
+gradient = SubResource("Gradient_bg_glow")
+width = 640
+height = 400
+fill = 1
+fill_from = Vector2(0.72, 0.5)
+fill_to = Vector2(0.72, 1.05)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_frame"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.48, 0.39, 0.25, 0.45)
+
+[sub_resource type="LabelSettings" id="LabelSettings_title"]
+font = ExtResource("4_font")
+font_size = 66
+line_spacing = 2.0
+font_color = Color(0.95, 0.79, 0.42, 1)
+outline_size = 8
+outline_color = Color(0.05, 0.03, 0.03, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_tagline"]
+font = ExtResource("4_font")
+font_size = 22
+font_color = Color(0.8, 0.74, 0.64, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_panel_title"]
+font = ExtResource("4_font")
+font_size = 38
+font_color = Color(0.95, 0.79, 0.42, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_body"]
+font = ExtResource("4_font")
+font_size = 20
+line_spacing = 8.0
+font_color = Color(0.9, 0.86, 0.78, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_controls_sub"]
+font = ExtResource("4_font")
+font_size = 18
+font_color = Color(0.92, 0.87, 0.78, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_controls"]
+font = ExtResource("4_font")
+font_size = 15
+line_spacing = 4.0
+font_color = Color(0.8, 0.74, 0.64, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_subtitle"]
+font = ExtResource("4_font")
+font_size = 24
+font_color = Color(0.9, 0.86, 0.78, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_copyright"]
+font = ExtResource("4_font")
+font_size = 18
+font_color = Color(0.92, 0.89, 0.84, 0.92)
+outline_size = 4
+outline_color = Color(0, 0, 0, 0.9)
 
 [node name="MainMenu" type="Control" unique_id=1983661297]
 layout_mode = 3
@@ -10,9 +81,162 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("2_theme")
 script = ExtResource("1_ekxnf")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=702223109]
+[node name="BackgroundBase" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06, 0.045, 0.055, 1)
+
+[node name="BackgroundGlow" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_bg_glow")
+
+[node name="KingArt" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_left = 0.48
+anchor_top = 0.12
+anchor_right = 0.96
+anchor_bottom = 0.88
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_king")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="FrameBorder" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = 18.0
+offset_right = -18.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_frame")
+
+[node name="MainMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 88
+theme_override_constants/margin_top = 80
+theme_override_constants/margin_right = 88
+theme_override_constants/margin_bottom = 40
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainMargin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="MainMargin/VBoxContainer"]
+layout_mode = 2
+text = "FEED THIS
+FAT KING"
+label_settings = SubResource("LabelSettings_title")
+
+[node name="TaglineLabel" type="Label" parent="MainMargin/VBoxContainer"]
+layout_mode = 2
+text = "Cace as feras. Sacie a fome do Rei."
+label_settings = SubResource("LabelSettings_tagline")
+
+[node name="Spacer" type="Control" parent="MainMargin/VBoxContainer"]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+
+[node name="MenuButtons" type="VBoxContainer" parent="MainMargin/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="BtnStart" type="Button" parent="MainMargin/VBoxContainer/MenuButtons" unique_id=1820498606]
+custom_minimum_size = Vector2(300, 54)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "INICIAR"
+
+[node name="BtnOptions" type="Button" parent="MainMargin/VBoxContainer/MenuButtons"]
+custom_minimum_size = Vector2(300, 54)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "OPÇÕES"
+
+[node name="BtnControls" type="Button" parent="MainMargin/VBoxContainer/MenuButtons"]
+custom_minimum_size = Vector2(300, 54)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "CONTROLES"
+
+[node name="BtnCredits" type="Button" parent="MainMargin/VBoxContainer/MenuButtons"]
+custom_minimum_size = Vector2(300, 54)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "CRÉDITOS"
+
+[node name="BtnExit" type="Button" parent="MainMargin/VBoxContainer/MenuButtons" unique_id=149145625]
+custom_minimum_size = Vector2(300, 54)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "SAIR"
+
+[node name="UtfprCornerLogo" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 36.0
+offset_top = -76.0
+offset_right = 176.0
+offset_bottom = -30.0
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("7_utfpr")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CopyrightLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -68.0
+offset_right = -36.0
+offset_bottom = -32.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+text = "© 2026 LucasRicieri, RuanAzevedo, FelipeMartins"
+label_settings = SubResource("LabelSettings_copyright")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="SubMenuOverlay" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.015, 0.02, 0.78)
+
+[node name="CenterContainer" type="CenterContainer" parent="SubMenuOverlay"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -20,36 +244,226 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1960211046]
+[node name="OptionsPanel" type="PanelContainer" parent="SubMenuOverlay/CenterContainer"]
+visible = false
+custom_minimum_size = Vector2(640, 380)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SubMenuOverlay/CenterContainer/OptionsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="OptionsTitle" type="Label" parent="SubMenuOverlay/CenterContainer/OptionsPanel/VBoxContainer"]
+layout_mode = 2
+text = "OPÇÕES"
+label_settings = SubResource("LabelSettings_panel_title")
+horizontal_alignment = 1
+
+[node name="SepTop" type="HSeparator" parent="SubMenuOverlay/CenterContainer/OptionsPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="AudioGrid" type="GridContainer" parent="SubMenuOverlay/CenterContainer/OptionsPanel/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 14
+columns = 3
+
+[node name="MasterLabel" type="Label" parent="SubMenuOverlay/CenterContainer/OptionsPanel/VBoxContainer/AudioGrid"]
+layout_mode = 2
+text = "Volume Geral"
+
+[node name="MasterSlider" type="HSlider" parent="SubMenuOverlay/CenterContainer/OptionsPanel/VBoxContainer/AudioGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="MasterValue" type="Label" parent="SubMenuOverlay/CenterContainer/OptionsPanel/VBoxContainer/AudioGrid"]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+text = "100%"
+horizontal_alignment = 2
+
+[node name="MusicLabel" type="Label" parent="SubMenuOverlay/CenterContainer/OptionsPanel/VBoxContainer/AudioGrid"]
+layout_mode = 2
+text = "Música"
+
+[node name="MusicSlider" type="HSlider" parent="SubMenuOverlay/CenterContainer/OptionsPanel/VBoxContainer/AudioGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 0.5
+
+[node name="MusicValue" type="Label" parent="SubMenuOverlay/CenterContainer/OptionsPanel/VBoxContainer/AudioGrid"]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+text = "50%"
+horizontal_alignment = 2
+
+[node name="SfxLabel" type="Label" parent="SubMenuOverlay/CenterContainer/OptionsPanel/VBoxContainer/AudioGrid"]
+layout_mode = 2
+text = "Efeitos (SFX)"
+
+[node name="SfxSlider" type="HSlider" parent="SubMenuOverlay/CenterContainer/OptionsPanel/VBoxContainer/AudioGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="SfxValue" type="Label" parent="SubMenuOverlay/CenterContainer/OptionsPanel/VBoxContainer/AudioGrid"]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+text = "100%"
+horizontal_alignment = 2
+
+[node name="Spacer" type="Control" parent="SubMenuOverlay/CenterContainer/OptionsPanel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BtnOptionsBack" type="Button" parent="SubMenuOverlay/CenterContainer/OptionsPanel/VBoxContainer"]
+custom_minimum_size = Vector2(220, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "VOLTAR"
+
+[node name="ControlsPanel" type="PanelContainer" parent="SubMenuOverlay/CenterContainer"]
+visible = false
+custom_minimum_size = Vector2(820, 440)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SubMenuOverlay/CenterContainer/ControlsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="ControlsTitle" type="Label" parent="SubMenuOverlay/CenterContainer/ControlsPanel/VBoxContainer"]
+layout_mode = 2
+text = "CONTROLES"
+label_settings = SubResource("LabelSettings_panel_title")
+horizontal_alignment = 1
+
+[node name="SepTop" type="HSeparator" parent="SubMenuOverlay/CenterContainer/ControlsPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="ControlsColumns" type="HBoxContainer" parent="SubMenuOverlay/CenterContainer/ControlsPanel/VBoxContainer"]
 layout_mode = 2
 theme_override_constants/separation = 24
 alignment = 1
 
-[node name="Title" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=1207037551]
+[node name="KeyboardBox" type="VBoxContainer" parent="SubMenuOverlay/CenterContainer/ControlsPanel/VBoxContainer/ControlsColumns"]
 layout_mode = 2
-bbcode_enabled = true
-text = "[font_size=62][tornado radius=5.0 freq=2.0 ]Feed This Fat King[/tornado][/font_size]"
-fit_content = true
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="KeyboardHeading" type="Label" parent="SubMenuOverlay/CenterContainer/ControlsPanel/VBoxContainer/ControlsColumns/KeyboardBox"]
+layout_mode = 2
+text = "Teclado"
+label_settings = SubResource("LabelSettings_controls_sub")
 horizontal_alignment = 1
-vertical_alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1166278038]
+[node name="KeyboardArt" type="TextureRect" parent="SubMenuOverlay/CenterContainer/ControlsPanel/VBoxContainer/ControlsColumns/KeyboardBox"]
+custom_minimum_size = Vector2(330, 126)
 layout_mode = 2
-alignment = 1
+texture = ExtResource("5_keyboard")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="BtnStart" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1820498606]
+[node name="KeyboardLegend" type="Label" parent="SubMenuOverlay/CenterContainer/ControlsPanel/VBoxContainer/ControlsColumns/KeyboardBox"]
+layout_mode = 2
+text = "Setas: Mover  •  X: Atacar  •  Shift: Dash
+Espaço: Interagir  •  Enter: Mapa"
+label_settings = SubResource("LabelSettings_controls")
+horizontal_alignment = 1
+
+[node name="ControlsDivider" type="VSeparator" parent="SubMenuOverlay/CenterContainer/ControlsPanel/VBoxContainer/ControlsColumns"]
+layout_mode = 2
+
+[node name="JoystickBox" type="VBoxContainer" parent="SubMenuOverlay/CenterContainer/ControlsPanel/VBoxContainer/ControlsColumns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="JoystickHeading" type="Label" parent="SubMenuOverlay/CenterContainer/ControlsPanel/VBoxContainer/ControlsColumns/JoystickBox"]
+layout_mode = 2
+text = "Controle"
+label_settings = SubResource("LabelSettings_controls_sub")
+horizontal_alignment = 1
+
+[node name="JoystickArt" type="TextureRect" parent="SubMenuOverlay/CenterContainer/ControlsPanel/VBoxContainer/ControlsColumns/JoystickBox"]
+custom_minimum_size = Vector2(330, 126)
+layout_mode = 2
+texture = ExtResource("6_joystick")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="JoystickLegend" type="Label" parent="SubMenuOverlay/CenterContainer/ControlsPanel/VBoxContainer/ControlsColumns/JoystickBox"]
+layout_mode = 2
+text = "Analógico: Mover  •  Quadrado: Atacar  •  R2: Dash
+Bola: Interagir  •  Select: Mapa"
+label_settings = SubResource("LabelSettings_controls")
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="SubMenuOverlay/CenterContainer/ControlsPanel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BtnControlsBack" type="Button" parent="SubMenuOverlay/CenterContainer/ControlsPanel/VBoxContainer"]
+custom_minimum_size = Vector2(220, 50)
 layout_mode = 2
 size_flags_horizontal = 4
-size_flags_vertical = 4
-theme = ExtResource("1_l6cm7")
-text = "PLAY"
+text = "VOLTAR"
 
-[node name="BtnExit" type="Button" parent="MarginContainer/VBoxContainer" unique_id=149145625]
+[node name="CreditsPanel" type="PanelContainer" parent="SubMenuOverlay/CenterContainer"]
+visible = false
+custom_minimum_size = Vector2(700, 500)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SubMenuOverlay/CenterContainer/CreditsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="CreditsTitle" type="Label" parent="SubMenuOverlay/CenterContainer/CreditsPanel/VBoxContainer"]
+layout_mode = 2
+text = "CRÉDITOS"
+label_settings = SubResource("LabelSettings_panel_title")
+horizontal_alignment = 1
+
+[node name="SepTop" type="HSeparator" parent="SubMenuOverlay/CenterContainer/CreditsPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="CreditsSubtitle" type="Label" parent="SubMenuOverlay/CenterContainer/CreditsPanel/VBoxContainer"]
+layout_mode = 2
+text = "Feed This Fat King — UTFPR"
+label_settings = SubResource("LabelSettings_subtitle")
+horizontal_alignment = 1
+
+[node name="TeamList" type="Label" parent="SubMenuOverlay/CenterContainer/CreditsPanel/VBoxContainer"]
+layout_mode = 2
+text = "Felipe Martins — Programador A (Jogador e UI)
+Lucas Ricieri — Programador B (Mundo e Entidades)
+Ruan Azevedo — Artista Técnico
+
+Game Design colaborativo por toda a equipe"
+label_settings = SubResource("LabelSettings_body")
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="SubMenuOverlay/CenterContainer/CreditsPanel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BtnCreditsBack" type="Button" parent="SubMenuOverlay/CenterContainer/CreditsPanel/VBoxContainer"]
+custom_minimum_size = Vector2(220, 50)
 layout_mode = 2
 size_flags_horizontal = 4
-size_flags_vertical = 4
-theme = ExtResource("1_l6cm7")
-text = "EXIT"
+text = "VOLTAR"
 
-[connection signal="pressed" from="MarginContainer/VBoxContainer/BtnStart" to="." method="_on_btn_start_pressed"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/BtnExit" to="." method="_on_btn_exit_pressed"]
+[node name="UISfxPlayer" type="AudioStreamPlayer" parent="."]
+bus = &"sfx"
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="."]
+bus = &"Songs"
