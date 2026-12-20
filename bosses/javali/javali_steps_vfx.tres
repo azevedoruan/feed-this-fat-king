@@ -1,0 +1,35 @@
+[gd_resource type="ParticleProcessMaterial" format=3 uid="uid://bbdvl6fxcc3cl"]
+
+[sub_resource type="Gradient" id="Gradient_d82gk"]
+offsets = PackedFloat32Array(0, 0.58208954, 1)
+colors = PackedColorArray(0.45064825, 0.4506483, 0.45064813, 1, 0.7764706, 0.7764706, 0.7764706, 0.8039216, 0.95522386, 0.95522386, 0.95522386, 0.04477614)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_qv8mj"]
+gradient = SubResource("Gradient_d82gk")
+
+[sub_resource type="Curve" id="Curve_0swku"]
+_data = [Vector2(0, 0.53333336), 0.0, 0.46666667, 0, 1, Vector2(1, 1), 0.46666667, 0.0, 1, 0]
+point_count = 2
+metadata/_snap_enabled = true
+metadata/_snap_count = 15
+
+[sub_resource type="CurveTexture" id="CurveTexture_0swku"]
+curve = SubResource("Curve_0swku")
+
+[resource]
+lifetime_randomness = 0.5
+particle_flag_disable_z = true
+emission_shape_offset = Vector3(0, 40, 0)
+emission_shape = 3
+emission_box_extents = Vector3(32, 16, 1)
+direction = Vector3(0, -1, 0)
+initial_velocity_min = 20.0
+initial_velocity_max = 40.0
+gravity = Vector3(0, 0, 0)
+linear_accel_min = 74.99999
+linear_accel_max = 99.99999
+scale_min = 0.39999998
+scale_max = 1.5
+scale_curve = SubResource("CurveTexture_0swku")
+color = Color(0.8466239, 0.7627049, 0.5774294, 1)
+color_ramp = SubResource("GradientTexture1D_qv8mj")

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://srfh4x37w7rm"]
+
+[ext_resource type="Texture2D" uid="uid://csr0yeugpne22" path="res://levels/totem/totem.png" id="1_1e55n"]
+[ext_resource type="Script" uid="uid://k405ymqlfngw" path="res://levels/totem/close_area_totem.gd" id="1_frf0p"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_veryn"]
+size = Vector2(173, 134)
+
+[node name="CloseAreaTotem" type="Node2D" unique_id=804495551]
+script = ExtResource("1_frf0p")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=753666015]
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("1_1e55n")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1249572916]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=96928145]
+position = Vector2(0.5, 0)
+shape = SubResource("RectangleShape2D_veryn")

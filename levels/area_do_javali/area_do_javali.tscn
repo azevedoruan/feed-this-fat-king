@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://ch1rpp2558h8a"]
 
 [ext_resource type="Script" uid="uid://dcncqemk1321u" path="res://systems/level_handler.gd" id="1_4qmi4"]
+[ext_resource type="Script" uid="uid://crb4njh8p6up4" path="res://systems/EnemyHandler.gd" id="2_iifpx"]
 [ext_resource type="PackedScene" uid="uid://nwr0ou8j5q7p" path="res://factories/FX/fx_factory.tscn" id="2_pmgmr"]
 [ext_resource type="PackedScene" uid="uid://ctbvf6tsuf0c" path="res://camera/camera_player.tscn" id="2_vdbxi"]
 [ext_resource type="Script" uid="uid://cnnppkox602yd" path="res://systems/area.gd" id="3_2xyvs"]
@@ -10,11 +11,17 @@
 [ext_resource type="PackedScene" uid="uid://cp6ojcknvd2s0" path="res://player/player.tscn" id="8_jx55n"]
 [ext_resource type="PackedScene" uid="uid://cwr7tcdfxovri" path="res://bosses/javali/javali.tscn" id="9_pmgmr"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_veryn"]
+size = Vector2(246.1275, 98)
+
 [node name="AreaDoJavali" type="Node2D" unique_id=1980954505 node_paths=PackedStringArray("cam_player")]
 script = ExtResource("1_4qmi4")
 grid_width = 1
 grid_height = 1
 cam_player = NodePath("Camera2D")
+
+[node name="EnemyHandler" type="Node" parent="." unique_id=2462035]
+script = ExtResource("2_iifpx")
 
 [node name="FXFactory" parent="." unique_id=1595703624 instance=ExtResource("2_pmgmr")]
 
@@ -31,7 +38,7 @@ tile_set = ExtResource("4_pmgmr")
 
 [node name="Bounds" type="TileMapLayer" parent="AJ_Area_00" unique_id=2133813707]
 y_sort_enabled = true
-tile_map_data = PackedByteArray("AAABAAAAAwADAAAAAAACAAAAAwADAAAAAAADAAAAAwADAAAAAAAEAAAAAwADAAAAAAAFAAAAAwADAAAAAAAGAAAAAwADAAAAAAAHAAAAAwADAAAAAAAIAAAAAwADAAAAAAAJAAAAAwADAAAAAAAKAAAAAwADAAAAAAALAAAAAwADAAAAAAAMAAAAAwADAAAAAAANAAAAAwADAAAAAAAOAAAAAwADAAAAAAAAAAEAAwABAAAAAAAAAAIAAwABAAAAAAAAAAMAAwABAAAAAAAAAAQAAwABAAAAAAAAAAUAAwABAAAAAAAAAAYAAwABAAAAAAAAAAcAAwABAAAAAAAAAAgAAwABAAAAAAAPAAEAAwADAAIAAAAPAAIAAwADAAIAAAAPAAMAAwADAAIAAAAPAAQAAwADAAIAAAAPAAUAAwADAAIAAAAPAAYAAwADAAIAAAAPAAcAAwADAAIAAAAPAAgAAwADAAIAAAAOAAkAAwABAAIAAAANAAkAAwABAAIAAAAMAAkAAwABAAIAAAALAAkAAwABAAIAAAAKAAkAAwABAAIAAAAJAAkAAwABAAIAAAAGAAkAAwABAAIAAAAFAAkAAwABAAIAAAAEAAkAAwABAAIAAAADAAkAAwABAAIAAAACAAkAAwABAAIAAAABAAkAAwABAAIAAAAIAAkAAwADAAEAAAAHAAkAAwACAAIAAAAPAAkAAwADAAMAAAAAAAkAAwAAAAIAAAAAAAAAAwABAAMAAAAPAAAAAwAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAABAAAAAwADAAAAAAACAAAAAwADAAAAAAADAAAAAwADAAAAAAAEAAAAAwADAAAAAAAFAAAAAwADAAAAAAAGAAAAAwADAAAAAAAHAAAAAwADAAAAAAAIAAAAAwADAAAAAAAJAAAAAwADAAAAAAAKAAAAAwADAAAAAAALAAAAAwADAAAAAAAMAAAAAwADAAAAAAANAAAAAwADAAAAAAAOAAAAAwADAAAAAAAAAAEAAwABAAAAAAAAAAIAAwABAAAAAAAAAAMAAwABAAAAAAAAAAQAAwABAAAAAAAAAAUAAwABAAAAAAAAAAYAAwABAAAAAAAAAAcAAwABAAAAAAAAAAgAAwABAAAAAAAPAAEAAwADAAIAAAAPAAIAAwADAAIAAAAPAAMAAwADAAIAAAAPAAQAAwADAAIAAAAPAAUAAwADAAIAAAAPAAYAAwADAAIAAAAPAAcAAwADAAIAAAAPAAgAAwADAAIAAAAOAAkAAwABAAIAAAANAAkAAwABAAIAAAAMAAkAAwABAAIAAAALAAkAAwABAAIAAAAKAAkAAwABAAIAAAAJAAkAAwABAAIAAAAGAAkAAwACAAIAAAAFAAkAAwABAAIAAAAEAAkAAwABAAIAAAADAAkAAwABAAIAAAACAAkAAwABAAIAAAABAAkAAwABAAIAAAAIAAkAAwADAAEAAAAPAAkAAwADAAMAAAAAAAkAAwAAAAIAAAAAAAAAAwABAAMAAAAPAAAAAwAAAAAAAAA=")
 tile_set = ExtResource("5_iifpx")
 
 [node name="Obstacles" type="TileMapLayer" parent="AJ_Area_00" unique_id=470135777]
@@ -40,8 +47,18 @@ tile_map_data = PackedByteArray("AAADAAIAAQABAAMAAAAMAAIAAQABAAMAABAMAAYAAQABAAM
 tile_set = ExtResource("6_sxj3y")
 
 [node name="Player" parent="AJ_Area_00/Obstacles" unique_id=593923174 instance=ExtResource("8_jx55n")]
-position = Vector2(622, 588)
+position = Vector2(489, 594)
 curr_steps_sfx = "steps"
 
 [node name="Javali" parent="AJ_Area_00/Obstacles" unique_id=413152829 instance=ExtResource("9_pmgmr")]
 position = Vector2(1060, 379)
+
+[node name="TriggerInitiateHunt" type="Area2D" parent="." unique_id=699942722]
+position = Vector2(589, 640)
+monitorable = false
+
+[node name="TriggerCollision" type="CollisionShape2D" parent="TriggerInitiateHunt" unique_id=109489648]
+shape = SubResource("RectangleShape2D_veryn")
+debug_color = Color(0.6883177, 0.29078847, 1, 0.41960785)
+
+[connection signal="body_entered" from="TriggerInitiateHunt" to="EnemyHandler" method="_on_player_entered"]
