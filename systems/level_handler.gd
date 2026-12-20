@@ -15,6 +15,11 @@ func _ready() -> void:
 
 
 func _initialize_level() -> void:
+	if not cam_player:
+		printerr("CameraPlayer is required")
+		get_tree().quit(1)
+		return
+	
 	cam_player.position_changed.connect(_on_area_changed)
 	var lvl_datas := LevelDTO.new(
 		"Chegue ao Castelo",
@@ -38,18 +43,23 @@ func _prepare_areas() -> void:
 				var grid_x: int = grid_pos[0].to_int()
 				if grid_x >= grid_width:
 					printerr("There is an area with out grid width range. Please, fix it. Area: ", child.name)
+					get_tree().quit(1)
 					return
 				var grid_y: int = grid_pos[1].to_int()
 				if grid_y >= grid_height:
 					printerr("There is an area with out grid height range. Please, fix it. Area: ", child.name)
+					get_tree().quit(1)
 					return
 				grid_areas.add(child as Area, grid_x, grid_y)
 			else:
 				printerr("Areas's name must be 'AreaXY' where X and Y are index of the level scene grid.")
+				get_tree().quit(1)
 				return
 	
 	if grid_areas.count == 0:
 		printerr("There is no areas in the scene or they name is invalid.")
+		get_tree().quit(1)
+		return
 	
 	# Debuga os nomes das areas mapeadas no grid e obtem a area inicial
 	# A area inicial é a que tiver o player como filho.
@@ -57,7 +67,7 @@ func _prepare_areas() -> void:
 		for y in range(grid_areas.height):
 			var area: Area = grid_areas.get_value(x, y)
 			if area:
-				if area.player_owner.find_child("Player"):
+				if area.find_child("Player"):
 					current_grid_pos = Vector2i(x, y)
 					call_deferred("_on_area_changed", current_grid_pos)
 				print(area.name)
@@ -68,11 +78,19 @@ func _on_area_changed(pos: Vector2i) -> void:
 	var area: Area = grid_areas.get_value(pos.x, pos.y)
 	if area:
 		_active_area(area, true)
+		
+		if not area.player_owner:
+			printerr("PlayerOwner of area %s is required (Geralmente é o tilemap 'Obstacle')." % area.name)
+			get_tree().quit(1)
+			return
+		
 		Game.player.reparent(area.player_owner)
 		
 		# Desactive nearest areas after 1s
 		var tween: Tween = create_tween()
 		tween.tween_callback(func():
+			if grid_areas.size == 1:
+				return
 			if pos.y != 0:
 				_active_area(grid_areas.get_value(pos.x, pos.y - 1), false) # top
 			if pos.y != grid_areas.height:

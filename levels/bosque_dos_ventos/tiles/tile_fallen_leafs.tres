@@ -1,0 +1,15 @@
+[gd_resource type="TileSet" format=3 uid="uid://dyalovegoig0u"]
+
+[ext_resource type="Texture2D" uid="uid://fc1lps2v8bxa" path="res://levels/bosque_dos_ventos/tiles_leafs_bosque_dos_ventos.png" id="1_65snx"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7j1gb"]
+texture = ExtResource("1_65snx")
+texture_region_size = Vector2i(40, 40)
+0:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+1:0/0 = 0
+
+[resource]
+tile_size = Vector2i(80, 80)
+sources/0 = SubResource("TileSetAtlasSource_7j1gb")

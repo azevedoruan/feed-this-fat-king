@@ -16,6 +16,7 @@ func _ready() -> void:
 				health_component = child
 				break
 
+
 func take_hit(damage: int, source_position: Vector2 = Vector2.ZERO, knockback_force: float = 0.0) -> void:
 	if _invincible:
 		return
