@@ -28,6 +28,9 @@ enum { IDLE, WALK, ATTACKING, DASH, DYING }
 @onready var sfx_player: AudioStreamPlayer2D = $SFXPlayer
 @onready var steps_particles: GPUParticles2D = $StepsParticles
 @onready var dash_particles: GPUParticles2D = $DashParticles
+@onready var hit_particles: GPUParticles2D = $HitParticles
+@onready var hit_fx_shader: ShaderMaterial = material as ShaderMaterial
+@onready var hit_sfx: AudioStreamPlayer = $HitSFX
 
 var current_state: int = IDLE
 var can_move := true
@@ -114,6 +117,9 @@ func _initialize_player() -> void:
 	InputHandler.release_attack.connect(_on_release_attack)
 	InputHandler.dash_pressed.connect(_on_dash_pressed)
 	hurtbox.hit.connect(_on_hit)
+	hurtbox.set_end_hit_callback(func():
+		hit_fx_shader.set_shader_parameter("enable", false)
+	)
 	health.died.connect(_on_died)
 	
 	dash_particles.emitting = false
@@ -223,6 +229,9 @@ func _on_died() -> void:
 	anim_end_pending.tween_await(animation.animation_finished)
 	anim_end_pending.tween_callback(set_physics_process.bind(false))
 	anim_end_pending.tween_callback(Game.back_to_main_manu).set_delay(2.0)
+	sfx_player.stream = audios["death"]
+	sfx_player.play()
+	steps_particles.emitting = false
 
 
 func _on_hit(_damage: int, source_position: Vector2, force: float) -> void:
@@ -234,4 +243,10 @@ func _on_hit(_damage: int, source_position: Vector2, force: float) -> void:
 		anim_end_pending.kill()
 		_end_dash()
 	
-	velocity = (global_position - source_position).normalized() * force
+	var dir := (global_position - source_position).normalized()
+	velocity = dir * force
+	hit_particles.global_rotation = hit_particles.global_position.angle_to(dir)
+	hit_particles.emitting = true
+	hit_fx_shader.set_shader_parameter("enable", true)
+	hit_sfx.pitch_scale = randf_range(1.0, 1.8)
+	hit_sfx.play()

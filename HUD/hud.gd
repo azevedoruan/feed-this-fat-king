@@ -5,6 +5,7 @@ extends CanvasLayer
 @onready var hud_menuselect: MenuSelect = $MenuSelect
 @onready var dialogue_box: DialogueBox = $DialogueBox
 @onready var interaction_marker: Control = $InteractionMarker
+@onready var hit_player_vfx: Control = $HitPlayerVFX
 
 var heart_bar: HeartBar
 
@@ -12,10 +13,14 @@ var heart_bar: HeartBar
 func _ready() -> void:
 	heart_bar = hud_gameplay.get_node("MarginContainer/TopContainer/HeartBar")
 	set_hud_gameplay()
+	hit_player_vfx.visible = false
 
 
 func setup_player_health(health: HealthComponent) -> void:
 	heart_bar.setup(health)
+	health.damaged.connect(func(_amount):
+		show_hit_fx(0.25)
+	)
 
 
 func setup_level_map(lvl_datas: LevelDTO) -> void:
@@ -50,3 +55,12 @@ func finish_npc_dialogue() -> void:
 
 func show_interaction_marker(_show: bool) -> void:
 	interaction_marker.visible = _show
+
+
+func show_hit_fx(_duration: float) -> void:
+	hit_player_vfx.modulate = Color.WHITE
+	hit_player_vfx.visible = true
+	var t: Tween = create_tween()
+	t.tween_property(hit_player_vfx, "modulate", Color.TRANSPARENT, _duration)
+	t.tween_property(hit_player_vfx, "visible", false, 0.0)
+	

@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://btxcy1xuok4ge" path="res://HUD/hud_menu_select.tscn" id="3_yu8mg"]
 [ext_resource type="PackedScene" uid="uid://6hnnqdbkshph" path="res://HUD/dialogue_box.tscn" id="4_jvmdh"]
 [ext_resource type="PackedScene" uid="uid://cm8wkc834sr5i" path="res://HUD/interaction_marker.tscn" id="5_1rsjr"]
+[ext_resource type="Texture2D" uid="uid://cd7kc5u6o8vwk" path="res://FX/hit_hud_fx.png" id="6_tnm0g"]
 
 [node name="Hud" type="CanvasLayer" unique_id=1511876035]
 script = ExtResource("1_mi5n8")
@@ -18,3 +19,21 @@ visible = false
 
 [node name="InteractionMarker" parent="." unique_id=1221585891 instance=ExtResource("5_1rsjr")]
 visible = false
+
+[node name="HitPlayerVFX" type="Control" parent="." unique_id=159494959]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Texture" type="TextureRect" parent="HitPlayerVFX" unique_id=996059660]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_tnm0g")
