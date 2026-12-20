@@ -160,6 +160,9 @@ height = 202.0
 radius = 44.0
 height = 194.0
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vision"]
+size = Vector2(400, 110)
+
 [node name="Javali" type="CharacterBody2D" unique_id=413152829]
 material = SubResource("ShaderMaterial_iifpx")
 script = ExtResource("1_m1a4g")
@@ -212,3 +215,15 @@ debug_color = Color(0.9882353, 0.10980392, 0, 0.09803922)
 position = Vector2(0, 12)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_5qvky")
+
+[node name="PlayerDetectorArea" type="Area2D" parent="." unique_id=1742891035]
+position = Vector2(0, 12)
+rotation = 3.1415927
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="PlayerDetectorCollision" type="CollisionShape2D" parent="PlayerDetectorArea" unique_id=1742891036]
+position = Vector2(280, 0)
+shape = SubResource("RectangleShape2D_vision")
+debug_color = Color(0.64705884, 0.52156866, 0.023529412, 0.09803922)
