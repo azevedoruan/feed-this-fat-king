@@ -20,6 +20,8 @@ const CARDINAL_DIRECTIONS: Array[Vector2] = [
 @export var speed: float = 60.0
 @export var acceleration: float = 800.0
 @export var obstacle_check_distance: float = 40.0
+@export var min_direction_change_time: float = 1.5
+@export var max_direction_change_time: float = 4.0
 
 @export_group("Charge")
 @export var charge_speed: float = 260.0
@@ -41,6 +43,7 @@ var current_direction: Vector2 = Vector2.ZERO
 
 var _charge_timer: float = 0.0
 var _charge_cooldown_timer: float = 0.0
+var _direction_change_timer: float = 0.0
 var _stuck_timer: float = 0.0
 var _detector_needs_sync: bool = false
 var _query_shape: Shape2D
@@ -89,6 +92,11 @@ func _process_walking(delta: float) -> void:
 		_process_charging(delta)
 		return
 
+	_direction_change_timer -= delta
+	if _direction_change_timer <= 0.0:
+		_choose_new_direction(true)
+		return
+
 	var prev_pos := global_position
 	velocity = velocity.move_toward(current_direction * speed, acceleration * delta)
 	move_and_slide()
@@ -127,7 +135,14 @@ func _end_charge() -> void:
 	_charge_timer = 0.0
 	_charge_cooldown_timer = charge_cooldown
 	_stuck_timer = 0.0
+	_reset_direction_change_timer()
 	animation.speed_scale = 1.0
+
+
+func _reset_direction_change_timer() -> void:
+	var min_time := minf(min_direction_change_time, max_direction_change_time)
+	var max_time := maxf(min_direction_change_time, max_direction_change_time)
+	_direction_change_timer = randf_range(maxf(0.1, min_time), maxf(0.1, max_time))
 
 
 func _is_player_in_front() -> bool:
@@ -275,6 +290,7 @@ func _apply_direction(dir: Vector2, shift: Vector2) -> void:
 	current_direction = dir
 	velocity = Vector2.ZERO
 	_stuck_timer = 0.0
+	_reset_direction_change_timer()
 	_update_colliders_orientation(dir)
 	player_detector.rotation = dir.angle()
 	_detector_needs_sync = true
