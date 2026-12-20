@@ -44,4 +44,4 @@ position = Vector2(622, 588)
 curr_steps_sfx = "steps"
 
 [node name="Javali" parent="AJ_Area_00/Obstacles" unique_id=413152829 instance=ExtResource("9_pmgmr")]
-position = Vector2(635, 350)
+position = Vector2(1060, 379)

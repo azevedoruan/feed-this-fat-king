@@ -93,7 +93,7 @@ size = Vector2(100, 114)
 radius = 40.12
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_marfr"]
-radius = 678.1062
+radius = 422.2665
 
 [node name="BosqueDevil" type="CharacterBody2D" unique_id=634876145]
 material = SubResource("ShaderMaterial_1n6bt")
@@ -119,7 +119,6 @@ sprite_frames = SubResource("SpriteFrames_veryn")
 animation = &"idle"
 
 [node name="AttackHitbox" type="Area2D" parent="." unique_id=1252152540 node_paths=PackedStringArray("source_node")]
-visible = false
 position = Vector2(0, 20)
 scale = Vector2(3, 3)
 collision_layer = 0
@@ -134,7 +133,6 @@ shape = SubResource("CircleShape2D_bvgp5")
 debug_color = Color(0.9882353, 0.10980392, 0, 0.09803922)
 
 [node name="HurtboxComponent" type="Area2D" parent="." unique_id=1499345079 node_paths=PackedStringArray("health_component")]
-visible = false
 position = Vector2(0, 20)
 collision_layer = 16
 collision_mask = 0
@@ -149,12 +147,10 @@ shape = SubResource("RectangleShape2D_prfln")
 debug_color = Color(0.6392157, 0.5254902, 0, 0.23529412)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1382909267]
-visible = false
 position = Vector2(0, 20)
 shape = SubResource("CircleShape2D_veryn")
 
 [node name="PlayerDetectorArea" type="Area2D" parent="." unique_id=1053139841]
-visible = false
 collision_layer = 0
 collision_mask = 2
 

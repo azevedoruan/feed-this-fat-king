@@ -166,6 +166,14 @@ size = Vector2(400, 110)
 [node name="Javali" type="CharacterBody2D" unique_id=413152829]
 material = SubResource("ShaderMaterial_iifpx")
 script = ExtResource("1_m1a4g")
+speed = 260.0
+acceleration = 1400.0
+min_direction_change_time = 1.0
+max_direction_change_time = 2.0
+charge_speed = 520.0
+charge_acceleration = 2800.0
+charge_duration = 2.0
+charge_cooldown = 1.5
 
 [node name="HealthComponent" parent="." unique_id=1455847838 instance=ExtResource("1_yq13j")]
 max_health = 45
