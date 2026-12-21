@@ -51,7 +51,4 @@ func _enable_exit() -> void:
 
 
 func _go_to_main_menu() -> void:
-	if Game.main_menu_scene:
-		get_tree().change_scene_to_packed(Game.main_menu_scene)
-	else:
-		get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
+	Game.back_to_main_manu()

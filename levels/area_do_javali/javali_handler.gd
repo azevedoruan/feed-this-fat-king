@@ -22,4 +22,5 @@ func _on_enemy_handler_area_cleaned() -> void:
 	if _tween_cam_shake_loop.is_valid():
 		_tween_cam_shake_loop.kill()
 	
-	print("chamada da vitoria")
+	var t: Tween = create_tween()
+	t.tween_callback(func(): Game.end_game()).set_delay(5.0)

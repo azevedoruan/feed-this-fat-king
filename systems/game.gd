@@ -3,15 +3,16 @@
 extends Node
 
 const DEFAULT_SHAKE_STRENGTH: float = 15.0
+const GAMEPLAY_SCENE: PackedScene = preload("res://levels/bosque_dos_ventos/bosque_dos_ventos.tscn")
+const MAIN_MENU_SCENE: PackedScene = preload("res://scenes/main_menu.tscn")
+const END_GAME_SCENE: PackedScene = preload("res://scenes/end/end_screen.tscn")
 
 signal camera_shake_requested(strength: float)
 
 enum { UP, DOWN, LEFT, RIGHT }
-enum { MAIN_MENU, GAMEPLAY, PAUSE, MENU_SELECT, DIALOGUE }
+enum { MAIN_MENU, GAMEPLAY, PAUSE, MENU_SELECT, DIALOGUE, END_GAME }
 
 @onready var hud: HUD = $HUD
-@onready var gameplay_scene: PackedScene = preload("res://levels/bosque_dos_ventos/bosque_dos_ventos.tscn") as PackedScene
-@onready var main_menu_scene: PackedScene = preload("res://scenes/main_menu.tscn") as PackedScene
 
 var player_datas: PlayerDatas
 var player: Player
@@ -52,17 +53,23 @@ func register_fx_factory(new_fx_factory: FXFactory) -> void:
 
 
 func playgame() -> void:
-	get_tree().change_scene_to_packed(gameplay_scene)
+	get_tree().change_scene_to_packed(GAMEPLAY_SCENE)
 	current_game_state = GAMEPLAY
 
 
 func back_to_main_manu() -> void:
-	get_tree().change_scene_to_packed(main_menu_scene)
+	get_tree().change_scene_to_packed(MAIN_MENU_SCENE)
 	current_game_state = MAIN_MENU
 
 
 func quit_game() -> void:
 	get_tree().quit()
+
+
+func end_game() -> void:
+	get_tree().change_scene_to_packed(END_GAME_SCENE)
+	hud.set_all_menu_desactivated()
+	current_game_state = END_GAME
 
 
 func toggle_menu_select() -> void:
