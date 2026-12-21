@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://ch1rpp2558h8a"]
 
 [ext_resource type="Script" uid="uid://dcncqemk1321u" path="res://systems/level_handler.gd" id="1_4qmi4"]
+[ext_resource type="Script" uid="uid://db4xv3ndn8w1t" path="res://levels/area_do_javali/javali_handler.gd" id="2_ftqvm"]
 [ext_resource type="Script" uid="uid://crb4njh8p6up4" path="res://systems/EnemyHandler.gd" id="2_iifpx"]
 [ext_resource type="PackedScene" uid="uid://nwr0ou8j5q7p" path="res://factories/FX/fx_factory.tscn" id="2_pmgmr"]
 [ext_resource type="PackedScene" uid="uid://ctbvf6tsuf0c" path="res://camera/camera_player.tscn" id="2_vdbxi"]
@@ -11,9 +12,20 @@
 [ext_resource type="TileSet" uid="uid://chh24ax06l6ly" path="res://levels/bosque_dos_ventos/tiles/tile_obstacles.tres" id="6_sxj3y"]
 [ext_resource type="PackedScene" uid="uid://cp6ojcknvd2s0" path="res://player/player.tscn" id="8_jx55n"]
 [ext_resource type="PackedScene" uid="uid://cwr7tcdfxovri" path="res://bosses/javali/javali.tscn" id="9_pmgmr"]
+[ext_resource type="Shader" uid="uid://b5jxv4ysrx652" path="res://shaders/hit_fx.gdshader" id="12_jx55n"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_veryn"]
 size = Vector2(246.1275, 98)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_u0y6p"]
+shader = ExtResource("12_jx55n")
+shader_parameter/enable = false
+shader_parameter/frequence = 35.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ftfi2"]
+shader = ExtResource("12_jx55n")
+shader_parameter/enable = false
+shader_parameter/frequence = 35.0
 
 [node name="AreaDoJavali" type="Node2D" unique_id=1980954505 node_paths=PackedStringArray("cam_player")]
 script = ExtResource("1_4qmi4")
@@ -21,11 +33,15 @@ grid_width = 1
 grid_height = 2
 cam_player = NodePath("Camera2D")
 
-[node name="EnemyHandler" type="Node" parent="." unique_id=2462035 node_paths=PackedStringArray("trigger_initiate_hunt", "close_area_positions")]
+[node name="JavaliHandler" type="Node" parent="." unique_id=354777054]
+script = ExtResource("2_ftqvm")
+
+[node name="EnemyHandler" type="Node" parent="." unique_id=2462035 node_paths=PackedStringArray("trigger_initiate_hunt", "close_area_positions", "enemies")]
 script = ExtResource("2_iifpx")
 trigger_initiate_hunt = NodePath("../TriggerInitiateHunt")
 close_area_totem_scene = ExtResource("3_2l08a")
 close_area_positions = [NodePath("../AJ_Area_00/Obstacles/TotemCloseArea")]
+enemies = [NodePath("../AJ_Area_00/Obstacles/Javali"), NodePath("../AJ_Area_00/Obstacles/Javali2"), NodePath("../AJ_Area_00/Obstacles/Javali3")]
 
 [node name="TriggerInitiateHunt" type="Area2D" parent="." unique_id=699942722]
 top_level = true
@@ -68,9 +84,19 @@ position = Vector2(1060, 379)
 [node name="TotemCloseArea" type="Marker2D" parent="AJ_Area_00/Obstacles" unique_id=1446276667]
 position = Vector2(594, 808)
 
-[node name="AJ_Area_01" type="Node2D" parent="." unique_id=712770158]
+[node name="Javali2" parent="AJ_Area_00/Obstacles" unique_id=1186893799 instance=ExtResource("9_pmgmr")]
+material = SubResource("ShaderMaterial_u0y6p")
+position = Vector2(1111, 103)
+
+[node name="Javali3" parent="AJ_Area_00/Obstacles" unique_id=2122856638 instance=ExtResource("9_pmgmr")]
+material = SubResource("ShaderMaterial_ftfi2")
+position = Vector2(242, 339)
+
+[node name="AJ_Area_01" type="Node2D" parent="." unique_id=712770158 node_paths=PackedStringArray("player_owner")]
 z_index = -1
 position = Vector2(0, 800)
+script = ExtResource("3_2xyvs")
+player_owner = NodePath("Obstacles")
 
 [node name="Ground" type="TileMapLayer" parent="AJ_Area_01" unique_id=1366063269]
 tile_map_data = PackedByteArray("AAAAAAAAAAAAAAcAAAAAAAEAAAAAAAcAAAAAAAIAAAAAAAcAAAAAAAMAAAAAAAcAAAAAAAQAAAAEAAUAAAAAAAUAAAAAAAcAAAAAAAYAAAAEAAUAAAAAAAcAAAAAAAcAAAAAAAgAAAAAAAcAAAAAAAkAAAAAAAcAAAAAAAoAAAAAAAcAAAAAAAsAAAAAAAcAAAABAAAAAAAAAAcAAAABAAEAAAAEAAUAAAABAAIAAAAAAAcAAAABAAMAAAAEAAQAAAABAAQAAAAEAAUAAAABAAUAAAAAAAcAAAABAAYAAAAAAAcAAAABAAcAAAAEAAQAAAABAAgAAAAAAAcAAAABAAkAAAAAAAcAAAABAAoAAAAEAAQAAAABAAsAAAAAAAcAAAACAAAAAAAAAAcAAAACAAEAAAAAAAcAAAACAAIAAAAAAAcAAAACAAMAAAAEAAQAAAACAAQAAAAAAAcAAAACAAUAAAAEAAUAAAACAAYAAAAAAAcAAAACAAcAAAAAAAcAAAACAAgAAAAAAAcAAAACAAkAAAAAAAcAAAACAAoAAAAAAAcAAAACAAsAAAAAAAcAAAADAAAAAAAAAAcAAAADAAEAAAAEAAUAAAADAAIAAAAEAAQAAAADAAMAAAAEAAUAAAADAAQAAAAAAAcAAAADAAUAAAAAAAcAAAADAAYAAAAAAAcAAAADAAcAAAAAAAcAAAADAAgAAAAAAAcAAAADAAkAAAAAAAcAAAADAAoAAAAAAAcAAAADAAsAAAAEAAUAAAAEAAAAAAAAAAcAAAAEAAEAAAAEAAQAAAAEAAIAAAAEAAQAAAAEAAMAAAAAAAcAAAAEAAQAAAAAAAcAAAAEAAUAAAAAAAcAAAAEAAYAAAAAAAcAAAAEAAcAAAAAAAcAAAAEAAgAAAAEAAUAAAAEAAkAAAAAAAcAAAAEAAoAAAAAAAcAAAAEAAsAAAAAAAcAAAAFAAAAAAAAAAcAAAAFAAEAAAAAAAcAAAAFAAIAAAAAAAcAAAAFAAMAAAAAAAcAAAAFAAQAAAAAAAcAAAAFAAUAAAAAAAcAAAAFAAYAAAAAAAcAAAAFAAcAAAAAAAcAAAAFAAgAAAAAAAcAAAAFAAkAAAAAAAcAAAAFAAoAAAAAAAcAAAAFAAsAAAAAAAcAAAAGAAAAAAAAAAcAAAAGAAEAAAAAAAcAAAAGAAIAAAAAAAcAAAAGAAMAAAAEAAQAAAAGAAQAAAAAAAcAAAAGAAUAAAAAAAcAAAAGAAYAAAAEAAUAAAAGAAcAAAAAAAcAAAAGAAgAAAAAAAcAAAAGAAkAAAAAAAcAAAAGAAoAAAAAAAcAAAAGAAsAAAAEAAUAAAAHAAAAAAAAAAcAAAAHAAEAAAAAAAcAAAAHAAIAAAAAAAcAAAAHAAMAAAAEAAUAAAAHAAQAAAAEAAUAAAAHAAUAAAAEAAUAAAAHAAYAAAAEAAUAAAAHAAcAAAAAAAcAAAAHAAgAAAAAAAcAAAAHAAkAAAAAAAcAAAAHAAoAAAAEAAUAAAAHAAsAAAAAAAcAAAAIAAAAAAAEAAUAAAAIAAEAAAAEAAUAAAAIAAIAAAAAAAcAAAAIAAMAAAAAAAcAAAAIAAQAAAAAAAcAAAAIAAUAAAAAAAcAAAAIAAYAAAAAAAcAAAAIAAcAAAAEAAUAAAAIAAgAAAAAAAcAAAAIAAkAAAAEAAUAAAAIAAoAAAAAAAcAAAAIAAsAAAAEAAUAAAAJAAAAAAAAAAcAAAAJAAEAAAAAAAcAAAAJAAIAAAAAAAcAAAAJAAMAAAAAAAcAAAAJAAQAAAAEAAUAAAAJAAUAAAAEAAUAAAAJAAYAAAAAAAcAAAAJAAcAAAAAAAcAAAAJAAgAAAAAAAcAAAAJAAkAAAAAAAcAAAAJAAoAAAAAAAcAAAAJAAsAAAAAAAcAAAAKAAAAAAAEAAUAAAAKAAEAAAAAAAcAAAAKAAIAAAAAAAcAAAAKAAMAAAAAAAcAAAAKAAQAAAAAAAcAAAAKAAUAAAAAAAcAAAAKAAYAAAAAAAcAAAAKAAcAAAAAAAcAAAAKAAgAAAAAAAcAAAAKAAkAAAAAAAcAAAAKAAoAAAAEAAQAAAAKAAsAAAAAAAcAAAALAAAAAAAAAAcAAAALAAEAAAAAAAcAAAALAAIAAAAAAAcAAAALAAMAAAAAAAcAAAALAAQAAAAAAAcAAAALAAUAAAAAAAcAAAALAAYAAAAAAAcAAAALAAcAAAAAAAcAAAALAAgAAAAEAAQAAAALAAkAAAAAAAcAAAALAAoAAAAAAAcAAAALAAsAAAAAAAcAAAAMAAAAAAAAAAcAAAAMAAEAAAAEAAUAAAAMAAIAAAAAAAcAAAAMAAMAAAAAAAcAAAAMAAQAAAAAAAcAAAAMAAUAAAAAAAcAAAAMAAYAAAAAAAcAAAAMAAcAAAAEAAQAAAAMAAgAAAAAAAcAAAAMAAkAAAAAAAcAAAAMAAoAAAAAAAcAAAAMAAsAAAAAAAcAAAANAAAAAAAAAAcAAAANAAEAAAAEAAUAAAANAAIAAAAEAAUAAAANAAMAAAAAAAcAAAANAAQAAAAAAAcAAAANAAUAAAAAAAcAAAANAAYAAAAEAAUAAAANAAcAAAAAAAcAAAANAAgAAAAAAAcAAAANAAkAAAAAAAcAAAANAAoAAAAAAAcAAAANAAsAAAAAAAcAAAAOAAAAAAAAAAcAAAAOAAEAAAAAAAcAAAAOAAIAAAAAAAcAAAAOAAMAAAAEAAUAAAAOAAQAAAAAAAcAAAAOAAUAAAAEAAUAAAAOAAYAAAAAAAcAAAAOAAcAAAAAAAcAAAAOAAgAAAAEAAQAAAAOAAkAAAAAAAcAAAAOAAoAAAAEAAUAAAAOAAsAAAAAAAcAAAAPAAAAAAAAAAcAAAAPAAEAAAAAAAcAAAAPAAIAAAAEAAUAAAAPAAMAAAAAAAcAAAAPAAQAAAAAAAcAAAAPAAUAAAAAAAcAAAAPAAYAAAAAAAcAAAAPAAcAAAAAAAcAAAAPAAgAAAAAAAcAAAAPAAkAAAAAAAcAAAAPAAoAAAAAAAcAAAAPAAsAAAAEAAQAAAA=")
@@ -88,3 +114,9 @@ tile_set = ExtResource("6_sxj3y")
 [node name="Player" parent="AJ_Area_01/Obstacles" unique_id=593923174 instance=ExtResource("8_jx55n")]
 position = Vector2(643, 544)
 curr_steps_sfx = "steps"
+
+[connection signal="area_cleaned" from="EnemyHandler" to="JavaliHandler" method="_on_enemy_handler_area_cleaned"]
+[connection signal="position_changed" from="Camera2D" to="JavaliHandler" method="_on_camera_2d_position_changed"]
+
+[editable path="AJ_Area_00/Obstacles/Javali2"]
+[editable path="AJ_Area_00/Obstacles/Javali3"]

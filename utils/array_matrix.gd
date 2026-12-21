@@ -6,7 +6,7 @@ var height: int = 0
 var size: int = 0
 var count: int = 0
 
-var _grid: Array[Variant]
+var _grid: Array[Variant] = []
 
 func _init(_width: int, _height: int) -> void:
 	width = _width
@@ -32,4 +32,4 @@ func get_value(x: int, y: int) -> Variant:
 
 
 func get_index_flattened_1D_array(x: int, y: int) -> int:
-	return clampi(x, 0, width) + (clampi(y, 0, height) * width)
+	return clampi(x, 0, width - 1) + (clampi(y, 0, height - 1) * width)

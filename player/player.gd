@@ -223,6 +223,8 @@ func _on_died() -> void:
 		anim_end_pending.kill()
 	
 	can_move = false
+	can_attack = false
+	can_dash = false
 	animation.play_dead()
 	current_state = DYING
 	anim_end_pending = create_tween()

@@ -93,11 +93,11 @@ func _on_area_changed(pos: Vector2i) -> void:
 				return
 			if pos.y != 0:
 				_active_area(grid_areas.get_value(pos.x, pos.y - 1), false) # top
-			if pos.y != grid_areas.height:
+			if pos.y != grid_areas.height - 1:
 				_active_area(grid_areas.get_value(pos.x, pos.y + 1), false) # down
 			if pos.x != 0:
 				_active_area(grid_areas.get_value(pos.x - 1, pos.y), false) # left
-			if pos.x != grid_areas.width:
+			if pos.x != grid_areas.width - 1:
 				_active_area(grid_areas.get_value(pos.x + 1, pos.y), false) # rigth
 		).set_delay(1.0)
 		

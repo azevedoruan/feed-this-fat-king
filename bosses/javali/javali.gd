@@ -30,6 +30,12 @@ const CARDINAL_DIRECTIONS: Array[Vector2] = [
 @export var charge_cooldown: float = 3.0
 @export var charge_animation_speed_scale: float = 2.0
 
+@export_group("Audios")
+@export var roar_assault_audios: Array[AudioStreamMP3]
+@export var roar_audios: Array[AudioStreamMP3]
+@export var footsteps_pitch_assault: float = 1.5
+@export var footsteps_pitch_walk: float = 1.1
+
 @onready var health: HealthComponent = $HealthComponent
 @onready var hurtbox: HurtboxComponent = $HurtboxComponent
 @onready var hitbox: HitboxComponent = $AttackHitbox
@@ -37,6 +43,8 @@ const CARDINAL_DIRECTIONS: Array[Vector2] = [
 @onready var animation: AnimatedSprite2D = $Animation
 @onready var player_detector: Area2D = $PlayerDetectorArea
 @onready var hit_fx_shader: ShaderMaterial = material as ShaderMaterial
+@onready var roar_sfx: AudioStreamPlayer2D = $RoarSFX
+@onready var steps_sfx: AudioStreamPlayer2D = $StepsSFX
 
 var current_state: State = State.WALKING
 var current_direction: Vector2 = Vector2.ZERO
@@ -59,6 +67,8 @@ func _ready() -> void:
 	hitbox.activate()
 	_query_shape = _create_query_shape()
 	call_deferred("_initialize_movement")
+	
+	steps_sfx.play(randf_range(0.0, 0.9))
 
 
 func _initialize_movement() -> void:
@@ -128,6 +138,10 @@ func _start_charge() -> void:
 	_charge_timer = charge_duration
 	_stuck_timer = 0.0
 	animation.speed_scale = charge_animation_speed_scale
+	
+	roar_sfx.stream = roar_assault_audios.pick_random()
+	roar_sfx.play()
+	steps_sfx.pitch_scale = footsteps_pitch_assault
 
 
 func _end_charge() -> void:
@@ -137,6 +151,8 @@ func _end_charge() -> void:
 	_stuck_timer = 0.0
 	_reset_direction_change_timer()
 	animation.speed_scale = 1.0
+	
+	steps_sfx.pitch_scale = footsteps_pitch_walk
 
 
 func _reset_direction_change_timer() -> void:
@@ -201,6 +217,10 @@ func _is_blocked_without_progress(prev_pos: Vector2, target_speed: float, delta:
 
 
 func _choose_new_direction(exclude_current: bool) -> void:
+	if randf() < 0.5:
+		roar_sfx.stream = roar_audios.pick_random()
+		roar_sfx.play()
+	
 	var candidates: Array[Vector2] = CARDINAL_DIRECTIONS.duplicate()
 	if exclude_current and current_direction != Vector2.ZERO:
 		candidates.erase(current_direction)
@@ -332,6 +352,7 @@ func _on_hit(_damage: int, source_position: Vector2, force: float) -> void:
 
 
 func _on_died() -> void:
+	Game.fx_factory.create_death_fx(global_position, Vector2.ZERO)
 	current_state = State.DEAD
 	velocity = Vector2.ZERO
 	animation.stop()
@@ -340,4 +361,8 @@ func _on_died() -> void:
 	hitbox.set_deferred("monitoring", false)
 	player_detector.set_deferred("monitoring", false)
 	collision.set_deferred("disabled", true)
-	print("javali morreu")
+	$StepsParticles.emitting = false
+	$StepsParticles2.emitting = false
+	var t: Tween = create_tween()
+	t.tween_property(self, "modulate", Color.TRANSPARENT, 0.5)
+	t.tween_callback(queue_free)
