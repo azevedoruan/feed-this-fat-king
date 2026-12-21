@@ -105,7 +105,7 @@ attacking_speed = 75.0
 acceleration = 750.0
 
 [node name="HealthComponent" parent="." unique_id=1455847838 instance=ExtResource("2_vivtv")]
-max_health = 5
+max_health = 2
 
 [node name="Shadow" type="Sprite2D" parent="." unique_id=756310847]
 self_modulate = Color(0, 0, 0, 0.50980395)
@@ -159,6 +159,7 @@ shape = SubResource("CircleShape2D_marfr")
 debug_color = Color(0.64705884, 0.52156866, 0.023529412, 0.09803922)
 
 [node name="ObstacleRaycast" type="RayCast2D" parent="." unique_id=1645685559]
+collide_with_areas = true
 
 [node name="WalkSFX" type="AudioStreamPlayer2D" parent="." unique_id=1384225165]
 stream = ExtResource("8_x1x1w")

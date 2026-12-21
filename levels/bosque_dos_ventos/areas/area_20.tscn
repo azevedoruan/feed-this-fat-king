@@ -3,6 +3,40 @@
 [ext_resource type="Script" uid="uid://cnnppkox602yd" path="res://systems/area.gd" id="1_1c8r8"]
 [ext_resource type="TileSet" uid="uid://d4bki6et0x8a" path="res://levels/bosque_dos_ventos/tiles/tile_grass.tres" id="2_ycuil"]
 [ext_resource type="TileSet" uid="uid://bda7jr1jubm85" path="res://levels/bosque_dos_ventos/tiles/tile_bounds.tres" id="3_bqaoa"]
+[ext_resource type="TileSet" uid="uid://dyalovegoig0u" path="res://levels/bosque_dos_ventos/tiles/tile_fallen_leafs.tres" id="4_mcrjr"]
+[ext_resource type="TileSet" uid="uid://chh24ax06l6ly" path="res://levels/bosque_dos_ventos/tiles/tile_obstacles.tres" id="5_iu1yq"]
+[ext_resource type="PackedScene" uid="uid://oid1m0pwvehg" path="res://enemies/bosque_devil/bosque_devil.tscn" id="6_uxd5i"]
+[ext_resource type="Shader" uid="uid://b5jxv4ysrx652" path="res://shaders/hit_fx.gdshader" id="7_iu1yq"]
+[ext_resource type="PackedScene" uid="uid://cxgfiga845py1" path="res://systems/enemy_handler.tscn" id="8_uxd5i"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mcrjr"]
+shader = ExtResource("7_iu1yq")
+shader_parameter/enable = false
+shader_parameter/frequence = 35.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lpsio"]
+radius = 213.85
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uxd5i"]
+shader = ExtResource("7_iu1yq")
+shader_parameter/enable = false
+shader_parameter/frequence = 35.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_iu1yq"]
+radius = 213.85
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iu1yq"]
+shader = ExtResource("7_iu1yq")
+shader_parameter/enable = false
+shader_parameter/frequence = 35.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_usqeh"]
+shader = ExtResource("7_iu1yq")
+shader_parameter/enable = false
+shader_parameter/frequence = 35.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_veryn"]
+size = Vector2(84, 250)
 
 [node name="Area_20" type="Node2D" unique_id=372248588 node_paths=PackedStringArray("player_owner")]
 script = ExtResource("1_1c8r8")
@@ -16,4 +50,92 @@ tile_set = ExtResource("2_ycuil")
 tile_map_data = PackedByteArray("AAAGAAAAAwADAAAAAAAKAAAAAwADAAAAAAALAAAAAwADAAAAAAAMAAAAAwADAAAAAAANAAAAAwAAAAAAAAAOAAAAAwAAAAMAAAAFAAAAAwADAAAAAAAEAAAAAwADAAAAAAADAAAAAwADAAAAAAACAAAAAwABAAMAAAABAAAAAwAAAAMAAAAPAAEAAwAAAAMAAAAPAAIAAwAAAAAAAAAPAAcAAwADAAIAAAAPAAgAAwADAAIAAAAPAAkAAwADAAMAAAAOAAkAAwABAAIAAAANAAkAAwABAAIAAAAMAAkAAwABAAIAAAALAAkAAwABAAIAAAAKAAkAAwABAAIAAAAEAAkAAwABAAIAAAADAAkAAwABAAIAAAACAAkAAwABAAIAAAABAAkAAwABAAIAAAAAAAkAAwAAAAIAAAAAAAgAAwABAAAAAAAAAAcAAwABAAAAAAAAAAYAAwACAAIAAAAAAAMAAwABAAEAAAAAAAIAAwABAAMAAAAAAAEAAwAAAAMAAAAAAAAAAwAAAAMAAAAPAAAAAwAAAAMAAAAPAAYAAwADAAEAAAAFAAkAAwABAAIAAAAHAAAAAwADAAAAAAAJAAAAAwADAAAAAAAJAAkAAwABAAIAAAAIAAAAAwADAAAAAAAPAAMAAwACAAAAAAAGAAkAAwABAAIAAAAHAAkAAwABAAIAAAAIAAkAAwABAAIAAAABAAEAAwABAAMAAAAOAAEAAwAAAAAAAAANAAEAAwACAAAAAAAOAAIAAwACAAAAAAABAAIAAwABAAEAAAACAAEAAwABAAEAAAA=")
 tile_set = ExtResource("3_bqaoa")
 
+[node name="Leafs" type="TileMapLayer" parent="." unique_id=110569187]
+tile_map_data = PackedByteArray("AAACAAMAAAAAAAEAAAACAAIAAAABAAEAAAABAAMAAAABAAEAAAAJAAEAAAAAAAEAAAAJAAIAAAAAAAAAAAAKAAIAAAAAAAAAAAAKAAMAAAAAAAAAAAALAAMAAAABAAAAAAALAAIAAAAAAAAAAAALAAQAAAABAAAAAAAMAAQAAAAAAAEAAAALAAgAAAAAAAEAAAAKAAgAAAAAAAAAAAAEAAcAAAABAAEAAAAEAAgAAAABAAEAAAADAAcAAAABAAEAAAACAAYAAAABAAAAAAACAAcAAAABAAAAAAANAAcAAAAAAAEAAAAOAAUAAAABAAEAAAAHAAEAAAABAAEAAAAPAAEAAAAAAAAAAAA=")
+tile_set = ExtResource("4_mcrjr")
+
 [node name="Obstacles" type="TileMapLayer" parent="." unique_id=2076869578]
+y_sort_enabled = true
+tile_map_data = PackedByteArray("AAAAAAAAAQAAAAAAAAAOAAoAAQAAAAAAAAABAAkAAQAAAAAAAAAGAAoAAQAAAAAAAAAFAAUAAQAFAAIAAAADAAEAAQADAAIAAAAPAAAAAQADAAIAAAAOAAMAAQADAAIAAAA=")
+tile_set = ExtResource("5_iu1yq")
+
+[node name="BosqueDevil" parent="Obstacles" unique_id=634876145 instance=ExtResource("6_uxd5i")]
+position = Vector2(386, 187)
+
+[node name="BosqueDevil2" parent="Obstacles" unique_id=1612072452 instance=ExtResource("6_uxd5i")]
+material = SubResource("ShaderMaterial_mcrjr")
+position = Vector2(908, 156)
+attacking_speed = 100.0
+max_idle_time = 1.5
+
+[node name="HealthComponent" parent="Obstacles/BosqueDevil2" index="0" unique_id=1455847838]
+max_health = 5
+
+[node name="Animation" parent="Obstacles/BosqueDevil2" index="2" unique_id=1660866627]
+self_modulate = Color(0, 0.8805093, 0.7953904, 1)
+scale = Vector2(1.2, 1.2)
+
+[node name="AttackHitbox" parent="Obstacles/BosqueDevil2" index="3" unique_id=1252152540]
+visible = false
+
+[node name="HurtboxComponent" parent="Obstacles/BosqueDevil2" index="4" unique_id=1499345079]
+visible = false
+
+[node name="CollisionShape2D" parent="Obstacles/BosqueDevil2" index="5" unique_id=1382909267]
+visible = false
+
+[node name="PlayerDetectorCollision" parent="Obstacles/BosqueDevil2/PlayerDetectorArea" parent_id_path=PackedInt32Array(1612072452, 1053139841) index="0" unique_id=368820453]
+shape = SubResource("CircleShape2D_lpsio")
+
+[node name="BosqueDevil6" parent="Obstacles" unique_id=576898539 instance=ExtResource("6_uxd5i")]
+material = SubResource("ShaderMaterial_uxd5i")
+position = Vector2(379, 602)
+attacking_speed = 100.0
+max_idle_time = 1.5
+
+[node name="HealthComponent" parent="Obstacles/BosqueDevil6" index="0" unique_id=1455847838]
+max_health = 5
+
+[node name="Animation" parent="Obstacles/BosqueDevil6" index="2" unique_id=1660866627]
+self_modulate = Color(0, 0.8805093, 0.7953904, 1)
+scale = Vector2(1.2, 1.2)
+
+[node name="CollisionShape2D" parent="Obstacles/BosqueDevil6" index="5" unique_id=1382909267]
+visible = false
+
+[node name="PlayerDetectorCollision" parent="Obstacles/BosqueDevil6/PlayerDetectorArea" parent_id_path=PackedInt32Array(576898539, 1053139841) index="0" unique_id=368820453]
+shape = SubResource("CircleShape2D_iu1yq")
+
+[node name="BosqueDevil3" parent="Obstacles" unique_id=2025835662 instance=ExtResource("6_uxd5i")]
+material = SubResource("ShaderMaterial_iu1yq")
+position = Vector2(1004, 586)
+
+[node name="BosqueDevil4" parent="Obstacles" unique_id=2019035485 instance=ExtResource("6_uxd5i")]
+material = SubResource("ShaderMaterial_usqeh")
+position = Vector2(651, 573)
+
+[node name="Marker2D" type="Marker2D" parent="Obstacles" unique_id=22504218]
+position = Vector2(2, 401)
+
+[node name="Marker2D2" type="Marker2D" parent="Obstacles" unique_id=1617626792]
+position = Vector2(1275, 401)
+
+[node name="EnemyHandler" parent="." unique_id=588575976 node_paths=PackedStringArray("trigger_initiate_hunt", "close_area_positions", "enemies") instance=ExtResource("8_uxd5i")]
+trigger_initiate_hunt = NodePath("../TriggerCloseArea")
+close_area_positions = [NodePath("../Obstacles/Marker2D"), NodePath("../Obstacles/Marker2D2")]
+enemies = [NodePath("../Obstacles/BosqueDevil"), NodePath("../Obstacles/BosqueDevil2"), NodePath("../Obstacles/BosqueDevil6"), NodePath("../Obstacles/BosqueDevil3"), NodePath("../Obstacles/BosqueDevil4")]
+
+[node name="TriggerCloseArea" type="Area2D" parent="." unique_id=122668318]
+position = Vector2(76, 414)
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TriggerCloseArea" unique_id=123109479]
+position = Vector2(22, 6)
+shape = SubResource("RectangleShape2D_veryn")
+debug_color = Color(0.6110769, 0.36176744, 1, 0.41960785)
+
+[editable path="Obstacles/BosqueDevil2"]
+[editable path="Obstacles/BosqueDevil6"]
+[editable path="Obstacles/BosqueDevil3"]
+[editable path="Obstacles/BosqueDevil4"]

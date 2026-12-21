@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://bh7u4ohcqcqgp" path="res://levels/bosque_dos_ventos/areas/area_01.tscn" id="5_6o1et"]
 [ext_resource type="PackedScene" uid="uid://udcvc8irnxnv" path="res://levels/bosque_dos_ventos/areas/area_20.tscn" id="7_oerfb"]
 [ext_resource type="PackedScene" uid="uid://bf65vq6ks0ivu" path="res://levels/bosque_dos_ventos/areas/area_30.tscn" id="8_asi8t"]
+[ext_resource type="AudioStream" uid="uid://b3vsyovvrpk4c" path="res://levels/bosque_dos_ventos/composiia-a-calma-da-taverna-171836.mp3" id="10_p11vn"]
 
 [node name="BosqueDosVentos" type="Node2D" unique_id=1339136846 node_paths=PackedStringArray("cam_player")]
 script = ExtResource("1_asi8t")
@@ -35,3 +36,9 @@ position = Vector2(2560, 0)
 
 [node name="Area_30" parent="." unique_id=33240000 instance=ExtResource("8_asi8t")]
 position = Vector2(3840, 0)
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=1912957085]
+stream = ExtResource("10_p11vn")
+volume_db = -12.0
+autoplay = true
+parameters/looping = true

@@ -17,5 +17,5 @@ func open() -> void:
 	$DoorSFX.play()
 
 
-func _on_exit_body_entered(body: Node2D) -> void:
-	print("player saiu")
+func _on_exit_body_entered(_body: Node2D) -> void:
+	get_tree().change_scene_to_file("res://levels/area_do_javali/area_do_javali.tscn")

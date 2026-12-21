@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cxgfiga845py1"]
+
+[ext_resource type="Script" uid="uid://crb4njh8p6up4" path="res://systems/EnemyHandler.gd" id="1_g64s4"]
+[ext_resource type="PackedScene" uid="uid://srfh4x37w7rm" path="res://levels/totem/close_area_totem.tscn" id="2_unk0s"]
+
+[node name="EnemyHandler" type="Node" unique_id=588575976 node_paths=PackedStringArray("trigger_initiate_hunt", "close_area_positions", "enemies")]
+script = ExtResource("1_g64s4")
+trigger_initiate_hunt = NodePath("")
+close_area_totem_scene = ExtResource("2_unk0s")
+close_area_positions = [NodePath(""), NodePath("")]
+enemies = [NodePath("")]

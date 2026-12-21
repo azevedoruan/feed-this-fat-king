@@ -78,4 +78,4 @@ func _go_to_main_menu() -> void:
 	_leaving_scene = true
 	if _active_tween and _active_tween.is_valid():
 		_active_tween.kill()
-	get_tree().change_scene_to_packed(Game.main_menu_scene)
+	Game.back_to_main_manu()

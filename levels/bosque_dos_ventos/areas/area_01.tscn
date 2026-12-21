@@ -2,10 +2,11 @@
 
 [ext_resource type="Script" uid="uid://cnnppkox602yd" path="res://systems/area.gd" id="1_u2mbi"]
 [ext_resource type="TileSet" uid="uid://d4bki6et0x8a" path="res://levels/bosque_dos_ventos/tiles/tile_grass.tres" id="2_482on"]
-[ext_resource type="Script" uid="uid://crb4njh8p6up4" path="res://systems/EnemyHandler.gd" id="2_amws1"]
-[ext_resource type="PackedScene" uid="uid://srfh4x37w7rm" path="res://levels/totem/close_area_totem.tscn" id="3_3hyxx"]
+[ext_resource type="PackedScene" uid="uid://cxgfiga845py1" path="res://systems/enemy_handler.tscn" id="2_amws1"]
 [ext_resource type="TileSet" uid="uid://bda7jr1jubm85" path="res://levels/bosque_dos_ventos/tiles/tile_bounds.tres" id="3_amws1"]
 [ext_resource type="PackedScene" uid="uid://oid1m0pwvehg" path="res://enemies/bosque_devil/bosque_devil.tscn" id="4_482on"]
+[ext_resource type="TileSet" uid="uid://dyalovegoig0u" path="res://levels/bosque_dos_ventos/tiles/tile_fallen_leafs.tres" id="5_aml78"]
+[ext_resource type="TileSet" uid="uid://chh24ax06l6ly" path="res://levels/bosque_dos_ventos/tiles/tile_obstacles.tres" id="6_lpfv2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3hyxx"]
 size = Vector2(259, 101)
@@ -14,10 +15,8 @@ size = Vector2(259, 101)
 script = ExtResource("1_u2mbi")
 player_owner = NodePath("Obstacles")
 
-[node name="EnemyHandler" type="Node" parent="." unique_id=1574865949 node_paths=PackedStringArray("trigger_initiate_hunt", "close_area_positions", "enemies")]
-script = ExtResource("2_amws1")
+[node name="EnemyHandler" parent="." unique_id=588575976 node_paths=PackedStringArray("trigger_initiate_hunt", "close_area_positions", "enemies") instance=ExtResource("2_amws1")]
 trigger_initiate_hunt = NodePath("../TriggerInitiateHunt")
-close_area_totem_scene = ExtResource("3_3hyxx")
 close_area_positions = [NodePath("../Obstacles/TotemTopPos"), NodePath("../Obstacles/TotemRightPos")]
 enemies = [NodePath("../Obstacles/BosqueDevil")]
 
@@ -29,7 +28,14 @@ tile_set = ExtResource("2_482on")
 tile_map_data = PackedByteArray("AAAIAAAAAwACAAAAAAAGAAAAAwABAAEAAAAJAAAAAwADAAAAAAAKAAAAAwADAAAAAAALAAAAAwADAAAAAAAMAAAAAwADAAAAAAANAAAAAwAAAAAAAAAOAAAAAwAAAAMAAAAFAAAAAwADAAAAAAAEAAAAAwADAAAAAAADAAAAAwADAAAAAAACAAAAAwABAAMAAAABAAAAAwAAAAMAAAAPAAEAAwAAAAMAAAAPAAIAAwAAAAAAAAAPAAMAAwADAAIAAAAPAAcAAwADAAIAAAAPAAgAAwADAAIAAAAPAAkAAwADAAMAAAAOAAkAAwABAAIAAAANAAkAAwABAAIAAAAMAAkAAwABAAIAAAALAAkAAwABAAIAAAAKAAkAAwABAAIAAAAJAAkAAwABAAIAAAAIAAkAAwABAAIAAAAEAAkAAwABAAIAAAADAAkAAwABAAIAAAACAAkAAwABAAIAAAABAAkAAwABAAIAAAAAAAkAAwAAAAIAAAAAAAgAAwABAAAAAAAAAAcAAwABAAAAAAAAAAYAAwABAAAAAAAAAAUAAwABAAAAAAAAAAQAAwABAAAAAAAAAAMAAwABAAAAAAAAAAIAAwABAAMAAAAAAAEAAwAAAAMAAAAAAAAAAwAAAAMAAAAPAAAAAwAAAAMAAAAPAAYAAwADAAEAAAAPAAQAAwACAAAAAAAFAAkAAwABAAIAAAAGAAkAAwABAAIAAAAHAAkAAwABAAIAAAABAAEAAwABAAMAAAABAAIAAwABAAEAAAACAAEAAwABAAEAAAAOAAEAAwAAAAAAAAAOAAIAAwACAAAAAAANAAEAAwACAAAAAAA=")
 tile_set = ExtResource("3_amws1")
 
+[node name="Leafs" type="TileMapLayer" parent="Bound" unique_id=1421650615]
+tile_map_data = PackedByteArray("AAABAAAAAAAAAAEAAAAAAAAAAAABAAEAAAAAAAEAAAAAAAEAAAABAAUAAAABAAEAAAABAAYAAAAAAAAAAAACAAYAAAAAAAAAAAACAAcAAAAAAAEAAAADAAcAAAABAAEAAAAKAAIAAAABAAAAAAALAAIAAAAAAAEAAAAMAAIAAAABAAEAAAAMAAMAAAAAAAEAAAANAAIAAAABAAAAAAANAAMAAAABAAAAAAANAAQAAAABAAEAAAAOAAQAAAABAAAAAAAOAAcAAAAAAAEAAAANAAcAAAAAAAEAAAAMAAcAAAABAAAAAAALAAcAAAAAAAEAAAAJAAgAAAABAAEAAAAMAAgAAAABAAAAAAAKAAgAAAAAAAAAAAAFAAIAAAAAAAAAAAAEAAIAAAAAAAAAAAAEAAMAAAABAAAAAAADAAMAAAABAAEAAAA=")
+tile_set = ExtResource("5_aml78")
+
 [node name="Obstacles" type="TileMapLayer" parent="." unique_id=2076869578]
+y_sort_enabled = true
+tile_map_data = PackedByteArray("AAACAAoAAQAAAAAAAAAHAAkAAQAAAAAAAAANAAoAAQAAAAAAAAAPAAEAAQADAAAAAAABAAMAAQADAAAAAAANAAMAAQABAAMAAAADAAIAAQABAAMAAAABAAcAAQAAAAMAAAADAAgAAQAAAAMAAAAOAAgAAQADAAIAAAAMAAEAAQADAAIAAAA=")
+tile_set = ExtResource("6_lpfv2")
 
 [node name="BosqueDevil" parent="Obstacles" unique_id=634876145 instance=ExtResource("4_482on")]
 position = Vector2(404, 500)

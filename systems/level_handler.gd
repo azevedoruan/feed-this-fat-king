@@ -7,6 +7,7 @@ extends Node2D
 
 var grid_areas: ArrayMatrix
 var current_grid_pos: Vector2i
+var last_area: Node2D
 
 func _ready() -> void:
 	_prepare_areas()
@@ -85,26 +86,29 @@ func _on_area_changed(pos: Vector2i) -> void:
 			return
 		
 		Game.player.reparent(area.player_owner)
-		
-		# Desactive nearest areas after 1s
-		var tween: Tween = create_tween()
-		tween.tween_callback(func():
-			if grid_areas.size == 1:
-				return
-			if pos.y != 0:
-				_active_area(grid_areas.get_value(pos.x, pos.y - 1), false) # top
-			if pos.y != grid_areas.height - 1:
-				_active_area(grid_areas.get_value(pos.x, pos.y + 1), false) # down
-			if pos.x != 0:
-				_active_area(grid_areas.get_value(pos.x - 1, pos.y), false) # left
-			if pos.x != grid_areas.width - 1:
-				_active_area(grid_areas.get_value(pos.x + 1, pos.y), false) # rigth
-		).set_delay(1.0)
+		#_desactive_nearest_areas(pos) # TODO corrigir bug
+		last_area = area
 		
 		print("current ", area.name)
 
 
+func _desactive_nearest_areas(_pos: Vector2i) -> void:
+	if grid_areas.size == 1:
+		return
+	if _pos.y != 0:
+		_active_area(grid_areas.get_value(_pos.x, _pos.y - 1), false) # top
+	if _pos.y != grid_areas.height - 1:
+		_active_area(grid_areas.get_value(_pos.x, _pos.y + 1), false) # down
+	if _pos.x != 0:
+		_active_area(grid_areas.get_value(_pos.x - 1, _pos.y), false) # left
+	if _pos.x != grid_areas.width - 1:
+		_active_area(grid_areas.get_value(_pos.x + 1, _pos.y), false) # rigth
+
+
 func _active_area(area: Area, enable: bool) -> void:
+	if area == last_area:
+		return # Não desativa a utlima area
+	
 	if area:
 		area.visible = enable
 		area.set_process(enable)

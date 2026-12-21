@@ -98,7 +98,7 @@ debug_color = Color(0.54901963, 0.5647059, 0.05882353, 0.19607843)
 
 [node name="HealthComponent" type="Node" parent="." unique_id=404038774]
 script = ExtResource("4_yw30f")
-max_health = 10
+max_health = 5
 metadata/_custom_type_script = "uid://brwd4pbjk1gqy"
 
 [node name="SFXPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1418767063]

@@ -1,6 +1,15 @@
 [gd_scene format=3 uid="uid://de1by800u8lgh"]
 
 [ext_resource type="Script" uid="uid://nkmhebm6dxuo" path="res://HUD/heartbar.gd" id="1_nvt35"]
+[ext_resource type="Texture2D" uid="uid://ckt2bwaaqm773" path="res://HUD/ui_textures.png" id="2_oi8ps"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nvt35"]
+atlas = ExtResource("2_oi8ps")
+region = Rect2(160, 330, 80, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oi8ps"]
+atlas = ExtResource("2_oi8ps")
+region = Rect2(80, 330, 80, 60)
 
 [node name="Gameplay" type="Control" unique_id=999829889]
 layout_mode = 3
@@ -28,3 +37,5 @@ layout_mode = 2
 [node name="HeartBar" type="HBoxContainer" parent="MarginContainer/TopContainer" unique_id=866057351]
 layout_mode = 2
 script = ExtResource("1_nvt35")
+full_heart = SubResource("AtlasTexture_nvt35")
+empty_heart = SubResource("AtlasTexture_oi8ps")

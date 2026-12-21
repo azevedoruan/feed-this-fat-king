@@ -198,7 +198,7 @@ speed_scale = 1.25
 process_material = ExtResource("8_1gkeq")
 
 [node name="HealthComponent" parent="." unique_id=1455847838 instance=ExtResource("1_yq13j")]
-max_health = 2
+max_health = 12
 
 [node name="Shadow" type="Sprite2D" parent="." unique_id=699212107]
 self_modulate = Color(0, 0, 0, 0.50980395)
